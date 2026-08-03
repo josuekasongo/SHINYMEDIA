@@ -11,33 +11,37 @@ import AdminDashboard from './pages/admin/AdminDashboard';
 import ArticleEditor from './pages/admin/ArticleEditor';
 import Login from './pages/admin/Login';
 import ScrollToTop from './components/ScrollToTop';
+import { ArticleProvider } from './context/ArticleContext';
 
 function App() {
   return (
-    <Router>
-      <ScrollToTop />
-      <Routes>
-        {/* Public Routes */}
-        <Route path="/" element={<PublicLayout />}>
-          <Route index element={<Home />} />
-          <Route path="article/:id" element={<ArticleDetail />} />
-          <Route path="category/:name" element={<Category />} />
-          <Route path="services" element={<Services />} />
-          <Route path="apropos" element={<APropos />} />
-          <Route path="contact" element={<Contact />} />
-        </Route>
+    <ArticleProvider>
+      <Router>
+        <ScrollToTop />
+        <Routes>
+          {/* Public Routes */}
+          <Route path="/" element={<PublicLayout />}>
+            <Route index element={<Home />} />
+            <Route path="article/:id" element={<ArticleDetail />} />
+            <Route path="category/:name" element={<Category />} />
+            <Route path="services" element={<Services />} />
+            <Route path="apropos" element={<APropos />} />
+            <Route path="contact" element={<Contact />} />
+          </Route>
 
-        {/* Admin Routes */}
-        <Route path="/login" element={<Login />} />
-        <Route path="/admin" element={<AdminLayout />}>
-          <Route index element={<AdminDashboard />} />
-          <Route path="editor" element={<ArticleEditor />} />
-        </Route>
-        
-        {/* Fallback */}
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-    </Router>
+          {/* Admin Routes */}
+          <Route path="/login" element={<Login />} />
+          <Route path="/admin" element={<AdminLayout />}>
+            <Route index element={<AdminDashboard />} />
+            <Route path="editor" element={<ArticleEditor />} />
+            <Route path="editor/:id" element={<ArticleEditor />} />
+          </Route>
+          
+          {/* Fallback */}
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </Router>
+    </ArticleProvider>
   );
 }
 

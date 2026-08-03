@@ -1,9 +1,14 @@
 import { Link } from 'react-router-dom';
-import { getFeaturedArticle, getLatestArticles } from '../../data/mockArticles';
+import { useArticles } from '../../context/ArticleContext';
 
 export default function Home() {
-  const featuredArticle = getFeaturedArticle();
-  const latestArticles = getLatestArticles(6);
+  const { articles } = useArticles();
+
+  // Filter only published articles
+  const publishedArticles = articles.filter(a => (a.status || 'published') === 'published');
+  
+  const featuredArticle = publishedArticles.find(a => a.isFeatured) || publishedArticles[0];
+  const latestArticles = [...publishedArticles].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 6);
 
   return (
     <div className="bg-slate-50 min-h-screen">
@@ -23,30 +28,34 @@ export default function Home() {
           
           {/* Featured Article */}
           <div className="lg:col-span-2">
-            <Link to={`/article/${featuredArticle?.id}`} className="group block">
-              <div className="relative rounded-lg overflow-hidden mb-6 aspect-video bg-slate-200">
-                <img 
-                  src={featuredArticle?.imageUrl} 
-                  alt={featuredArticle?.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                  onError={(e) => { e.target.onerror = null; e.target.src = featuredArticle?.fallbackImage || 'https://placehold.co/800x500/0f172a/ffffff?text=SHINY+MEDIA'; }}
-                />
-              </div>
-              <div className="flex flex-col items-center text-center max-w-3xl mx-auto">
-                <span className="text-brand-accent font-bold uppercase tracking-widest text-sm mb-3">
-                  {featuredArticle?.category}
-                </span>
-                <h1 className="text-4xl md:text-5xl lg:text-6xl mb-4 group-hover:text-brand-accent transition-colors leading-tight">
-                  {featuredArticle?.title}
-                </h1>
-                <p className="text-slate-600 text-lg md:text-xl font-sans mb-4 line-clamp-2">
-                  {featuredArticle?.summary}
-                </p>
-                <div className="text-xs font-sans text-slate-500 uppercase tracking-wider">
-                  Par <span className="font-bold text-slate-900">{featuredArticle?.author}</span> &bull; {new Date(featuredArticle?.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}
+            {featuredArticle ? (
+              <Link to={`/article/${featuredArticle.id}`} className="group block">
+                <div className="relative rounded-lg overflow-hidden mb-6 aspect-video bg-slate-200">
+                  <img 
+                    src={featuredArticle.imageUrl || featuredArticle.fallbackImage} 
+                    alt={featuredArticle.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    onError={(e) => { e.target.onerror = null; e.target.src = featuredArticle?.fallbackImage || 'https://placehold.co/800x500/0f172a/ffffff?text=SHINY+MEDIA'; }}
+                  />
                 </div>
-              </div>
-            </Link>
+                <div className="flex flex-col items-center text-center max-w-3xl mx-auto">
+                  <span className="text-brand-accent font-bold uppercase tracking-widest text-sm mb-3">
+                    {featuredArticle.category}
+                  </span>
+                  <h1 className="text-4xl md:text-5xl lg:text-6xl mb-4 group-hover:text-brand-accent transition-colors leading-tight">
+                    {featuredArticle.title}
+                  </h1>
+                  <p className="text-slate-600 text-lg md:text-xl font-sans mb-4 line-clamp-2">
+                    {featuredArticle.summary}
+                  </p>
+                  <div className="text-xs font-sans text-slate-500 uppercase tracking-wider">
+                    Par <span className="font-bold text-slate-900">{featuredArticle.author}</span> &bull; {new Date(featuredArticle.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}
+                  </div>
+                </div>
+              </Link>
+            ) : (
+              <div className="p-8 text-center text-slate-500 font-sans">Aucun article publié à la une.</div>
+            )}
           </div>
 
           {/* Sidebar: Latest Articles */}
@@ -61,7 +70,7 @@ export default function Home() {
                     <div className="w-1/3 shrink-0">
                       <div className="aspect-[4/3] rounded overflow-hidden bg-slate-200">
                         <img 
-                          src={article.imageUrl} 
+                          src={article.imageUrl || article.fallbackImage} 
                           alt={article.title}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                           onError={(e) => { e.target.onerror = null; e.target.src = article.fallbackImage || `https://placehold.co/400x300/0f172a/ffffff?text=${encodeURIComponent(article.category)}`; }}
@@ -100,7 +109,7 @@ export default function Home() {
               <Link key={article.id} to={`/article/${article.id}`} className="group flex flex-col">
                 <div className="aspect-video rounded-lg overflow-hidden mb-4 bg-slate-200">
                   <img 
-                    src={article.imageUrl} 
+                    src={article.imageUrl || article.fallbackImage} 
                     alt={article.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     onError={(e) => { e.target.onerror = null; e.target.src = article.fallbackImage || `https://placehold.co/800x500/0f172a/ffffff?text=${encodeURIComponent(article.category)}`; }}
