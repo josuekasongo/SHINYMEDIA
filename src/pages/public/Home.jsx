@@ -30,6 +30,7 @@ export default function Home() {
                   alt={featuredArticle?.title}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                   onError={(e) => { e.target.onerror = null; e.target.src = featuredArticle?.fallbackImage || 'https://placehold.co/800x500/0f172a/ffffff?text=SHINY+MEDIA'; }}
+                />
               </div>
               <div className="flex flex-col items-center text-center max-w-3xl mx-auto">
                 <span className="text-brand-accent font-bold uppercase tracking-widest text-sm mb-3">
