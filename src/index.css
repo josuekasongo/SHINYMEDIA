@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -7,21 +7,21 @@
 @layer utilities {
   .text-gradient {
     @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(135deg, #d4af37 0%, #b5952f 50%, #997a15 100%);
+    background-image: linear-gradient(135deg, #0f172a 0%, #334155 50%, #475569 100%);
   }
 
   .glass {
-    @apply bg-white/85 backdrop-blur-md border-b border-slate-200/80;
+    @apply bg-white/95 backdrop-blur-md border-b border-slate-200/80;
   }
 }
 
 @layer base {
   body {
-    @apply font-outfit bg-white text-slate-900 overflow-x-hidden;
+    @apply font-sans bg-slate-50 text-slate-900 overflow-x-hidden;
   }
   
   h1, h2, h3, h4, h5, h6 {
-    @apply font-bold leading-tight;
+    @apply font-serif font-bold leading-tight;
   }
 }
 

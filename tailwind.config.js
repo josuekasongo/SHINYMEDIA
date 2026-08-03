@@ -10,12 +10,12 @@ export default {
         brand: {
           dark: '#000000',
           card: '#0a0a0a',
-          primary: '#d4af37',
-          primaryHover: '#b5952f',
+          primary: '#0f172a', /* Dark slate for primary news feel */
+          primaryHover: '#334155',
           text: '#f8fafc',
           muted: '#a1a1aa',
-          border: '#27272a',
-          accent: '#facc15'
+          border: '#e2e8f0',
+          accent: '#b91c1c' /* Deep red accent common in news */
         },
         light: {
           bg: '#ffffff',
@@ -27,6 +27,8 @@ export default {
       },
       fontFamily: {
         outfit: ['Outfit', 'sans-serif'],
+        serif: ['Playfair Display', 'serif'],
+        sans: ['Inter', 'sans-serif'],
       }
     },
   },
