@@ -24,12 +24,12 @@ export default function Home() {
           {/* Featured Article */}
           <div className="lg:col-span-2">
             <Link to={`/article/${featuredArticle?.id}`} className="group block">
-              <div className="relative rounded-lg overflow-hidden mb-6 aspect-video">
+              <div className="relative rounded-lg overflow-hidden mb-6 aspect-video bg-slate-200">
                 <img 
                   src={featuredArticle?.imageUrl} 
                   alt={featuredArticle?.title}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                />
+                  onError={(e) => { e.target.onerror = null; e.target.src = featuredArticle?.fallbackImage || 'https://placehold.co/800x500/0f172a/ffffff?text=SHINY+MEDIA'; }}
               </div>
               <div className="flex flex-col items-center text-center max-w-3xl mx-auto">
                 <span className="text-brand-accent font-bold uppercase tracking-widest text-sm mb-3">
@@ -58,12 +58,12 @@ export default function Home() {
                 <Link key={article.id} to={`/article/${article.id}`} className="group flex flex-col">
                   <div className="flex gap-4">
                     <div className="w-1/3 shrink-0">
-                      <div className="aspect-[4/3] rounded overflow-hidden">
+                      <div className="aspect-[4/3] rounded overflow-hidden bg-slate-200">
                         <img 
                           src={article.imageUrl} 
                           alt={article.title}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                        />
+                          onError={(e) => { e.target.onerror = null; e.target.src = article.fallbackImage || `https://placehold.co/400x300/0f172a/ffffff?text=${encodeURIComponent(article.category)}`; }}
                       </div>
                     </div>
                     <div className="flex-1 flex flex-col justify-center">
@@ -96,12 +96,12 @@ export default function Home() {
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             {latestArticles.slice(2, 6).map((article) => (
               <Link key={article.id} to={`/article/${article.id}`} className="group flex flex-col">
-                <div className="aspect-video rounded-lg overflow-hidden mb-4">
+                <div className="aspect-video rounded-lg overflow-hidden mb-4 bg-slate-200">
                   <img 
                     src={article.imageUrl} 
                     alt={article.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
+                    onError={(e) => { e.target.onerror = null; e.target.src = article.fallbackImage || `https://placehold.co/800x500/0f172a/ffffff?text=${encodeURIComponent(article.category)}`; }}
                 </div>
                 <span className="text-brand-accent font-bold uppercase tracking-wider text-[10px] mb-2">
                   {article.category}

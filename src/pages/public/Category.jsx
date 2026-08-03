@@ -23,11 +23,15 @@ export default function Category() {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {articles.map((article) => (
               <Link key={article.id} to={`/article/${article.id}`} className="group flex flex-col bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow border border-slate-100">
-                <div className="aspect-video overflow-hidden">
+                <div className="aspect-video overflow-hidden bg-slate-200">
                   <img 
-                    src={article.imageUrl} 
+                    src={article.imageUrl}
                     alt={article.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    onError={(e) => {
+                      e.target.onerror = null;
+                      e.target.src = article.fallbackImage || `https://placehold.co/800x500/0f172a/ffffff?text=${encodeURIComponent(article.category)}`;
+                    }}
                   />
                 </div>
                 <div className="p-6 flex flex-col flex-grow">

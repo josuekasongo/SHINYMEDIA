@@ -65,8 +65,13 @@ export default function ArticleDetail() {
         </div>
 
         {/* Featured Image */}
-        <div className="aspect-video rounded-xl overflow-hidden mb-12">
-          <img src={article.imageUrl} alt={article.title} className="w-full h-full object-cover" />
+        <div className="aspect-video rounded-xl overflow-hidden mb-12 bg-slate-200">
+          <img 
+            src={article.imageUrl} 
+            alt={article.title} 
+            className="w-full h-full object-cover"
+            onError={(e) => { e.target.onerror = null; e.target.src = article.fallbackImage || `https://placehold.co/800x500/0f172a/ffffff?text=${encodeURIComponent(article.category)}`; }}
+          />
         </div>
 
         {/* Content */}
