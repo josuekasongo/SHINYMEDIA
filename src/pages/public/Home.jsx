@@ -65,6 +65,7 @@ export default function Home() {
                           alt={article.title}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                           onError={(e) => { e.target.onerror = null; e.target.src = article.fallbackImage || `https://placehold.co/400x300/0f172a/ffffff?text=${encodeURIComponent(article.category)}`; }}
+                        />
                       </div>
                     </div>
                     <div className="flex-1 flex flex-col justify-center">
@@ -103,6 +104,7 @@ export default function Home() {
                     alt={article.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     onError={(e) => { e.target.onerror = null; e.target.src = article.fallbackImage || `https://placehold.co/800x500/0f172a/ffffff?text=${encodeURIComponent(article.category)}`; }}
+                  />
                 </div>
                 <span className="text-brand-accent font-bold uppercase tracking-wider text-[10px] mb-2">
                   {article.category}
