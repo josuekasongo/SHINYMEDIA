@@ -1,9 +1,14 @@
 import { useParams, Link } from 'react-router-dom';
-import { getArticlesByCategory } from '../../data/mockArticles';
+import { useArticles } from '../../context/ArticleContext';
 
 export default function Category() {
   const { name } = useParams();
-  const articles = getArticlesByCategory(name || '');
+  const { articles: allArticles } = useArticles();
+  
+  // Filter by category and ensure the article is published
+  const articles = allArticles.filter(
+    (a) => a.category.toLowerCase() === (name || '').toLowerCase() && (a.status || 'published') === 'published'
+  );
 
   return (
     <div className="bg-slate-50 min-h-screen py-12">
