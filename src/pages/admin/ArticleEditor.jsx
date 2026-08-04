@@ -8,7 +8,10 @@ import {
   AlertCircle, 
   Sparkles,
   Eye,
-  Send
+  Send,
+  Upload,
+  X,
+  Link as LinkIcon
 } from 'lucide-react';
 import { useArticles } from '../../context/ArticleContext';
 
@@ -30,6 +33,7 @@ function ArticleEditor() {
     isFeatured: false
   });
 
+  const [showUrlInput, setShowUrlInput] = useState(false);
   const [error, setError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -223,33 +227,124 @@ function ArticleEditor() {
           </div>
         </div>
 
-        {/* Image URL & Preview */}
-        <div>
-          <label className="block text-xs font-extrabold uppercase tracking-wider text-slate-300 mb-2">
-            URL de l'image de couverture
+        {/* Image Selection & Preview */}
+        <div className="space-y-3">
+          <label className="block text-xs font-extrabold uppercase tracking-wider text-slate-300">
+            Photo de l'annonce / Couverture *
           </label>
-          <div className="space-y-3">
-            <input 
-              type="url" 
-              name="imageUrl"
-              value={formData.imageUrl}
-              onChange={handleChange}
-              placeholder="https://images.unsplash.com/..." 
-              className="w-full p-3.5 bg-slate-900/90 border border-slate-700/80 rounded-xl text-slate-200 placeholder-slate-500 focus:outline-none focus:border-red-500 text-sm"
-            />
-            {formData.imageUrl && (
-              <div className="relative w-full h-48 rounded-xl overflow-hidden bg-slate-900 border border-slate-700/80">
+          <p className="text-xs text-slate-400">
+            Choisissez une photo depuis votre appareil, sélectionnez une image suggérée ou indiquez un lien web.
+          </p>
+
+          {/* Mode switch tabs & Uploader */}
+          <div className="bg-slate-900/90 border border-slate-700/80 rounded-xl p-4 space-y-4">
+            <div className="flex flex-wrap gap-2">
+              <label className="flex-1 min-w-[140px] cursor-pointer">
+                <input 
+                  type="file" 
+                  accept="image/*" 
+                  className="hidden" 
+                  onChange={(e) => {
+                    const file = e.target.files && e.target.files[0];
+                    if (file) {
+                      const reader = new FileReader();
+                      reader.onloadend = () => {
+                        setFormData(prev => ({ ...prev, imageUrl: reader.result }));
+                      };
+                      reader.readAsDataURL(file);
+                    }
+                  }}
+                />
+                <div className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-red-600/20 hover:bg-red-600/30 border border-red-500/40 text-red-300 font-semibold text-xs transition-all">
+                  <Upload className="w-4 h-4" /> Importer un fichier
+                </div>
+              </label>
+
+              <button
+                type="button"
+                onClick={() => setShowUrlInput(!showUrlInput)}
+                className={`py-2.5 px-4 rounded-lg border font-semibold text-xs flex items-center justify-center gap-2 transition-all ${
+                  showUrlInput 
+                    ? 'bg-slate-700 border-slate-500 text-white' 
+                    : 'bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700'
+                }`}
+              >
+                <LinkIcon className="w-4 h-4" /> Lien URL Web
+              </button>
+            </div>
+
+            {/* URL Input field if toggled or if custom URL is set */}
+            {(showUrlInput || (formData.imageUrl && !formData.imageUrl.startsWith('data:'))) && (
+              <div className="pt-2">
+                <input 
+                  type="url" 
+                  name="imageUrl"
+                  value={formData.imageUrl}
+                  onChange={handleChange}
+                  placeholder="https://images.unsplash.com/..." 
+                  className="w-full p-3 bg-slate-950 border border-slate-700 rounded-lg text-slate-200 placeholder-slate-500 focus:outline-none focus:border-red-500 text-xs"
+                />
+              </div>
+            )}
+
+            {/* Preset Images Gallery */}
+            <div>
+              <p className="text-xs font-semibold text-slate-400 mb-2">Ou choisissez parmi nos images suggérées :</p>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                {[
+                  { name: 'Économie', url: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&h=500&fit=crop&auto=format' },
+                  { name: 'Politique', url: 'https://images.unsplash.com/photo-1541872526868-b7fdb2ebc413?w=800&h=500&fit=crop&auto=format' },
+                  { name: 'Culture', url: 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=800&h=500&fit=crop&auto=format' },
+                  { name: 'Sport', url: 'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=800&h=500&fit=crop&auto=format' },
+                  { name: 'Technologie', url: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&h=500&fit=crop&auto=format' },
+                  { name: 'Société', url: 'https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?w=800&h=500&fit=crop&auto=format' }
+                ].map((preset, idx) => (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => setFormData(prev => ({ ...prev, imageUrl: preset.url }))}
+                    className={`relative rounded-lg overflow-hidden h-16 border-2 transition-all group ${
+                      formData.imageUrl === preset.url ? 'border-red-500 ring-2 ring-red-500/50' : 'border-transparent hover:border-slate-500'
+                    }`}
+                  >
+                    <img src={preset.url} alt={preset.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+                    <div className="absolute inset-0 bg-black/40 flex items-center justify-center p-1">
+                      <span className="text-[10px] font-bold text-white tracking-wide truncate">{preset.name}</span>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Selected Image Preview */}
+            {formData.imageUrl ? (
+              <div className="relative w-full h-56 rounded-xl overflow-hidden bg-slate-950 border border-slate-700/80 mt-4 group">
                 <img 
                   src={formData.imageUrl} 
-                  alt="Aperçu de la couverture" 
+                  alt="Aperçu de la couverture choisie" 
                   className="w-full h-full object-cover"
                   onError={(e) => {
                     e.target.style.display = 'none';
                   }}
                 />
-                <div className="absolute bottom-2 left-2 bg-slate-950/80 text-slate-300 px-3 py-1 rounded-lg text-xs font-semibold backdrop-blur-md">
-                  Aperçu de la couverture
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent flex items-end justify-between p-4">
+                  <div className="bg-slate-900/90 border border-slate-700 text-slate-200 px-3 py-1 rounded-lg text-xs font-semibold backdrop-blur-md flex items-center gap-1.5">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" /> Photo sélectionnée
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setFormData(prev => ({ ...prev, imageUrl: '' }))}
+                    className="px-3 py-1 rounded-lg bg-rose-600/80 hover:bg-rose-600 text-white text-xs font-semibold backdrop-blur-md flex items-center gap-1 transition-all"
+                  >
+                    <X className="w-3.5 h-3.5" /> Retirer la photo
+                  </button>
                 </div>
+              </div>
+            ) : (
+              <div className="border-2 border-dashed border-slate-700 rounded-xl p-6 text-center text-slate-400">
+                <ImageIcon className="w-8 h-8 mx-auto text-slate-500 mb-2" />
+                <p className="text-xs font-medium">Aucune photo sélectionnée pour l'instant.</p>
+                <p className="text-[11px] text-slate-500 mt-1">Veuillez choisir une photo ci-dessus pour illustrer votre annonce.</p>
               </div>
             )}
           </div>
