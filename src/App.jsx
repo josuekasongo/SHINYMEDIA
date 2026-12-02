@@ -5,6 +5,7 @@ import Home from './pages/public/Home';
 import Services from './pages/public/Services';
 import APropos from './pages/public/APropos';
 import Contact from './pages/public/Contact';
+import Autres from './pages/public/Autres';
 import ArticleDetail from './pages/public/ArticleDetail';
 import Category from './pages/public/Category';
 import AdminDashboard from './pages/admin/AdminDashboard';
@@ -27,6 +28,7 @@ function App() {
             <Route path="services" element={<Services />} />
             <Route path="apropos" element={<APropos />} />
             <Route path="contact" element={<Contact />} />
+            <Route path="autres" element={<Autres />} />
           </Route>
 
           {/* Admin Routes */}

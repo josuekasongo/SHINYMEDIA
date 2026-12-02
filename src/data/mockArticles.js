@@ -4,6 +4,7 @@ const FALLBACK_IMAGES = {
   culture:   'https://placehold.co/800x500/4a0e8f/ffffff?text=Culture',
   sport:     'https://placehold.co/800x500/1a472a/ffffff?text=Sport',
   societe:   'https://placehold.co/800x500/2c3e50/ffffff?text=Societe',
+  autres:    'https://placehold.co/800x500/7f1d1d/ffffff?text=Autres',
 };
 
 export const mockArticles = [
@@ -65,6 +66,30 @@ export const mockArticles = [
     fallbackImage: FALLBACK_IMAGES.societe,
     author: "Lucas Tremblay",
     date: "2024-05-08T11:20:00Z",
+    isFeatured: false
+  },
+  {
+    id: '6',
+    title: "Intelligence artificielle et médias locaux : quelles opportunités ?",
+    summary: "Comment les rédactions indépendantes adoptent de nouveaux outils numériques pour enrichir l'information de proximité.",
+    content: "La transformation numérique ouvre de nouvelles perspectives pour les médias africains. De la production audio automatisée à l'archivage intelligent, les rédactions explorent des outils capables d'amplifier la voix des communautés locales.\n\nChez SHINY MÉDIA, l'innovation reste au service de la rigueur journalistique et de la vérification des faits.",
+    category: "Autres",
+    imageUrl: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&h=500&fit=crop&auto=format",
+    fallbackImage: FALLBACK_IMAGES.autres,
+    author: "Rédaction SHINY",
+    date: "2024-05-13T08:30:00Z",
+    isFeatured: false
+  },
+  {
+    id: '7',
+    title: "Lancement de la nouvelle saison de podcasts SHINY Studio",
+    summary: "Des échanges sans filtre avec des entrepreneurs, artistes et acteurs du changement à travers la RDC.",
+    content: "Notre studio ouvre ses micros pour une série hebdomadaire dédiée aux parcours inspirants. Chaque épisode met en lumière des initiatives concrètes dans l'éducation, la tech, l'art et l'entrepreneuriat.\n\nRetrouvez nos formats audio et découvrez nos solutions de production depuis la page Services.",
+    category: "Autres",
+    imageUrl: "https://images.unsplash.com/photo-1478737270239-2f02b77fc618?w=800&h=500&fit=crop&auto=format",
+    fallbackImage: FALLBACK_IMAGES.autres,
+    author: "Rédaction SHINY",
+    date: "2024-05-14T12:00:00Z",
     isFeatured: false
   }
 ];

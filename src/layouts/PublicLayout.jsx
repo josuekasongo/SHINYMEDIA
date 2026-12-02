@@ -16,7 +16,8 @@ function PublicLayout() {
     { name: "Économie", path: "/category/economie" },
     { name: "Société", path: "/category/societe" },
     { name: "Culture", path: "/category/culture" },
-    { name: "Sport", path: "/category/sport" }
+    { name: "Sport", path: "/category/sport" },
+    { name: "Autres", path: "/autres" }
   ];
 
   return (
@@ -135,6 +136,7 @@ function PublicLayout() {
               <Link to="/category/economie" className="hover:text-brand-accent transition-colors flex items-center gap-2"><ChevronRight className="w-4 h-4 text-slate-600" /> Économie</Link>
               <Link to="/category/societe" className="hover:text-brand-accent transition-colors flex items-center gap-2"><ChevronRight className="w-4 h-4 text-slate-600" /> Société</Link>
               <Link to="/category/culture" className="hover:text-brand-accent transition-colors flex items-center gap-2"><ChevronRight className="w-4 h-4 text-slate-600" /> Culture</Link>
+              <Link to="/autres" className="hover:text-brand-accent transition-colors flex items-center gap-2"><ChevronRight className="w-4 h-4 text-slate-600" /> Autres</Link>
             </nav>
           </div>
 

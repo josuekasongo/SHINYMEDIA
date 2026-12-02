@@ -208,6 +208,7 @@ function ArticleEditor() {
               <option value="Société">Société</option>
               <option value="Culture">Culture</option>
               <option value="Sport">Sport</option>
+              <option value="Autres">Autres</option>
             </select>
           </div>
 
