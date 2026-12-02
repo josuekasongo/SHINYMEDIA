@@ -1,14 +1,23 @@
 import { useState } from 'react';
-import { Outlet, Link, useLocation } from 'react-router-dom';
+import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
 import { Facebook, Instagram, Twitter, Youtube, ChevronRight, Menu, X, Search } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import Logo from '../components/Logo';
 
 function PublicLayout() {
   const location = useLocation();
+  const navigate = useNavigate();
   const isActive = (path) => location.pathname === path || (path !== '/' && location.pathname.startsWith(path));
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
   const { t } = useTranslation();
+
+  const handleSearchSubmit = (e) => {
+    e.preventDefault();
+    const trimmed = searchQuery.trim();
+    setIsMobileMenuOpen(false);
+    navigate(trimmed ? `/recherche?q=${encodeURIComponent(trimmed)}` : '/recherche');
+  };
 
   const categories = [
     { name: "À la Une", path: "/" },
@@ -52,10 +61,23 @@ function PublicLayout() {
           
           {/* Desktop Search/Socials */}
           <div className="hidden md:flex items-center gap-4">
-             <div className="relative">
-                <input type="text" placeholder="Rechercher..." className="pl-10 pr-4 py-2 rounded-full border border-slate-200 bg-slate-50 focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary text-sm font-sans" />
-                <Search className="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" />
-             </div>
+             <form onSubmit={handleSearchSubmit} className="relative">
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Rechercher..."
+                  aria-label="Rechercher un article"
+                  className="pl-10 pr-4 py-2 rounded-full border border-slate-200 bg-slate-50 focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary text-sm font-sans"
+                />
+                <button
+                  type="submit"
+                  aria-label="Lancer la recherche"
+                  className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"
+                >
+                  <Search className="w-4 h-4" />
+                </button>
+             </form>
           </div>
         </div>
 
@@ -88,10 +110,23 @@ function PublicLayout() {
                 {cat.name}
               </Link>
             ))}
-            <div className="relative mt-4">
-                <input type="text" placeholder="Rechercher..." className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:outline-none text-sm" />
-                <Search className="w-5 h-5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-             </div>
+            <form onSubmit={handleSearchSubmit} className="relative mt-4">
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Rechercher..."
+                  aria-label="Rechercher un article"
+                  className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:outline-none text-sm font-normal normal-case tracking-normal"
+                />
+                <button
+                  type="submit"
+                  aria-label="Lancer la recherche"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"
+                >
+                  <Search className="w-5 h-5" />
+                </button>
+             </form>
           </nav>
         )}
       </header>

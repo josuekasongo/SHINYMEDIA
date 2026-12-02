@@ -1,11 +1,33 @@
 import { useParams, Link } from 'react-router-dom';
-import { getArticleById, getLatestArticles } from '../../data/mockArticles';
+import { useArticles } from '../../context/ArticleContext';
 import { ArrowLeft, Share2, Facebook, Twitter, Linkedin } from 'lucide-react';
+
+const normalizeCategorySlug = (value = '') =>
+  value
+    .toString()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim();
 
 export default function ArticleDetail() {
   const { id } = useParams();
+  const { articles, getArticleById } = useArticles();
   const article = getArticleById(id);
-  const relatedArticles = getLatestArticles(3);
+
+  const publishedOthers = articles
+    .filter((a) => a.id !== id && (a.status || 'published') === 'published')
+    .sort((a, b) => new Date(b.date) - new Date(a.date));
+
+  const sameCategory = article
+    ? publishedOthers.filter(
+        (a) => normalizeCategorySlug(a.category) === normalizeCategorySlug(article.category)
+      )
+    : [];
+  const relatedArticles = [
+    ...sameCategory,
+    ...publishedOthers.filter((a) => !sameCategory.some((s) => s.id === a.id))
+  ].slice(0, 3);
 
   if (!article) {
     return (
@@ -27,7 +49,10 @@ export default function ArticleDetail() {
         <div className="mb-8">
           <Link to="/" className="text-sm font-sans text-slate-500 hover:text-brand-accent transition-colors">Accueil</Link>
           <span className="text-slate-400 mx-2">/</span>
-          <Link to={`/category/${article.category.toLowerCase()}`} className="text-sm font-sans text-brand-accent font-bold uppercase tracking-widest hover:underline">
+          <Link
+            to={normalizeCategorySlug(article.category) === 'autres' ? '/autres' : `/category/${normalizeCategorySlug(article.category)}`}
+            className="text-sm font-sans text-brand-accent font-bold uppercase tracking-widest hover:underline"
+          >
             {article.category}
           </Link>
         </div>
@@ -67,7 +92,7 @@ export default function ArticleDetail() {
         {/* Featured Image */}
         <div className="aspect-video rounded-xl overflow-hidden mb-12 bg-slate-200">
           <img 
-            src={article.imageUrl} 
+            src={article.imageUrl || article.fallbackImage} 
             alt={article.title} 
             className="w-full h-full object-cover"
             onError={(e) => { e.target.onerror = null; e.target.src = article.fallbackImage || `https://placehold.co/800x500/0f172a/ffffff?text=${encodeURIComponent(article.category)}`; }}
@@ -91,8 +116,13 @@ export default function ArticleDetail() {
           <div className="grid md:grid-cols-3 gap-8">
             {relatedArticles.map((rel) => (
               <Link key={rel.id} to={`/article/${rel.id}`} className="group flex flex-col">
-                <div className="aspect-video rounded-lg overflow-hidden mb-4">
-                  <img src={rel.imageUrl} alt={rel.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                <div className="aspect-video rounded-lg overflow-hidden mb-4 bg-slate-200">
+                  <img
+                    src={rel.imageUrl || rel.fallbackImage}
+                    alt={rel.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    onError={(e) => { e.target.onerror = null; e.target.src = rel.fallbackImage || `https://placehold.co/800x500/0f172a/ffffff?text=${encodeURIComponent(rel.category)}`; }}
+                  />
                 </div>
                 <h3 className="text-lg font-bold group-hover:text-brand-accent transition-colors leading-snug font-serif">
                   {rel.title}

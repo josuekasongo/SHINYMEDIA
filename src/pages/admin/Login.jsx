@@ -1,5 +1,7 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { ArrowLeft, Lock, Mail, ShieldCheck } from 'lucide-react';
+import Logo from '../../components/Logo';
 
 function Login() {
   const [email, setEmail] = useState('');
@@ -9,38 +11,77 @@ function Login() {
   const handleLogin = (e) => {
     e.preventDefault();
     // TODO: Implement actual Firebase Auth login here
-    console.log('Logging in with', email);
     navigate('/admin');
   };
 
   return (
-    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100vh', backgroundColor: 'var(--color-bg-dark)' }}>
-      <div className="card" style={{ width: '100%', maxWidth: '400px', textAlign: 'center' }}>
-        <h2 style={{ marginBottom: '2rem', color: 'var(--color-primary)' }}>Espace Administrateur</h2>
-        <form onSubmit={handleLogin} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-          <input 
-            type="email" 
-            placeholder="Email" 
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            style={{ padding: '0.75rem', borderRadius: '0.5rem', border: '1px solid var(--color-border)', backgroundColor: 'rgba(0,0,0,0.2)', color: 'white' }}
-            required
-          />
-          <input 
-            type="password" 
-            placeholder="Mot de passe" 
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            style={{ padding: '0.75rem', borderRadius: '0.5rem', border: '1px solid var(--color-border)', backgroundColor: 'rgba(0,0,0,0.2)', color: 'white' }}
-            required
-          />
-          <button type="submit" className="btn-primary" style={{ marginTop: '1rem' }}>
+    <div className="min-h-screen bg-slate-900 flex items-center justify-center px-6 py-12 font-sans relative overflow-hidden">
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(185,28,28,0.18)_0%,transparent_60%)]" />
+
+      <div className="w-full max-w-md bg-slate-800/90 backdrop-blur-xl border border-slate-700/70 rounded-3xl p-8 shadow-2xl relative z-10">
+        <div className="flex flex-col items-center text-center mb-8">
+          <div className="bg-white p-2.5 rounded-2xl shadow-lg mb-4">
+            <Logo className="h-12 w-auto text-slate-900" />
+          </div>
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-emerald-400 mb-2">
+            <ShieldCheck className="w-3.5 h-3.5" /> Espace Rédaction
+          </span>
+          <h1 className="text-2xl font-bold text-white font-serif">
+            Connexion Administrateur
+          </h1>
+        </div>
+
+        <form onSubmit={handleLogin} className="space-y-4">
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+              Adresse email
+            </label>
+            <div className="relative">
+              <Mail className="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" />
+              <input
+                type="email"
+                placeholder="redaction@shinymedia.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-700 bg-slate-900/90 text-white placeholder-slate-500 focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 text-sm"
+                required
+              />
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+              Mot de passe
+            </label>
+            <div className="relative">
+              <Lock className="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" />
+              <input
+                type="password"
+                placeholder="••••••••"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-700 bg-slate-900/90 text-white placeholder-slate-500 focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 text-sm"
+                required
+              />
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            className="w-full mt-2 py-3.5 rounded-xl bg-gradient-to-r from-red-600 to-rose-700 hover:from-red-500 hover:to-rose-600 text-white font-bold text-sm transition-all shadow-lg shadow-red-900/30"
+          >
             Se connecter
           </button>
         </form>
-        <a href="/" style={{ display: 'block', marginTop: '2rem', color: 'var(--color-text-muted)', fontSize: '0.9rem' }}>
-          &larr; Retour au site
-        </a>
+
+        <div className="mt-6 pt-5 border-t border-slate-700/60 text-center">
+          <Link
+            to="/"
+            className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4" /> Retour au site
+          </Link>
+        </div>
       </div>
     </div>
   );

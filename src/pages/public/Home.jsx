@@ -17,9 +17,15 @@ export default function Home() {
         <span className="font-bold uppercase tracking-wider mr-4 shrink-0 flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-white animate-pulse"></span> En Direct
         </span>
-        <div className="truncate">
-          Tensions géopolitiques : Nouvelles mesures annoncées lors du sommet régional...
-        </div>
+        {latestArticles[0] ? (
+          <Link to={`/article/${latestArticles[0].id}`} className="truncate hover:underline">
+            {latestArticles[0].title}
+          </Link>
+        ) : (
+          <div className="truncate">
+            Bienvenue sur SHINY MÉDIA — Informer • Inspirer • Impacter
+          </div>
+        )}
       </div>
 
       <div className="max-w-7xl mx-auto px-6 py-12">
