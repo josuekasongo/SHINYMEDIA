@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Outlet, Navigate, Link, useLocation, useNavigate } from 'react-router-dom';
 import { 
   LayoutDashboard, 
@@ -9,15 +9,39 @@ import {
   X, 
   ShieldCheck,
   Sparkles,
-  Inbox
+  Inbox,
+  Settings
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { messagesApi } from '../services/api';
 
 function AdminLayout() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [unreadCount, setUnreadCount] = useState(0);
   const location = useLocation();
   const navigate = useNavigate();
   const { user, isAuthenticated, isLoading, logout } = useAuth();
+
+  useEffect(() => {
+    if (!isAuthenticated) return;
+    let active = true;
+
+    async function loadUnread() {
+      try {
+        const res = await messagesApi.list();
+        if (active && Array.isArray(res.messages)) {
+          setUnreadCount(res.messages.filter((m) => !m.isRead).length);
+        }
+      } catch {
+        // Ignorer si hors-ligne
+      }
+    }
+
+    loadUnread();
+    return () => {
+      active = false;
+    };
+  }, [isAuthenticated, location.pathname]);
 
   if (isLoading) {
     return (
@@ -35,7 +59,8 @@ function AdminLayout() {
   const navItems = [
     { label: 'Tableau de bord', path: '/admin', icon: LayoutDashboard },
     { label: 'Nouveau contenu', path: '/admin/editor', icon: PlusCircle },
-    { label: 'Messages reçus', path: '/admin/messages', icon: Inbox },
+    { label: 'Messages reçus', path: '/admin/messages', icon: Inbox, badge: unreadCount },
+    { label: 'Paramètres', path: '/admin/settings', icon: Settings },
   ];
 
   const closeSidebar = () => setIsSidebarOpen(false);
@@ -124,7 +149,12 @@ function AdminLayout() {
                   `}
                 >
                   <Icon className={`w-5 h-5 ${isActive ? 'text-white' : 'text-slate-400'}`} />
-                  <span>{item.label}</span>
+                  <span className="flex-1">{item.label}</span>
+                  {item.badge > 0 && (
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500 text-slate-950">
+                      {item.badge}
+                    </span>
+                  )}
                 </Link>
               );
             })}

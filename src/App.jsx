@@ -12,6 +12,7 @@ import Category from './pages/public/Category';
 import AdminDashboard from './pages/admin/AdminDashboard';
 import ArticleEditor from './pages/admin/ArticleEditor';
 import AdminMessages from './pages/admin/AdminMessages';
+import AdminSettings from './pages/admin/AdminSettings';
 import Login from './pages/admin/Login';
 import ScrollToTop from './components/ScrollToTop';
 import { AuthProvider } from './context/AuthContext';
@@ -43,6 +44,7 @@ function App() {
               <Route path="editor" element={<ArticleEditor />} />
               <Route path="editor/:id" element={<ArticleEditor />} />
               <Route path="messages" element={<AdminMessages />} />
+              <Route path="settings" element={<AdminSettings />} />
             </Route>
             
             {/* Fallback */}

@@ -128,3 +128,16 @@ export const messagesApi = {
       method: 'DELETE',
     }),
 };
+
+export const usersApi = {
+  list: () => apiRequest('/users.php', { method: 'GET' }),
+  create: (payload) =>
+    apiRequest('/users.php', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+  remove: (id) =>
+    apiRequest(`/users.php?id=${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+    }),
+};
