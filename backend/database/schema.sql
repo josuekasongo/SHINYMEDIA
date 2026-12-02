@@ -10,6 +10,10 @@ CREATE TABLE IF NOT EXISTS `users` (
   `email` VARCHAR(180) NOT NULL,
   `password_hash` VARCHAR(255) NOT NULL,
   `role` ENUM('admin', 'redacteur') NOT NULL DEFAULT 'redacteur',
+  `token_version` INT UNSIGNED NOT NULL DEFAULT 1,
+  `must_change_password` TINYINT(1) NOT NULL DEFAULT 0,
+  `is_active` TINYINT(1) NOT NULL DEFAULT 1,
+  `last_login_at` DATETIME NULL,
   `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
   UNIQUE KEY `uq_users_email` (`email`)
@@ -110,9 +114,35 @@ INSERT IGNORE INTO `categories` (`id`, `name`, `slug`, `custom_path`, `sort_orde
 (6, 'Sport', 'sport', NULL, 6, 1),
 (7, 'Autres', 'autres', '/autres', 7, 1);
 
--- Compte administrateur par défaut (email: redaction@shinymedia.com / mot de passe: Shiny@2026)
-INSERT IGNORE INTO `users` (`id`, `name`, `email`, `password_hash`, `role`) VALUES
-(1, 'Rédaction SHINY', 'redaction@shinymedia.com', '$2y$10$5xlMX/m0th/ogWehVbhNAOHHm7LhpxlcPdUQGc3VQDdTOejYtUSbC', 'admin');
+CREATE TABLE IF NOT EXISTS `rate_limits` (
+  `rate_key` CHAR(64) NOT NULL,
+  `attempts` INT UNSIGNED NOT NULL DEFAULT 1,
+  `reset_at` INT UNSIGNED NOT NULL,
+  PRIMARY KEY (`rate_key`),
+  KEY `idx_rate_reset` (`reset_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `audit_logs` (
+  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `user_id` INT UNSIGNED NULL,
+  `actor_email` VARCHAR(180) NOT NULL,
+  `action` VARCHAR(80) NOT NULL,
+  `entity` VARCHAR(80) NOT NULL,
+  `entity_id` VARCHAR(64) NULL,
+  `details` VARCHAR(500) NULL,
+  `ip_address` VARCHAR(45) NOT NULL,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_audit_created` (`created_at`),
+  KEY `idx_audit_user` (`user_id`),
+  CONSTRAINT `fk_audit_user`
+    FOREIGN KEY (`user_id`) REFERENCES `users` (`id`)
+    ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Compte administrateur par défaut (email: redaction@shinymedia.com / mot de passe initial: Shiny@2026)
+INSERT IGNORE INTO `users` (`id`, `name`, `email`, `password_hash`, `role`, `must_change_password`) VALUES
+(1, 'Rédaction SHINY', 'redaction@shinymedia.com', '$2y$10$5xlMX/m0th/ogWehVbhNAOHHm7LhpxlcPdUQGc3VQDdTOejYtUSbC', 'admin', 1);
 
 -- Articles initiaux
 INSERT IGNORE INTO `articles` (`id`, `title`, `summary`, `content`, `category`, `image_url`, `fallback_image`, `author`, `status`, `is_featured`, `views`, `user_id`, `published_at`) VALUES

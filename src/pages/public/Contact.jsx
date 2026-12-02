@@ -14,7 +14,8 @@ export default function Contact() {
     name: '',
     email: '',
     subject: '',
-    message: ''
+    message: '',
+    website: ''
   });
 
   const handleChange = (e) => {
@@ -30,12 +31,12 @@ export default function Contact() {
     try {
       await messagesApi.send(formData);
       setFormStatus('success');
-      setFormData({ name: '', email: '', subject: '', message: '' });
+      setFormData({ name: '', email: '', subject: '', message: '', website: '' });
       setTimeout(() => setFormStatus('idle'), 4000);
     } catch (err) {
       if (err.message === 'BACKEND_UNAVAILABLE' || err.message === 'BACKEND_UNREACHABLE') {
         setFormStatus('success');
-        setFormData({ name: '', email: '', subject: '', message: '' });
+        setFormData({ name: '', email: '', subject: '', message: '', website: '' });
         setTimeout(() => setFormStatus('idle'), 4000);
       } else {
         setErrorMsg(err.message || "Impossible d'envoyer votre message.");
@@ -126,6 +127,16 @@ export default function Contact() {
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-6">
+                    <input
+                      type="text"
+                      name="website"
+                      value={formData.website}
+                      onChange={handleChange}
+                      tabIndex={-1}
+                      autoComplete="off"
+                      aria-hidden="true"
+                      className="hidden"
+                    />
                     {errorMsg && (
                       <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-xl text-sm flex items-center gap-2">
                         <AlertCircle className="w-4 h-4 shrink-0" />

@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import {
+  Activity,
   AlertCircle,
+  AlertTriangle,
   CheckCircle2,
   KeyRound,
   ShieldCheck,
@@ -9,10 +11,10 @@ import {
   Users
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
-import { authApi, usersApi } from '../../services/api';
+import { auditApi, authApi, usersApi } from '../../services/api';
 
 function AdminSettings() {
-  const { user } = useAuth();
+  const { user, updateSession } = useAuth();
   const isAdmin = user?.role === 'admin';
 
   const [passwordForm, setPasswordForm] = useState({
@@ -34,32 +36,41 @@ function AdminSettings() {
   });
   const [creatingUser, setCreatingUser] = useState(false);
 
+  const [auditLogs, setAuditLogs] = useState([]);
+  const [loadingLogs, setLoadingLogs] = useState(isAdmin);
+
   useEffect(() => {
     if (!isAdmin) return;
     let active = true;
 
-    async function fetchUsers() {
+    async function fetchAdminData() {
       setLoadingTeam(true);
+      setLoadingLogs(true);
       try {
-        const res = await usersApi.list();
+        const [usersRes, logsRes] = await Promise.all([
+          usersApi.list(),
+          auditApi.list(30),
+        ]);
         if (active) {
-          setTeam(res.users || []);
+          setTeam(usersRes.users || []);
+          setAuditLogs(logsRes.logs || []);
         }
       } catch (err) {
         if (active) {
           setTeamFeedback({
             type: 'error',
-            text: err.message || 'Impossible de charger les comptes de la rédaction.',
+            text: err.message || 'Impossible de charger les paramètres administrateur.',
           });
         }
       } finally {
         if (active) {
           setLoadingTeam(false);
+          setLoadingLogs(false);
         }
       }
     }
 
-    fetchUsers();
+    fetchAdminData();
     return () => {
       active = false;
     };
@@ -69,10 +80,10 @@ function AdminSettings() {
     e.preventDefault();
     setPasswordFeedback({ type: '', text: '' });
 
-    if (passwordForm.newPassword.length < 6) {
+    if (passwordForm.newPassword.length < 8) {
       setPasswordFeedback({
         type: 'error',
-        text: 'Le nouveau mot de passe doit contenir au moins 6 caractères.',
+        text: 'Le nouveau mot de passe doit contenir au moins 8 caractères.',
       });
       return;
     }
@@ -91,6 +102,9 @@ function AdminSettings() {
         passwordForm.currentPassword,
         passwordForm.newPassword
       );
+      if (res.token && res.user) {
+        updateSession(res.token, res.user);
+      }
       setPasswordFeedback({
         type: 'success',
         text: res.message || 'Mot de passe mis à jour.',
@@ -109,6 +123,15 @@ function AdminSettings() {
   const handleCreateUser = async (e) => {
     e.preventDefault();
     setTeamFeedback({ type: '', text: '' });
+
+    if (newUser.password.length < 8) {
+      setTeamFeedback({
+        type: 'error',
+        text: 'Le mot de passe du nouveau compte doit contenir au moins 8 caractères.',
+      });
+      return;
+    }
+
     setCreatingUser(true);
 
     try {
@@ -147,12 +170,26 @@ function AdminSettings() {
     <div className="space-y-8 max-w-5xl mx-auto">
       <div className="bg-slate-800/90 p-6 sm:p-8 rounded-2xl border border-slate-700/60 shadow-xl">
         <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-          Paramètres de la Rédaction
+          Paramètres &amp; Sécurité
         </h1>
         <p className="text-slate-400 text-sm sm:text-base mt-1">
-          Sécurisez votre compte et gérez les accès de votre équipe éditoriale.
+          Sécurisez votre compte, gérez les accès de la rédaction et consultez le journal d'audit.
         </p>
       </div>
+
+      {user?.mustChangePassword && (
+        <div className="bg-amber-950/70 border border-amber-500/50 rounded-2xl p-5 flex items-start gap-3 text-amber-200">
+          <AlertTriangle className="w-6 h-6 text-amber-400 shrink-0 mt-0.5" />
+          <div>
+            <h2 className="font-bold text-amber-300 text-sm uppercase tracking-wider">
+              Alerte de sécurité : mot de passe initial actif
+            </h2>
+            <p className="text-xs sm:text-sm mt-1 leading-relaxed">
+              Vous utilisez encore le mot de passe par défaut. Avant de mettre le site en ligne, veuillez définir un nouveau mot de passe fort (8 caractères minimum) ci-dessous.
+            </p>
+          </div>
+        </div>
+      )}
 
       {/* Password Update Card */}
       <section className="bg-slate-800/80 border border-slate-700/60 rounded-2xl p-6 sm:p-8 shadow-xl">
@@ -202,12 +239,12 @@ function AdminSettings() {
           </div>
           <div>
             <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1.5">
-              Nouveau mot de passe
+              Nouveau (8+ caractères)
             </label>
             <input
               type="password"
               required
-              minLength={6}
+              minLength={8}
               value={passwordForm.newPassword}
               onChange={(e) =>
                 setPasswordForm((p) => ({ ...p, newPassword: e.target.value }))
@@ -222,7 +259,7 @@ function AdminSettings() {
             <input
               type="password"
               required
-              minLength={6}
+              minLength={8}
               value={passwordForm.confirmPassword}
               onChange={(e) =>
                 setPasswordForm((p) => ({ ...p, confirmPassword: e.target.value }))
@@ -275,7 +312,6 @@ function AdminSettings() {
             </div>
           )}
 
-          {/* Create Editor Form */}
           <form
             onSubmit={handleCreateUser}
             className="grid sm:grid-cols-4 gap-3 bg-slate-900/60 p-4 rounded-xl border border-slate-700/50"
@@ -299,8 +335,8 @@ function AdminSettings() {
             <input
               type="password"
               required
-              minLength={6}
-              placeholder="Mot de passe (6+ car.)"
+              minLength={8}
+              placeholder="Mot de passe (8+ car.)"
               value={newUser.password}
               onChange={(e) => setNewUser((u) => ({ ...u, password: e.target.value }))}
               className="p-3 bg-slate-950 border border-slate-700 rounded-xl text-slate-100 text-sm focus:outline-none focus:border-red-500"
@@ -324,7 +360,6 @@ function AdminSettings() {
             </div>
           </form>
 
-          {/* Users Table */}
           {loadingTeam ? (
             <div className="text-sm text-slate-400 py-4">Chargement de l'équipe...</div>
           ) : (
@@ -367,6 +402,72 @@ function AdminSettings() {
                   </div>
                 );
               })}
+            </div>
+          )}
+        </section>
+      )}
+
+      {/* Audit Log Viewer (Admin only) */}
+      {isAdmin && (
+        <section className="bg-slate-800/80 border border-slate-700/60 rounded-2xl p-6 sm:p-8 shadow-xl space-y-5">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center">
+              <Activity className="w-5 h-5" />
+            </div>
+            <div>
+              <h2 className="text-xl font-bold text-white">Journal d'Audit (Sécurité)</h2>
+              <p className="text-xs text-slate-400">
+                Historique récent des connexions, tentatives échouées et modifications effectuées.
+              </p>
+            </div>
+          </div>
+
+          {loadingLogs ? (
+            <div className="text-sm text-slate-400">Chargement du journal...</div>
+          ) : auditLogs.length === 0 ? (
+            <div className="text-sm text-slate-500">Aucun événement enregistré pour l'instant.</div>
+          ) : (
+            <div className="overflow-x-auto rounded-xl border border-slate-700/60">
+              <table className="w-full text-left text-xs">
+                <thead className="bg-slate-900/70 text-slate-400 uppercase tracking-wider">
+                  <tr>
+                    <th className="p-3">Date</th>
+                    <th className="p-3">Utilisateur</th>
+                    <th className="p-3">Action</th>
+                    <th className="p-3">Ressource</th>
+                    <th className="p-3">IP</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-700/40 text-slate-300">
+                  {auditLogs.map((log) => (
+                    <tr key={log.id} className="hover:bg-slate-900/40">
+                      <td className="p-3 whitespace-nowrap text-slate-400">
+                        {new Date(log.createdAt).toLocaleString('fr-FR')}
+                      </td>
+                      <td className="p-3 font-medium text-white">{log.actorEmail}</td>
+                      <td className="p-3">
+                        <span
+                          className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
+                            log.action === 'LOGIN_FAILED'
+                              ? 'bg-rose-500/20 text-rose-300'
+                              : log.action === 'DELETE'
+                              ? 'bg-amber-500/20 text-amber-300'
+                              : 'bg-slate-700 text-slate-200'
+                          }`}
+                        >
+                          {log.action}
+                        </span>
+                      </td>
+                      <td className="p-3 text-slate-300">
+                        {log.entity}
+                        {log.entityId ? ` #${log.entityId}` : ''}
+                        {log.details ? ` — ${log.details}` : ''}
+                      </td>
+                      <td className="p-3 font-mono text-slate-400">{log.ipAddress}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
           )}
         </section>

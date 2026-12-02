@@ -10,13 +10,9 @@ try {
     jsonResponse([
         'status' => 'ok',
         'service' => 'SHINY MEDIA API',
-        'database' => 'connected'
+        'database' => 'connected',
+        'environment' => IS_PRODUCTION ? 'production' : 'development',
     ]);
 } catch (Throwable $e) {
-    jsonResponse([
-        'status' => 'error',
-        'service' => 'SHINY MEDIA API',
-        'database' => 'disconnected',
-        'message' => $e->getMessage()
-    ], 500);
+    serverErrorResponse('health_check', $e, 'Service temporairement indisponible.');
 }

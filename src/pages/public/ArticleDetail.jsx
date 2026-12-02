@@ -30,7 +30,7 @@ export default function ArticleDetail() {
 
   const [views, setViews] = useState(article?.views || 0);
   const [comments, setComments] = useState([]);
-  const [commentForm, setCommentForm] = useState({ authorName: '', content: '' });
+  const [commentForm, setCommentForm] = useState({ authorName: '', content: '', website: '' });
   const [submittingComment, setSubmittingComment] = useState(false);
   const [commentFeedback, setCommentFeedback] = useState('');
   const [copied, setCopied] = useState(false);
@@ -106,11 +106,12 @@ export default function ArticleDetail() {
         articleId: Number(article.id),
         authorName: commentForm.authorName.trim(),
         content: commentForm.content.trim(),
+        website: commentForm.website,
       });
       if (res?.comment) {
         setComments((prev) => [res.comment, ...prev]);
       }
-      setCommentForm({ authorName: '', content: '' });
+      setCommentForm({ authorName: '', content: '', website: '' });
       setCommentFeedback('Votre commentaire a été publié.');
     } catch {
       const localComment = {
@@ -120,7 +121,7 @@ export default function ArticleDetail() {
         createdAt: new Date().toISOString(),
       };
       setComments((prev) => [localComment, ...prev]);
-      setCommentForm({ authorName: '', content: '' });
+      setCommentForm({ authorName: '', content: '', website: '' });
       setCommentFeedback('Commentaire ajouté localement.');
     } finally {
       setSubmittingComment(false);
@@ -268,6 +269,16 @@ export default function ArticleDetail() {
           </h2>
 
           <form onSubmit={handleCommentSubmit} className="bg-slate-50 border border-slate-200 rounded-2xl p-6 mb-8 space-y-4">
+            <input
+              type="text"
+              name="website"
+              value={commentForm.website}
+              onChange={(e) => setCommentForm((p) => ({ ...p, website: e.target.value }))}
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="hidden"
+            />
             <div className="grid sm:grid-cols-2 gap-4">
               <input
                 type="text"

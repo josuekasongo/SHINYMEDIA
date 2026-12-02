@@ -16,13 +16,14 @@ function base64UrlDecode(string $data): string
     return base64_decode(strtr($data, '-_', '+/')) ?: '';
 }
 
-function createAuthToken(array $user, int $ttlSeconds = 604800): string
+function createAuthToken(array $user, int $ttlSeconds = 86400): string
 {
     $header = base64UrlEncode(json_encode(['alg' => 'HS256', 'typ' => 'JWT']));
     $payload = base64UrlEncode(json_encode([
         'sub' => (int)$user['id'],
         'email' => $user['email'],
         'role' => $user['role'],
+        'tv' => (int)($user['token_version'] ?? 1),
         'iat' => time(),
         'exp' => time() + $ttlSeconds,
     ]));
@@ -92,11 +93,33 @@ function getAuthenticatedUser(): ?array
 
     try {
         $pdo = getDbConnection();
-        $stmt = $pdo->prepare('SELECT id, name, email, role, created_at FROM users WHERE id = :id LIMIT 1');
+        $stmt = $pdo->prepare(
+            'SELECT id, name, email, role, token_version, must_change_password, is_active, created_at
+             FROM users
+             WHERE id = :id LIMIT 1'
+        );
         $stmt->execute(['id' => (int)$data['sub']]);
         $user = $stmt->fetch();
-        return $user ?: null;
+        if (!$user || !(bool)$user['is_active']) {
+            return null;
+        }
+
+        // Vérifier que le jeton n'a pas été révoqué (déconnexion / changement mot de passe)
+        $tokenVersion = (int)($data['tv'] ?? 1);
+        if ($tokenVersion !== (int)$user['token_version']) {
+            return null;
+        }
+
+        return [
+            'id' => (string)$user['id'],
+            'name' => $user['name'],
+            'email' => $user['email'],
+            'role' => $user['role'],
+            'mustChangePassword' => (bool)$user['must_change_password'],
+            'createdAt' => $user['created_at'],
+        ];
     } catch (Throwable $e) {
+        logBackendError('auth_verify', $e);
         return null;
     }
 }
@@ -105,7 +128,7 @@ function requireAuth(): array
 {
     $user = getAuthenticatedUser();
     if (!$user) {
-        jsonResponse(['error' => 'Authentification requise. Veuillez vous connecter.'], 401);
+        jsonResponse(['error' => 'Session expirée ou invalide. Veuillez vous reconnecter.'], 401);
     }
     return $user;
 }

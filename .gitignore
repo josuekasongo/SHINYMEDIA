@@ -23,6 +23,10 @@ dist-ssr
 *.sln
 *.sw?
 
-# Uploaded backend media
+# Uploaded backend media & secrets
 backend/uploads/*
 !backend/uploads/.gitkeep
+!backend/uploads/.htaccess
+backend/.env
+backend/storage/*
+!backend/storage/.htaccess

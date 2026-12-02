@@ -4,8 +4,18 @@ Options -Indexes
   RewriteEngine On
   RewriteCond %{HTTP:Authorization} .
   RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+  # Bloquer l'accès HTTP direct aux dossiers internes
+  RewriteRule ^(config|helpers|database|storage)(/|$) - [F,L]
 </IfModule>
 
-<FilesMatch "\.(sql|env|log)$">
+<FilesMatch "\.(sql|env|example|log|md|sh|bat|ini)$">
   Require all denied
 </FilesMatch>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>

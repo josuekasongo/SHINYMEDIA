@@ -5,6 +5,13 @@ import { useTranslation } from 'react-i18next';
 import Logo from '../components/Logo';
 import { useSite } from '../context/SiteContext';
 
+function safeExternalUrl(url) {
+  if (!url || typeof url !== 'string') return '#';
+  const trimmed = url.trim();
+  if (/^https?:\/\//i.test(trimmed)) return trimmed;
+  return '#';
+}
+
 function PublicLayout() {
   const location = useLocation();
   const navigate = useNavigate();
@@ -144,16 +151,16 @@ function PublicLayout() {
               {general.footerDesc}
             </p>
             <div className="flex gap-3">
-              <a href={general.facebookUrl || '#'} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-brand-accent hover:text-white transition-all hover:-translate-y-1">
+              <a href={safeExternalUrl(general.facebookUrl)} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-brand-accent hover:text-white transition-all hover:-translate-y-1">
                  <Facebook className="w-5 h-5" />
               </a>
-              <a href={general.instagramUrl || '#'} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-brand-accent hover:text-white transition-all hover:-translate-y-1">
+              <a href={safeExternalUrl(general.instagramUrl)} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-brand-accent hover:text-white transition-all hover:-translate-y-1">
                  <Instagram className="w-5 h-5" />
               </a>
-              <a href={general.twitterUrl || '#'} target="_blank" rel="noopener noreferrer" aria-label="Twitter" className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-brand-accent hover:text-white transition-all hover:-translate-y-1">
+              <a href={safeExternalUrl(general.twitterUrl)} target="_blank" rel="noopener noreferrer" aria-label="Twitter" className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-brand-accent hover:text-white transition-all hover:-translate-y-1">
                  <Twitter className="w-5 h-5" />
               </a>
-              <a href={general.youtubeUrl || '#'} target="_blank" rel="noopener noreferrer" aria-label="YouTube" className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-brand-accent hover:text-white transition-all hover:-translate-y-1">
+              <a href={safeExternalUrl(general.youtubeUrl)} target="_blank" rel="noopener noreferrer" aria-label="YouTube" className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-brand-accent hover:text-white transition-all hover:-translate-y-1">
                  <Youtube className="w-5 h-5" />
               </a>
             </div>
