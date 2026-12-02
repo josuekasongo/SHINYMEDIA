@@ -14,12 +14,15 @@ import {
   Link as LinkIcon
 } from 'lucide-react';
 import { useArticles } from '../../context/ArticleContext';
+import { useSite } from '../../context/SiteContext';
 import { uploadApi } from '../../services/api';
 
 function ArticleEditor() {
   const { id } = useParams();
   const navigate = useNavigate();
   const { getArticleById, addArticle, updateArticle, backendConnected } = useArticles();
+  const { categories: rawCategories } = useSite();
+  const articleCategories = rawCategories.filter((c) => c.path !== '/');
 
   const isEditMode = Boolean(id);
 
@@ -203,12 +206,11 @@ function ArticleEditor() {
               onChange={handleChange}
               className="w-full p-3.5 bg-slate-900/90 border border-slate-700/80 rounded-xl text-slate-200 focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 text-sm font-semibold cursor-pointer"
             >
-              <option value="Politique">Politique</option>
-              <option value="Economie">Économie</option>
-              <option value="Société">Société</option>
-              <option value="Culture">Culture</option>
-              <option value="Sport">Sport</option>
-              <option value="Autres">Autres</option>
+              {articleCategories.map((cat) => (
+                <option key={cat.id} value={cat.name === 'Économie' ? 'Economie' : cat.name}>
+                  {cat.name}
+                </option>
+              ))}
             </select>
           </div>
 

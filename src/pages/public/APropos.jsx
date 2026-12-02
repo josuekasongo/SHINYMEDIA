@@ -8,23 +8,23 @@ export default function APropos() {
 
   const values = [
     {
-      name: 'Excellence',
-      desc: "Nous visons l'excellence dans chaque production et chaque service que nous offrons.",
+      name: cfg.val1Name || 'Excellence',
+      desc: cfg.val1Desc || "Nous visons l'excellence dans chaque production et chaque service que nous offrons.",
       icon: <Award className="w-6 h-6" />,
     },
     {
-      name: 'Innovation',
-      desc: 'Nous adoptons les technologies modernes pour des solutions créatives et avant-gardistes.',
+      name: cfg.val2Name || 'Innovation',
+      desc: cfg.val2Desc || 'Nous adoptons les technologies modernes pour des solutions créatives et avant-gardistes.',
       icon: <Zap className="w-6 h-6" />,
     },
     {
-      name: 'Intégrité',
-      desc: 'Nous agissons avec honnêteté et transparence envers nos clients et partenaires.',
+      name: cfg.val3Name || 'Intégrité',
+      desc: cfg.val3Desc || 'Nous agissons avec honnêteté et transparence envers nos clients et partenaires.',
       icon: <HeartHandshake className="w-6 h-6" />,
     },
     {
-      name: 'Impact social',
-      desc: 'Nous croyons au rôle des médias dans le développement et la transformation de la société.',
+      name: cfg.val4Name || 'Impact social',
+      desc: cfg.val4Desc || 'Nous croyons au rôle des médias dans le développement et la transformation de la société.',
       icon: <Target className="w-6 h-6" />,
     },
   ];
@@ -72,7 +72,7 @@ export default function APropos() {
                 to="/contact"
                 className="inline-flex items-center gap-2 mt-10 font-bold text-yellow-600 hover:text-yellow-500 transition-colors uppercase tracking-widest text-sm group"
               >
-                Rencontrer notre équipe
+                {cfg.whoLinkText || 'Rencontrer notre équipe'}
                 <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </Link>
             </div>
@@ -111,13 +111,13 @@ export default function APropos() {
         <div className="max-w-7xl mx-auto px-6 relative z-10">
           <div className="text-center mb-16">
             <span className="text-yellow-600 font-bold tracking-widest uppercase text-sm mb-3 block">
-              L'ADN Shiny
+              {cfg.valuesBadge || "L'ADN Shiny"}
             </span>
             <h2 className="text-4xl sm:text-5xl font-extrabold text-slate-900 mb-6">
-              Nos <span className="text-gradient">Valeurs</span>
+              {cfg.valuesTitle1 || 'Nos'} <span className="text-gradient">{cfg.valuesTitle2 || 'Valeurs'}</span>
             </h2>
             <p className="text-slate-500 text-lg max-w-2xl mx-auto">
-              Ces principes fondamentaux guident chacune de nos actions, façonnent notre culture et garantissent l'excellence de nos services.
+              {cfg.valuesDesc}
             </p>
           </div>
 

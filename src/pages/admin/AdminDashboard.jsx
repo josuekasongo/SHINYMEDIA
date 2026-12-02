@@ -16,9 +16,12 @@ import {
   Database
 } from 'lucide-react';
 import { useArticles } from '../../context/ArticleContext';
+import { useSite } from '../../context/SiteContext';
 
 function AdminDashboard() {
   const { articles, backendConnected, deleteArticle, toggleArticleStatus } = useArticles();
+  const { categories: rawCategories } = useSite();
+  const articleCategories = rawCategories.filter((c) => c.path !== '/');
   const navigate = useNavigate();
 
   const [searchTerm, setSearchTerm] = useState('');
@@ -165,12 +168,11 @@ function AdminDashboard() {
               className="bg-transparent text-slate-200 text-xs font-semibold focus:outline-none cursor-pointer"
             >
               <option value="all">Toutes Catégories</option>
-              <option value="Politique">Politique</option>
-              <option value="Economie">Économie</option>
-              <option value="Société">Société</option>
-              <option value="Culture">Culture</option>
-              <option value="Sport">Sport</option>
-              <option value="Autres">Autres</option>
+              {articleCategories.map((cat) => (
+                <option key={cat.id} value={cat.name === 'Économie' ? 'Economie' : cat.name}>
+                  {cat.name}
+                </option>
+              ))}
             </select>
           </div>
 

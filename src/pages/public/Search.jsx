@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Search as SearchIcon, FileText, ArrowRight } from 'lucide-react';
 import { useArticles } from '../../context/ArticleContext';
+import { useSite } from '../../context/SiteContext';
 
 const normalizeText = (value = '') =>
   value
@@ -16,6 +17,7 @@ export default function Search() {
   const [query, setQuery] = useState(initialQuery);
   const [categoryFilter, setCategoryFilter] = useState('toutes');
   const { articles } = useArticles();
+  const { categories: rawCategories } = useSite();
 
   useEffect(() => {
     setQuery(searchParams.get('q') || '');
@@ -27,7 +29,12 @@ export default function Search() {
     .filter((a) => (a.status || 'published') === 'published')
     .sort((a, b) => new Date(b.date) - new Date(a.date));
 
-  const categories = ['toutes', 'Politique', 'Economie', 'Société', 'Culture', 'Sport', 'Autres'];
+  const categories = [
+    'toutes',
+    ...rawCategories
+      .filter((c) => c.isActive !== false && c.path !== '/')
+      .map((c) => c.name),
+  ];
 
   const results = publishedArticles.filter((article) => {
     const matchesCategory =

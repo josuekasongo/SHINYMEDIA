@@ -13,7 +13,8 @@ import {
   Settings,
   Globe,
   Briefcase,
-  MessageSquare
+  MessageSquare,
+  FolderKanban
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { messagesApi } from '../services/api';
@@ -62,6 +63,7 @@ function AdminLayout() {
   const navItems = [
     { label: 'Tableau de bord', path: '/admin', icon: LayoutDashboard },
     { label: 'Nouveau contenu', path: '/admin/editor', icon: PlusCircle },
+    { label: 'Rubriques & Menu', path: '/admin/rubriques', icon: FolderKanban },
     { label: 'Contenu des Pages', path: '/admin/contenu', icon: Globe },
     { label: 'Services', path: '/admin/services', icon: Briefcase },
     { label: 'Messages reçus', path: '/admin/messages', icon: Inbox, badge: unreadCount },

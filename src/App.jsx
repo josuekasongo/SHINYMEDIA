@@ -16,6 +16,7 @@ import AdminSettings from './pages/admin/AdminSettings';
 import AdminSiteContent from './pages/admin/AdminSiteContent';
 import AdminServices from './pages/admin/AdminServices';
 import AdminComments from './pages/admin/AdminComments';
+import AdminCategories from './pages/admin/AdminCategories';
 import Login from './pages/admin/Login';
 import ScrollToTop from './components/ScrollToTop';
 import { AuthProvider } from './context/AuthContext';
@@ -48,6 +49,7 @@ function App() {
                 <Route index element={<AdminDashboard />} />
                 <Route path="editor" element={<ArticleEditor />} />
                 <Route path="editor/:id" element={<ArticleEditor />} />
+                <Route path="rubriques" element={<AdminCategories />} />
                 <Route path="contenu" element={<AdminSiteContent />} />
                 <Route path="services" element={<AdminServices />} />
                 <Route path="messages" element={<AdminMessages />} />

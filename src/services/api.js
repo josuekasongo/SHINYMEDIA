@@ -194,3 +194,21 @@ export const commentsApi = {
       method: 'DELETE',
     }),
 };
+
+export const categoriesApi = {
+  list: () => apiRequest('/categories.php', { method: 'GET' }),
+  create: (category) =>
+    apiRequest('/categories.php', {
+      method: 'POST',
+      body: JSON.stringify(category),
+    }),
+  update: (id, fields) =>
+    apiRequest(`/categories.php?id=${encodeURIComponent(id)}`, {
+      method: 'PUT',
+      body: JSON.stringify(fields),
+    }),
+  remove: (id) =>
+    apiRequest(`/categories.php?id=${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+    }),
+};

@@ -43,33 +43,33 @@ export default function Autres() {
 
   const mediaFormats = [
     {
-      title: 'Podcasts & Émissions Audio',
-      tag: 'Audio',
-      desc: 'Entretiens exclusifs, débats de société et chroniques culturelles enregistrés dans notre studio.',
+      title: cfg.format1Title || 'Podcasts & Émissions Audio',
+      tag: cfg.format1Tag || 'Audio',
+      desc: cfg.format1Desc || 'Entretiens exclusifs, débats de société et chroniques culturelles enregistrés dans notre studio.',
       icon: Headphones,
       link: '/services',
       cta: 'Découvrir la production audio'
     },
     {
-      title: 'Reportages & Vidéos',
-      tag: 'Vidéo',
-      desc: 'Documentaires de terrain, portraits de talents locaux et couvertures d’événements en images.',
+      title: cfg.format2Title || 'Reportages & Vidéos',
+      tag: cfg.format2Tag || 'Vidéo',
+      desc: cfg.format2Desc || 'Documentaires de terrain, portraits de talents locaux et couvertures d’événements en images.',
       icon: Tv,
       link: '/services',
       cta: 'Voir nos solutions vidéo'
     },
     {
-      title: 'Tech, Science & Innovation',
-      tag: 'Dossier',
-      desc: 'Décryptages sur la transformation numérique, les startups africaines et les nouvelles technologies.',
+      title: cfg.format3Title || 'Tech, Science & Innovation',
+      tag: cfg.format3Tag || 'Dossier',
+      desc: cfg.format3Desc || 'Décryptages sur la transformation numérique, les startups africaines et les nouvelles technologies.',
       icon: Globe,
       link: '/category/economie',
       cta: 'Explorer les analyses'
     },
     {
-      title: 'Tribunes & Communiqués',
-      tag: 'Éditorial',
-      desc: 'Espace d’expression pour les experts, partenaires institutionnels et acteurs associatifs.',
+      title: cfg.format4Title || 'Tribunes & Communiqués',
+      tag: cfg.format4Tag || 'Éditorial',
+      desc: cfg.format4Desc || 'Espace d’expression pour les experts, partenaires institutionnels et acteurs associatifs.',
       icon: Newspaper,
       link: '/contact',
       cta: 'Proposer une tribune'
@@ -161,10 +161,10 @@ export default function Autres() {
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b-2 border-slate-900 pb-4 mb-8">
               <div>
                 <span className="text-brand-accent font-sans font-bold uppercase tracking-widest text-xs">
-                  Actualités &amp; Dossiers
+                  {cfg.articlesSub || 'Actualités & Dossiers'}
                 </span>
                 <h2 className="text-3xl font-bold text-slate-900 mt-1">
-                  Publications « Autres »
+                  {cfg.articlesTitle || 'Publications « Autres »'}
                 </h2>
               </div>
               <span className="text-xs font-sans font-semibold uppercase tracking-wider text-slate-500">
@@ -242,10 +242,10 @@ export default function Autres() {
           <section>
             <div className="border-b-2 border-slate-900 pb-4 mb-8">
               <span className="text-brand-accent font-sans font-bold uppercase tracking-widest text-xs">
-                Au-delà de l’écrit
+                {cfg.formatsSub || 'Au-delà de l’écrit'}
               </span>
               <h2 className="text-3xl font-bold text-slate-900 mt-1">
-                Formats &amp; Dossiers Spéciaux
+                {cfg.formatsTitle || 'Formats & Dossiers Spéciaux'}
               </h2>
             </div>
 
@@ -293,10 +293,10 @@ export default function Autres() {
           <section>
             <div className="border-b-2 border-slate-900 pb-4 mb-8">
               <span className="text-brand-accent font-sans font-bold uppercase tracking-widest text-xs">
-                Navigation Rapide
+                {cfg.universeSub || 'Navigation Rapide'}
               </span>
               <h2 className="text-3xl font-bold text-slate-900 mt-1">
-                Tout l’univers SHINY MÉDIA
+                {cfg.universeTitle || 'Tout l’univers SHINY MÉDIA'}
               </h2>
             </div>
 

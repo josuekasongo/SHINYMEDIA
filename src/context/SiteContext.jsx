@@ -1,12 +1,17 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
-import { DEFAULT_SERVICES, DEFAULT_SITE_CONTENT } from '../data/defaultSiteContent';
-import { servicesApi, siteContentApi } from '../services/api';
+import {
+  DEFAULT_CATEGORIES,
+  DEFAULT_SERVICES,
+  DEFAULT_SITE_CONTENT
+} from '../data/defaultSiteContent';
+import { categoriesApi, servicesApi, siteContentApi } from '../services/api';
 import { useAuth } from './AuthContext';
 
 const SiteContext = createContext();
 
 const CONTENT_CACHE_KEY = 'shiny_media_site_content';
 const SERVICES_CACHE_KEY = 'shiny_media_services';
+const CATEGORIES_CACHE_KEY = 'shiny_media_categories';
 
 function mergeWithDefaults(sections = {}) {
   const merged = { ...DEFAULT_SITE_CONTENT };
@@ -21,6 +26,7 @@ function mergeWithDefaults(sections = {}) {
 
 export function SiteProvider({ children }) {
   const { token } = useAuth();
+
   const [siteContent, setSiteContent] = useState(() => {
     try {
       const cached = localStorage.getItem(CONTENT_CACHE_KEY);
@@ -39,13 +45,23 @@ export function SiteProvider({ children }) {
     }
   });
 
+  const [categories, setCategories] = useState(() => {
+    try {
+      const cached = localStorage.getItem(CATEGORIES_CACHE_KEY);
+      return cached ? JSON.parse(cached) : DEFAULT_CATEGORIES;
+    } catch {
+      return DEFAULT_CATEGORIES;
+    }
+  });
+
   const [siteBackendConnected, setSiteBackendConnected] = useState(false);
 
   const refreshSiteData = useCallback(async () => {
     try {
-      const [contentRes, servicesRes] = await Promise.all([
+      const [contentRes, servicesRes, categoriesRes] = await Promise.all([
         siteContentApi.getAll(),
         servicesApi.list(),
+        categoriesApi.list(),
       ]);
 
       if (contentRes?.sections) {
@@ -57,6 +73,11 @@ export function SiteProvider({ children }) {
       if (Array.isArray(servicesRes?.services)) {
         setServices(servicesRes.services);
         localStorage.setItem(SERVICES_CACHE_KEY, JSON.stringify(servicesRes.services));
+      }
+
+      if (Array.isArray(categoriesRes?.categories)) {
+        setCategories(categoriesRes.categories);
+        localStorage.setItem(CATEGORIES_CACHE_KEY, JSON.stringify(categoriesRes.categories));
       }
 
       setSiteBackendConnected(true);
@@ -118,17 +139,51 @@ export function SiteProvider({ children }) {
     setServices((prev) => prev.filter((s) => s.id !== String(id)));
   };
 
+  const addCategory = async (payload) => {
+    if (siteBackendConnected) {
+      const res = await categoriesApi.create(payload);
+      setCategories((prev) => [...prev, res.category]);
+      return res.category;
+    }
+
+    const created = { ...payload, id: Date.now().toString() };
+    setCategories((prev) => [...prev, created]);
+    return created;
+  };
+
+  const updateCategory = async (id, payload) => {
+    if (siteBackendConnected) {
+      const res = await categoriesApi.update(id, payload);
+      setCategories((prev) => prev.map((c) => (c.id === String(id) ? res.category : c)));
+      return res.category;
+    }
+
+    setCategories((prev) => prev.map((c) => (c.id === String(id) ? { ...c, ...payload } : c)));
+    return null;
+  };
+
+  const deleteCategory = async (id) => {
+    if (siteBackendConnected) {
+      await categoriesApi.remove(id);
+    }
+    setCategories((prev) => prev.filter((c) => c.id !== String(id)));
+  };
+
   return (
     <SiteContext.Provider
       value={{
         siteContent,
         services,
+        categories,
         siteBackendConnected,
         refreshSiteData,
         updateSiteSection,
         addService,
         updateService,
         deleteService,
+        addCategory,
+        updateCategory,
+        deleteCategory,
       }}
     >
       {children}

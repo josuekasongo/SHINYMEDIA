@@ -12,7 +12,7 @@ function PublicLayout() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const { t } = useTranslation();
-  const { siteContent } = useSite();
+  const { siteContent, categories: rawCategories } = useSite();
   const general = siteContent.general || {};
 
   const handleSearchSubmit = (e) => {
@@ -22,15 +22,8 @@ function PublicLayout() {
     navigate(trimmed ? `/recherche?q=${encodeURIComponent(trimmed)}` : '/recherche');
   };
 
-  const categories = [
-    { name: "À la Une", path: "/" },
-    { name: "Politique", path: "/category/politique" },
-    { name: "Économie", path: "/category/economie" },
-    { name: "Société", path: "/category/societe" },
-    { name: "Culture", path: "/category/culture" },
-    { name: "Sport", path: "/category/sport" },
-    { name: "Autres", path: "/autres" }
-  ];
+  const categories = rawCategories.filter((c) => c.isActive !== false);
+  const footerRubriques = categories.filter((c) => c.path !== '/').slice(0, 5);
 
   return (
     <div className="flex flex-col min-h-screen bg-slate-50">
@@ -39,9 +32,9 @@ function PublicLayout() {
         <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
           <div>{new Date().toLocaleDateString('fr-FR', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</div>
           <div className="flex gap-4">
-            <Link to="/apropos" className="hover:text-white transition-colors">À propos</Link>
-            <Link to="/contact" className="hover:text-white transition-colors">Contact</Link>
-            <Link to="/login" className="hover:text-white transition-colors">Espace Rédaction</Link>
+            <Link to="/apropos" className="hover:text-white transition-colors">{general.topLinkAbout || 'À propos'}</Link>
+            <Link to="/contact" className="hover:text-white transition-colors">{general.topLinkContact || 'Contact'}</Link>
+            <Link to="/login" className="hover:text-white transition-colors">{general.topLinkAdmin || 'Espace Rédaction'}</Link>
           </div>
         </div>
       </div>
@@ -168,19 +161,19 @@ function PublicLayout() {
 
           {/* Links Column 1 */}
           <div className="flex flex-col items-center md:items-start">
-            <h3 className="text-white font-bold text-sm mb-6 uppercase tracking-widest">Rubriques</h3>
+            <h3 className="text-white font-bold text-sm mb-6 uppercase tracking-widest">{general.footerCategoriesTitle || 'Rubriques'}</h3>
             <nav className="flex flex-col gap-4 text-sm">
-              <Link to="/category/politique" className="hover:text-brand-accent transition-colors flex items-center gap-2"><ChevronRight className="w-4 h-4 text-slate-600" /> Politique</Link>
-              <Link to="/category/economie" className="hover:text-brand-accent transition-colors flex items-center gap-2"><ChevronRight className="w-4 h-4 text-slate-600" /> Économie</Link>
-              <Link to="/category/societe" className="hover:text-brand-accent transition-colors flex items-center gap-2"><ChevronRight className="w-4 h-4 text-slate-600" /> Société</Link>
-              <Link to="/category/culture" className="hover:text-brand-accent transition-colors flex items-center gap-2"><ChevronRight className="w-4 h-4 text-slate-600" /> Culture</Link>
-              <Link to="/autres" className="hover:text-brand-accent transition-colors flex items-center gap-2"><ChevronRight className="w-4 h-4 text-slate-600" /> Autres</Link>
+              {footerRubriques.map((cat) => (
+                <Link key={cat.id || cat.path} to={cat.path} className="hover:text-brand-accent transition-colors flex items-center gap-2">
+                  <ChevronRight className="w-4 h-4 text-slate-600" /> {cat.name}
+                </Link>
+              ))}
             </nav>
           </div>
 
           {/* Links Column 2 */}
           <div className="flex flex-col items-center md:items-start">
-            <h3 className="text-white font-bold text-sm mb-6 uppercase tracking-widest">Le Journal</h3>
+            <h3 className="text-white font-bold text-sm mb-6 uppercase tracking-widest">{general.footerJournalTitle || 'Le Journal'}</h3>
             <nav className="flex flex-col gap-4 text-sm">
               <Link to="/apropos" className="hover:text-brand-accent transition-colors flex items-center gap-2"><ChevronRight className="w-4 h-4 text-slate-600" /> La Rédaction</Link>
               <Link to="/services" className="hover:text-brand-accent transition-colors flex items-center gap-2"><ChevronRight className="w-4 h-4 text-slate-600" /> Nos Services</Link>

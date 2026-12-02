@@ -1,5 +1,20 @@
+export const DEFAULT_CATEGORIES = [
+  { id: '1', name: 'À la Une', slug: 'une', path: '/', sortOrder: 1, isActive: true },
+  { id: '2', name: 'Politique', slug: 'politique', path: '/category/politique', sortOrder: 2, isActive: true },
+  { id: '3', name: 'Économie', slug: 'economie', path: '/category/economie', sortOrder: 3, isActive: true },
+  { id: '4', name: 'Société', slug: 'societe', path: '/category/societe', sortOrder: 4, isActive: true },
+  { id: '5', name: 'Culture', slug: 'culture', path: '/category/culture', sortOrder: 5, isActive: true },
+  { id: '6', name: 'Sport', slug: 'sport', path: '/category/sport', sortOrder: 6, isActive: true },
+  { id: '7', name: 'Autres', slug: 'autres', path: '/autres', sortOrder: 7, isActive: true },
+];
+
 export const DEFAULT_SITE_CONTENT = {
   general: {
+    topLinkAbout: 'À propos',
+    topLinkContact: 'Contact',
+    topLinkAdmin: 'Espace Rédaction',
+    footerCategoriesTitle: 'Rubriques',
+    footerJournalTitle: 'Le Journal',
     footerDesc:
       "SHINY MEDIA est votre source d'information indépendante de référence. Nous vous apportons les dernières nouvelles de la RDC et du monde avec rigueur et objectivité.",
     copyright: 'SHINY MÉDIA. Tous droits réservés.',
@@ -28,12 +43,26 @@ export const DEFAULT_SITE_CONTENT = {
       "Nous mettons notre expertise au service des entreprises, des organisations, des institutions, des artistes et des particuliers afin de produire des contenus innovants, créatifs et à fort impact.",
     whoP3:
       "Animée par une vision d'excellence, notre équipe utilise les technologies modernes pour raconter des histoires, promouvoir les initiatives locales et accompagner ses partenaires dans leur stratégie de communication.",
+    whoLinkText: 'Rencontrer notre équipe',
     visionTitle: 'Notre Vision',
     visionDesc:
       "Devenir une référence incontournable en Afrique dans les médias, la communication digitale et la production audiovisuelle, en inspirant le changement à travers des contenus de qualité supérieure.",
     missionTitle: 'Notre Mission',
     missionDesc:
       'Informer avec rigueur professionnelle, inspirer par une créativité sans limite et produire des contenus qui génèrent un impact positif et durable sur la société.',
+    valuesBadge: "L'ADN Shiny",
+    valuesTitle1: 'Nos',
+    valuesTitle2: 'Valeurs',
+    valuesDesc:
+      "Ces principes fondamentaux guident chacune de nos actions, façonnent notre culture et garantissent l'excellence de nos services.",
+    val1Name: 'Excellence',
+    val1Desc: "Nous visons l'excellence dans chaque production et chaque service que nous offrons.",
+    val2Name: 'Innovation',
+    val2Desc: 'Nous adoptons les technologies modernes pour des solutions créatives et avant-gardistes.',
+    val3Name: 'Intégrité',
+    val3Desc: 'Nous agissons avec honnêteté et transparence envers nos clients et partenaires.',
+    val4Name: 'Impact social',
+    val4Desc: 'Nous croyons au rôle des médias dans le développement et la transformation de la société.',
     quote:
       '« Chez SHINY MEDIA, nous croyons que chaque image, chaque son et chaque histoire ont le pouvoir de transformer des vies et de bâtir un avenir meilleur. »',
     founders: 'SHINY COMPANY',
@@ -45,6 +74,22 @@ export const DEFAULT_SITE_CONTENT = {
     heroTitle2: 'inspirer',
     heroDesc:
       'De la production audiovisuelle à la communication digitale, nous concevons des stratégies sur mesure pour valoriser votre image et atteindre vos objectifs.',
+    methTitle1: 'Notre',
+    methTitle2: 'Méthodologie',
+    methDesc:
+      'Une approche structurée et collaborative pour garantir le succès de votre projet de A à Z.',
+    meth1Title: '1. Écoute & Analyse',
+    meth1Desc:
+      'Nous prenons le temps de comprendre vos besoins, votre audience et vos objectifs pour définir la meilleure stratégie.',
+    meth2Title: '2. Création & Production',
+    meth2Desc:
+      "Notre équipe d'experts donne vie à vos idées grâce à des équipements professionnels et une créativité sans limite.",
+    meth3Title: '3. Déploiement & Impact',
+    meth3Desc:
+      'Nous diffusons vos contenus sur les canaux adaptés et mesurons les résultats pour maximiser votre retour sur investissement.',
+    catTitle1: 'Catalogue des',
+    catTitle2: 'Services',
+    catDesc: 'Découvrez en détail ce que SHINY MÉDIA peut accomplir pour vous.',
     ctaTitle1: 'Prêt à lancer votre',
     ctaTitle2: 'projet',
     ctaDesc:
@@ -57,6 +102,7 @@ export const DEFAULT_SITE_CONTENT = {
     heroTitle2: 'Projet',
     heroDesc:
       "Une idée, un projet ou besoin de plus d'informations ? Notre équipe est prête à vous accompagner. Discutons-en dès aujourd'hui.",
+    infoTitle: 'Nos Coordonnées',
     phoneHours: 'Lundi - Vendredi de 8h à 18h',
     phone1: '+243 808 872 935',
     phone2: '+243 975 598 860',
@@ -72,6 +118,28 @@ export const DEFAULT_SITE_CONTENT = {
     heroTitle: 'Autres & Découvertes',
     heroDesc:
       "Retrouvez ici nos dossiers thématiques hors rubriques classiques, nos formats audio et vidéo, ainsi que l'ensemble des services et ressources de SHINY MÉDIA.",
+    articlesSub: 'Actualités & Dossiers',
+    articlesTitle: 'Publications « Autres »',
+    formatsSub: "Au-delà de l'écrit",
+    formatsTitle: 'Formats & Dossiers Spéciaux',
+    format1Title: 'Podcasts & Émissions Audio',
+    format1Tag: 'Audio',
+    format1Desc:
+      'Entretiens exclusifs, débats de société et chroniques culturelles enregistrés dans notre studio.',
+    format2Title: 'Reportages & Vidéos',
+    format2Tag: 'Vidéo',
+    format2Desc:
+      "Documentaires de terrain, portraits de talents locaux et couvertures d'événements en images.",
+    format3Title: 'Tech, Science & Innovation',
+    format3Tag: 'Dossier',
+    format3Desc:
+      'Décryptages sur la transformation numérique, les startups africaines et les nouvelles technologies.',
+    format4Title: 'Tribunes & Communiqués',
+    format4Tag: 'Éditorial',
+    format4Desc:
+      "Espace d'expression pour les experts, partenaires institutionnels et acteurs associatifs.",
+    universeSub: 'Navigation Rapide',
+    universeTitle: "Tout l'univers SHINY MÉDIA",
     ctaTitle: 'Vous avez une information, un événement ou un projet média ?',
     ctaDesc:
       'Notre rédaction et notre pôle production accompagnent les initiatives locales, les entreprises et les créateurs.',
