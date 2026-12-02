@@ -1,0 +1,130 @@
+const DEFAULT_LOCAL_API = 'http://localhost/shiny-backend/api';
+
+export const API_BASE_URL =
+  import.meta.env.VITE_API_URL ||
+  (typeof window !== 'undefined' &&
+  (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+    ? DEFAULT_LOCAL_API
+    : '');
+
+export const TOKEN_STORAGE_KEY = 'shiny_media_token';
+
+export function getStoredToken() {
+  try {
+    return localStorage.getItem(TOKEN_STORAGE_KEY);
+  } catch {
+    return null;
+  }
+}
+
+export async function apiRequest(endpoint, options = {}) {
+  if (!API_BASE_URL) {
+    throw new Error('BACKEND_UNAVAILABLE');
+  }
+
+  const token = getStoredToken();
+  const isFormData = options.body instanceof FormData;
+
+  const headers = {
+    ...(isFormData ? {} : { 'Content-Type': 'application/json' }),
+    ...(options.headers || {}),
+  };
+
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+    headers['X-Auth-Token'] = token;
+  }
+
+  let response;
+  try {
+    response = await fetch(`${API_BASE_URL}${endpoint}`, {
+      ...options,
+      headers,
+    });
+  } catch {
+    throw new Error('BACKEND_UNREACHABLE');
+  }
+
+  const text = await response.text();
+  let data = {};
+  try {
+    data = text ? JSON.parse(text) : {};
+  } catch {
+    throw new Error('INVALID_BACKEND_RESPONSE');
+  }
+
+  if (!response.ok) {
+    const err = new Error(data.error || `Erreur HTTP ${response.status}`);
+    err.status = response.status;
+    throw err;
+  }
+
+  return data;
+}
+
+export const authApi = {
+  login: (email, password) =>
+    apiRequest('/auth.php', {
+      method: 'POST',
+      body: JSON.stringify({ action: 'login', email, password }),
+    }),
+  me: () => apiRequest('/auth.php', { method: 'GET' }),
+  changePassword: (currentPassword, newPassword) =>
+    apiRequest('/auth.php', {
+      method: 'POST',
+      body: JSON.stringify({ action: 'change_password', currentPassword, newPassword }),
+    }),
+};
+
+export const articlesApi = {
+  list: () => apiRequest('/articles.php', { method: 'GET' }),
+  getById: (id) => apiRequest(`/articles.php?id=${encodeURIComponent(id)}`, { method: 'GET' }),
+  create: (article) =>
+    apiRequest('/articles.php', {
+      method: 'POST',
+      body: JSON.stringify(article),
+    }),
+  update: (id, fields) =>
+    apiRequest(`/articles.php?id=${encodeURIComponent(id)}`, {
+      method: 'PUT',
+      body: JSON.stringify(fields),
+    }),
+  toggleStatus: (id) =>
+    apiRequest(`/articles.php?id=${encodeURIComponent(id)}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ toggleStatus: true }),
+    }),
+  remove: (id) =>
+    apiRequest(`/articles.php?id=${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+    }),
+};
+
+export const uploadApi = {
+  uploadImage: (file) => {
+    const formData = new FormData();
+    formData.append('image', file);
+    return apiRequest('/upload.php', {
+      method: 'POST',
+      body: formData,
+    });
+  },
+};
+
+export const messagesApi = {
+  send: (payload) =>
+    apiRequest('/messages.php', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+  list: () => apiRequest('/messages.php', { method: 'GET' }),
+  markRead: (id, isRead) =>
+    apiRequest(`/messages.php?id=${encodeURIComponent(id)}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ isRead }),
+    }),
+  remove: (id) =>
+    apiRequest(`/messages.php?id=${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+    }),
+};

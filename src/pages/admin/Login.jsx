@@ -1,17 +1,40 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Lock, Mail, ShieldCheck } from 'lucide-react';
+import { AlertCircle, ArrowLeft, Lock, Mail, ShieldCheck } from 'lucide-react';
 import Logo from '../../components/Logo';
+import { useAuth } from '../../context/AuthContext';
 
 function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
   const navigate = useNavigate();
+  const { login, isAuthenticated } = useAuth();
 
-  const handleLogin = (e) => {
+  useEffect(() => {
+    if (isAuthenticated) {
+      navigate('/admin', { replace: true });
+    }
+  }, [isAuthenticated, navigate]);
+
+  const handleLogin = async (e) => {
     e.preventDefault();
-    // TODO: Implement actual Firebase Auth login here
-    navigate('/admin');
+    setError('');
+    setSubmitting(true);
+
+    try {
+      await login(email.trim(), password);
+      navigate('/admin', { replace: true });
+    } catch (err) {
+      if (err.message === 'BACKEND_UNAVAILABLE' || err.message === 'BACKEND_UNREACHABLE') {
+        setError('Serveur PHP/MySQL inaccessible. Démarrez Laragon (Apache + MySQL) pour vous connecter.');
+      } else {
+        setError(err.message || 'Échec de la connexion.');
+      }
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -30,6 +53,13 @@ function Login() {
             Connexion Administrateur
           </h1>
         </div>
+
+        {error && (
+          <div className="mb-5 bg-rose-950/70 border border-rose-500/50 p-3.5 rounded-xl text-rose-200 flex items-center gap-2.5 text-xs">
+            <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
+            <span>{error}</span>
+          </div>
+        )}
 
         <form onSubmit={handleLogin} className="space-y-4">
           <div>
@@ -68,9 +98,10 @@ function Login() {
 
           <button
             type="submit"
-            className="w-full mt-2 py-3.5 rounded-xl bg-gradient-to-r from-red-600 to-rose-700 hover:from-red-500 hover:to-rose-600 text-white font-bold text-sm transition-all shadow-lg shadow-red-900/30"
+            disabled={submitting}
+            className="w-full mt-2 py-3.5 rounded-xl bg-gradient-to-r from-red-600 to-rose-700 hover:from-red-500 hover:to-rose-600 disabled:opacity-60 text-white font-bold text-sm transition-all shadow-lg shadow-red-900/30"
           >
-            Se connecter
+            {submitting ? 'Connexion en cours...' : 'Se connecter'}
           </button>
         </form>
 

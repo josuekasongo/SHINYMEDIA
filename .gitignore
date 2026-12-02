@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Uploaded backend media
+backend/uploads/*
+!backend/uploads/.gitkeep

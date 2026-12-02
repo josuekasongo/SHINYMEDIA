@@ -1,23 +1,32 @@
 import { useState } from 'react';
-import { Outlet, Navigate, Link, useLocation } from 'react-router-dom';
+import { Outlet, Navigate, Link, useLocation, useNavigate } from 'react-router-dom';
 import { 
   LayoutDashboard, 
-  FileText, 
   PlusCircle, 
   LogOut, 
   ExternalLink, 
   Menu, 
   X, 
   ShieldCheck,
-  Sparkles
+  Sparkles,
+  Inbox
 } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
 
 function AdminLayout() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
+  const { user, isAuthenticated, isLoading, logout } = useAuth();
 
-  // Simulated authentication check
-  const isAuthenticated = true;
+  if (isLoading) {
+    return (
+      <div className="min-h-screen bg-slate-900 text-slate-200 flex flex-col items-center justify-center gap-3 font-sans">
+        <div className="w-8 h-8 border-2 border-red-500 border-t-transparent rounded-full animate-spin" />
+        <p className="text-sm text-slate-400">Vérification de votre session Rédaction...</p>
+      </div>
+    );
+  }
 
   if (!isAuthenticated) {
     return <Navigate to="/login" replace />;
@@ -26,9 +35,15 @@ function AdminLayout() {
   const navItems = [
     { label: 'Tableau de bord', path: '/admin', icon: LayoutDashboard },
     { label: 'Nouveau contenu', path: '/admin/editor', icon: PlusCircle },
+    { label: 'Messages reçus', path: '/admin/messages', icon: Inbox },
   ];
 
   const closeSidebar = () => setIsSidebarOpen(false);
+
+  const handleLogout = () => {
+    logout();
+    navigate('/login');
+  };
 
   return (
     <div className="min-h-screen bg-slate-900 text-slate-100 flex flex-col md:flex-row font-sans">
@@ -38,7 +53,7 @@ function AdminLayout() {
           <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-red-600 to-amber-500 flex items-center justify-center text-white font-bold shadow-lg shadow-red-900/30">
             S
           </div>
-          <span className="font-serif font-bold text-lg text-slate-50 tracking-tight">SHINY <span className="text-red-500 font-sans text-xs uppercase px-2 py-0.5 rounded bg-red-950/60 border border-red-500/30">Admin</span></span>
+          <span className="font-serif font-bold text-lg text-slate-50 tracking-tight">SHINY <span className="text-red-500 font-sans text-xs uppercase px-2 py-0.5 rounded bg-red-950/60 border border-red-500/30">Rédaction</span></span>
         </div>
         <button
           onClick={() => setIsSidebarOpen(!isSidebarOpen)}
@@ -75,7 +90,7 @@ function AdminLayout() {
               <div>
                 <h2 className="font-serif font-bold text-xl text-white tracking-wide">SHINY MEDIA</h2>
                 <div className="flex items-center gap-1 text-[11px] text-emerald-400 font-semibold tracking-wider uppercase">
-                  <ShieldCheck className="w-3.5 h-3.5" /> Administrateur
+                  <ShieldCheck className="w-3.5 h-3.5" /> {user?.name || 'Rédaction'}
                 </div>
               </div>
             </div>
@@ -91,7 +106,7 @@ function AdminLayout() {
           {/* Navigation Links */}
           <nav className="space-y-1.5">
             <div className="text-[10px] font-extrabold uppercase tracking-widest text-slate-400 px-3 mb-2">
-              Menu Principal
+              Espace Rédaction
             </div>
             {navItems.map((item) => {
               const Icon = item.icon;
@@ -118,6 +133,12 @@ function AdminLayout() {
 
         {/* Bottom Actions */}
         <div className="pt-6 border-t border-slate-700/60 space-y-3">
+          {user?.email && (
+            <div className="px-3 py-2 rounded-xl bg-slate-900/50 border border-slate-700/40 text-xs text-slate-400 truncate">
+              Connecté : <span className="text-slate-200 font-semibold">{user.email}</span>
+            </div>
+          )}
+
           <Link
             to="/"
             target="_blank"
@@ -130,12 +151,13 @@ function AdminLayout() {
             <span className="text-[10px] bg-slate-800 text-slate-400 px-2 py-0.5 rounded">Live</span>
           </Link>
 
-          <Link
-            to="/login"
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-rose-400 hover:bg-rose-950/40 hover:text-rose-300 transition-all text-xs font-semibold w-full"
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-rose-400 hover:bg-rose-950/40 hover:text-rose-300 transition-all text-xs font-semibold w-full text-left"
           >
             <LogOut className="w-4 h-4" /> Déconnexion
-          </Link>
+          </button>
         </div>
       </aside>
 

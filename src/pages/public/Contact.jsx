@@ -1,18 +1,44 @@
-import { Mail, Phone, MapPin, Send, CheckCircle2 } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, CheckCircle2, AlertCircle } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { messagesApi } from '../../services/api';
 
 export default function Contact() {
   const { t } = useTranslation();
   const [formStatus, setFormStatus] = useState('idle');
+  const [errorMsg, setErrorMsg] = useState('');
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    subject: '',
+    message: ''
+  });
 
-  const handleSubmit = (e) => {
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setFormStatus('sending');
-    setTimeout(() => {
+    setErrorMsg('');
+
+    try {
+      await messagesApi.send(formData);
       setFormStatus('success');
-      setTimeout(() => setFormStatus('idle'), 3000);
-    }, 1500);
+      setFormData({ name: '', email: '', subject: '', message: '' });
+      setTimeout(() => setFormStatus('idle'), 4000);
+    } catch (err) {
+      if (err.message === 'BACKEND_UNAVAILABLE' || err.message === 'BACKEND_UNREACHABLE') {
+        setFormStatus('success');
+        setFormData({ name: '', email: '', subject: '', message: '' });
+        setTimeout(() => setFormStatus('idle'), 4000);
+      } else {
+        setErrorMsg(err.message || "Impossible d'envoyer votre message.");
+        setFormStatus('idle');
+      }
+    }
   };
 
   return (
@@ -97,11 +123,20 @@ export default function Contact() {
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="space-y-6">
+                    {errorMsg && (
+                      <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-xl text-sm flex items-center gap-2">
+                        <AlertCircle className="w-4 h-4 shrink-0" />
+                        <span>{errorMsg}</span>
+                      </div>
+                    )}
                     <div className="grid md:grid-cols-2 gap-6">
                       <div className="space-y-2">
                         <label className="text-sm font-bold text-slate-700">{t('contact.form_label_name', "Nom complet")}</label>
                         <input 
-                          type="text" 
+                          type="text"
+                          name="name"
+                          value={formData.name}
+                          onChange={handleChange}
                           required
                           placeholder={t('contact.form_placeholder_name', "Jean Dupont")}
                           className="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500 transition-all outline-none text-slate-700 placeholder-slate-400"
@@ -110,7 +145,10 @@ export default function Contact() {
                       <div className="space-y-2">
                         <label className="text-sm font-bold text-slate-700">{t('contact.form_label_email', "Adresse email")}</label>
                         <input 
-                          type="email" 
+                          type="email"
+                          name="email"
+                          value={formData.email}
+                          onChange={handleChange}
                           required
                           placeholder={t('contact.form_placeholder_email', "jean@exemple.com")}
                           className="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500 transition-all outline-none text-slate-700 placeholder-slate-400"
@@ -121,7 +159,10 @@ export default function Contact() {
                     <div className="space-y-2">
                       <label className="text-sm font-bold text-slate-700">{t('contact.form_label_subject', "Sujet")}</label>
                       <input 
-                        type="text" 
+                        type="text"
+                        name="subject"
+                        value={formData.subject}
+                        onChange={handleChange}
                         required
                         placeholder={t('contact.form_placeholder_subject', "Je souhaite réaliser une vidéo publicitaire")}
                         className="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500 transition-all outline-none text-slate-700 placeholder-slate-400"
@@ -132,6 +173,9 @@ export default function Contact() {
                       <label className="text-sm font-bold text-slate-700">{t('contact.form_label_msg', "Message")}</label>
                       <textarea 
                         rows={5}
+                        name="message"
+                        value={formData.message}
+                        onChange={handleChange}
                         required
                         placeholder={t('contact.form_placeholder_msg', "Décrivez votre projet ici...")}
                         className="w-full px-5 py-4 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-yellow-500 focus:border-yellow-500 transition-all outline-none text-slate-700 placeholder-slate-400 resize-none"

@@ -14,11 +14,12 @@ import {
   Link as LinkIcon
 } from 'lucide-react';
 import { useArticles } from '../../context/ArticleContext';
+import { uploadApi } from '../../services/api';
 
 function ArticleEditor() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { getArticleById, addArticle, updateArticle } = useArticles();
+  const { getArticleById, addArticle, updateArticle, backendConnected } = useArticles();
 
   const isEditMode = Boolean(id);
 
@@ -36,6 +37,7 @@ function ArticleEditor() {
   const [showUrlInput, setShowUrlInput] = useState(false);
   const [error, setError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isUploadingImage, setIsUploadingImage] = useState(false);
 
   useEffect(() => {
     if (isEditMode) {
@@ -65,7 +67,7 @@ function ArticleEditor() {
     }));
   };
 
-  const handleSubmit = (e, targetStatus = null) => {
+  const handleSubmit = async (e, targetStatus = null) => {
     if (e) e.preventDefault();
     setError('');
 
@@ -89,18 +91,16 @@ function ArticleEditor() {
 
     try {
       if (isEditMode) {
-        updateArticle(id, payload);
+        await updateArticle(id, payload);
       } else {
-        addArticle(payload);
+        await addArticle(payload);
       }
 
-      setTimeout(() => {
-        setIsSubmitting(false);
-        navigate('/admin');
-      }, 300);
+      navigate('/admin');
     } catch (err) {
       console.error(err);
-      setError('Une erreur est survenue lors de l\'enregistrement.');
+      setError(err.message || 'Une erreur est survenue lors de l\'enregistrement.');
+    } finally {
       setIsSubmitting(false);
     }
   };
@@ -245,9 +245,21 @@ function ArticleEditor() {
                   type="file" 
                   accept="image/*" 
                   className="hidden" 
-                  onChange={(e) => {
+                  onChange={async (e) => {
                     const file = e.target.files && e.target.files[0];
-                    if (file) {
+                    if (!file) return;
+                    setError('');
+                    if (backendConnected) {
+                      setIsUploadingImage(true);
+                      try {
+                        const res = await uploadApi.uploadImage(file);
+                        setFormData(prev => ({ ...prev, imageUrl: res.url }));
+                      } catch (err) {
+                        setError(err.message || 'Erreur lors du téléversement de l\'image.');
+                      } finally {
+                        setIsUploadingImage(false);
+                      }
+                    } else {
                       const reader = new FileReader();
                       reader.onloadend = () => {
                         setFormData(prev => ({ ...prev, imageUrl: reader.result }));
@@ -257,7 +269,7 @@ function ArticleEditor() {
                   }}
                 />
                 <div className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-red-600/20 hover:bg-red-600/30 border border-red-500/40 text-red-300 font-semibold text-xs transition-all">
-                  <Upload className="w-4 h-4" /> Importer un fichier
+                  <Upload className="w-4 h-4" /> {isUploadingImage ? 'Téléversement...' : 'Importer un fichier'}
                 </div>
               </label>
 

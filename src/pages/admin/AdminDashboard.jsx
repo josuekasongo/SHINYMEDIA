@@ -12,12 +12,13 @@ import {
   Sparkles,
   CheckCircle2,
   Clock,
-  ExternalLink
+  ExternalLink,
+  Database
 } from 'lucide-react';
 import { useArticles } from '../../context/ArticleContext';
 
 function AdminDashboard() {
-  const { articles, deleteArticle, toggleArticleStatus } = useArticles();
+  const { articles, backendConnected, deleteArticle, toggleArticleStatus } = useArticles();
   const navigate = useNavigate();
 
   const [searchTerm, setSearchTerm] = useState('');
@@ -31,18 +32,28 @@ function AdminDashboard() {
     setTimeout(() => setNotification(null), 3000);
   };
 
-  const handleDeleteConfirm = () => {
+  const handleDeleteConfirm = async () => {
     if (deleteCandidate) {
-      deleteArticle(deleteCandidate.id);
-      showNotification(`Article "${deleteCandidate.title.substring(0, 25)}..." supprimé avec succès.`);
-      setDeleteCandidate(null);
+      try {
+        await deleteArticle(deleteCandidate.id);
+        showNotification(`Article "${deleteCandidate.title.substring(0, 25)}..." supprimé avec succès.`);
+      } catch (err) {
+        showNotification(err.message || 'Erreur lors de la suppression.');
+      } finally {
+        setDeleteCandidate(null);
+      }
     }
   };
 
-  const handleToggleStatus = (article) => {
-    toggleArticleStatus(article.id);
-    const newStatus = article.status === 'published' ? 'passé en Brouillon' : 'publié avec succès';
-    showNotification(`L'article est maintenant ${newStatus}.`);
+  const handleToggleStatus = async (article) => {
+    try {
+      const updated = await toggleArticleStatus(article.id);
+      const nextStatus = updated?.status || (article.status === 'published' ? 'draft' : 'published');
+      const label = nextStatus === 'published' ? 'publié avec succès' : 'passé en Brouillon';
+      showNotification(`L'article est maintenant ${label}.`);
+    } catch (err) {
+      showNotification(err.message || 'Erreur lors du changement de statut.');
+    }
   };
 
   // Filtering articles
@@ -70,9 +81,21 @@ function AdminDashboard() {
       {/* Header Banner */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-gradient-to-r from-slate-800 via-slate-800 to-slate-800/80 p-6 sm:p-8 rounded-2xl border border-slate-700/60 shadow-xl">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center gap-2">
-            Tableau de bord de la Rédaction
-          </h1>
+          <div className="flex flex-wrap items-center gap-3">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center gap-2">
+              Tableau de bord de la Rédaction
+            </h1>
+            <span
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold border ${
+                backendConnected
+                  ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30'
+                  : 'bg-amber-500/10 text-amber-400 border-amber-500/30'
+              }`}
+            >
+              <Database className="w-3.5 h-3.5" />
+              {backendConnected ? 'MySQL connecté' : 'Mode local'}
+            </span>
+          </div>
           <p className="text-slate-400 text-sm sm:text-base mt-1 max-w-2xl">
             Gérez vos publications en temps réel. Rédigez, modifiez, basculez le statut ou supprimez vos articles.
           </p>

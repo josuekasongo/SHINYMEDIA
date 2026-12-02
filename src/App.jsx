@@ -11,41 +11,46 @@ import ArticleDetail from './pages/public/ArticleDetail';
 import Category from './pages/public/Category';
 import AdminDashboard from './pages/admin/AdminDashboard';
 import ArticleEditor from './pages/admin/ArticleEditor';
+import AdminMessages from './pages/admin/AdminMessages';
 import Login from './pages/admin/Login';
 import ScrollToTop from './components/ScrollToTop';
+import { AuthProvider } from './context/AuthContext';
 import { ArticleProvider } from './context/ArticleContext';
 
 function App() {
   return (
-    <ArticleProvider>
-      <Router>
-        <ScrollToTop />
-        <Routes>
-          {/* Public Routes */}
-          <Route path="/" element={<PublicLayout />}>
-            <Route index element={<Home />} />
-            <Route path="article/:id" element={<ArticleDetail />} />
-            <Route path="category/:name" element={<Category />} />
-            <Route path="services" element={<Services />} />
-            <Route path="apropos" element={<APropos />} />
-            <Route path="contact" element={<Contact />} />
-            <Route path="autres" element={<Autres />} />
-            <Route path="recherche" element={<Search />} />
-          </Route>
+    <AuthProvider>
+      <ArticleProvider>
+        <Router>
+          <ScrollToTop />
+          <Routes>
+            {/* Public Routes */}
+            <Route path="/" element={<PublicLayout />}>
+              <Route index element={<Home />} />
+              <Route path="article/:id" element={<ArticleDetail />} />
+              <Route path="category/:name" element={<Category />} />
+              <Route path="services" element={<Services />} />
+              <Route path="apropos" element={<APropos />} />
+              <Route path="contact" element={<Contact />} />
+              <Route path="autres" element={<Autres />} />
+              <Route path="recherche" element={<Search />} />
+            </Route>
 
-          {/* Admin Routes */}
-          <Route path="/login" element={<Login />} />
-          <Route path="/admin" element={<AdminLayout />}>
-            <Route index element={<AdminDashboard />} />
-            <Route path="editor" element={<ArticleEditor />} />
-            <Route path="editor/:id" element={<ArticleEditor />} />
-          </Route>
-          
-          {/* Fallback */}
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
-      </Router>
-    </ArticleProvider>
+            {/* Admin Routes */}
+            <Route path="/login" element={<Login />} />
+            <Route path="/admin" element={<AdminLayout />}>
+              <Route index element={<AdminDashboard />} />
+              <Route path="editor" element={<ArticleEditor />} />
+              <Route path="editor/:id" element={<ArticleEditor />} />
+              <Route path="messages" element={<AdminMessages />} />
+            </Route>
+            
+            {/* Fallback */}
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </Router>
+      </ArticleProvider>
+    </AuthProvider>
   );
 }
 
