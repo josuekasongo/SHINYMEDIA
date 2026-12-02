@@ -3,6 +3,7 @@ import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
 import { Facebook, Instagram, Twitter, Youtube, ChevronRight, Menu, X, Search } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import Logo from '../components/Logo';
+import { useSite } from '../context/SiteContext';
 
 function PublicLayout() {
   const location = useLocation();
@@ -11,6 +12,8 @@ function PublicLayout() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const { t } = useTranslation();
+  const { siteContent } = useSite();
+  const general = siteContent.general || {};
 
   const handleSearchSubmit = (e) => {
     e.preventDefault();
@@ -145,19 +148,19 @@ function PublicLayout() {
               <Logo className="h-10 w-auto text-slate-900" />
             </div>
             <p className="text-slate-400 text-sm mb-6 leading-relaxed max-w-sm">
-              SHINY MEDIA est votre source d'information indépendante de référence. Nous vous apportons les dernières nouvelles de la RDC et du monde avec rigueur et objectivité.
+              {general.footerDesc}
             </p>
             <div className="flex gap-3">
-              <a href="#" className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-brand-accent hover:text-white transition-all hover:-translate-y-1">
+              <a href={general.facebookUrl || '#'} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-brand-accent hover:text-white transition-all hover:-translate-y-1">
                  <Facebook className="w-5 h-5" />
               </a>
-              <a href="#" className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-brand-accent hover:text-white transition-all hover:-translate-y-1">
+              <a href={general.instagramUrl || '#'} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-brand-accent hover:text-white transition-all hover:-translate-y-1">
                  <Instagram className="w-5 h-5" />
               </a>
-              <a href="#" className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-brand-accent hover:text-white transition-all hover:-translate-y-1">
+              <a href={general.twitterUrl || '#'} target="_blank" rel="noopener noreferrer" aria-label="Twitter" className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-brand-accent hover:text-white transition-all hover:-translate-y-1">
                  <Twitter className="w-5 h-5" />
               </a>
-              <a href="#" className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-brand-accent hover:text-white transition-all hover:-translate-y-1">
+              <a href={general.youtubeUrl || '#'} target="_blank" rel="noopener noreferrer" aria-label="YouTube" className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center hover:bg-brand-accent hover:text-white transition-all hover:-translate-y-1">
                  <Youtube className="w-5 h-5" />
               </a>
             </div>
@@ -180,8 +183,9 @@ function PublicLayout() {
             <h3 className="text-white font-bold text-sm mb-6 uppercase tracking-widest">Le Journal</h3>
             <nav className="flex flex-col gap-4 text-sm">
               <Link to="/apropos" className="hover:text-brand-accent transition-colors flex items-center gap-2"><ChevronRight className="w-4 h-4 text-slate-600" /> La Rédaction</Link>
+              <Link to="/services" className="hover:text-brand-accent transition-colors flex items-center gap-2"><ChevronRight className="w-4 h-4 text-slate-600" /> Nos Services</Link>
               <Link to="/contact" className="hover:text-brand-accent transition-colors flex items-center gap-2"><ChevronRight className="w-4 h-4 text-slate-600" /> Contactez-nous</Link>
-              <Link to="#" className="hover:text-brand-accent transition-colors flex items-center gap-2"><ChevronRight className="w-4 h-4 text-slate-600" /> Mentions légales</Link>
+              <Link to="/login" className="hover:text-brand-accent transition-colors flex items-center gap-2"><ChevronRight className="w-4 h-4 text-slate-600" /> Espace Rédaction</Link>
             </nav>
           </div>
 
@@ -189,7 +193,7 @@ function PublicLayout() {
         
         {/* Bottom Bar */}
         <div className="max-w-7xl mx-auto px-6 mt-12 pt-8 border-t border-slate-800 text-center flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-500">
-          <p>© {new Date().getFullYear()} SHINY MÉDIA. Tous droits réservés.</p>
+          <p>© {new Date().getFullYear()} {general.copyright || 'SHINY MÉDIA. Tous droits réservés.'}</p>
         </div>
       </footer>
     </div>

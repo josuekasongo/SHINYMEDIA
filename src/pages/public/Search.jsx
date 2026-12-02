@@ -14,6 +14,7 @@ export default function Search() {
   const [searchParams, setSearchParams] = useSearchParams();
   const initialQuery = searchParams.get('q') || '';
   const [query, setQuery] = useState(initialQuery);
+  const [categoryFilter, setCategoryFilter] = useState('toutes');
   const { articles } = useArticles();
 
   useEffect(() => {
@@ -26,14 +27,19 @@ export default function Search() {
     .filter((a) => (a.status || 'published') === 'published')
     .sort((a, b) => new Date(b.date) - new Date(a.date));
 
-  const results = normalizedQuery
-    ? publishedArticles.filter((article) => {
-        const haystack = normalizeText(
-          `${article.title} ${article.summary} ${article.content} ${article.category} ${article.author}`
-        );
-        return haystack.includes(normalizedQuery);
-      })
-    : publishedArticles;
+  const categories = ['toutes', 'Politique', 'Economie', 'Société', 'Culture', 'Sport', 'Autres'];
+
+  const results = publishedArticles.filter((article) => {
+    const matchesCategory =
+      categoryFilter === 'toutes' ||
+      normalizeText(article.category) === normalizeText(categoryFilter);
+    if (!matchesCategory) return false;
+    if (!normalizedQuery) return true;
+    const haystack = normalizeText(
+      `${article.title} ${article.summary} ${article.content} ${article.category} ${article.author}`
+    );
+    return haystack.includes(normalizedQuery);
+  });
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -82,6 +88,23 @@ export default function Search() {
               Rechercher
             </button>
           </form>
+
+          <div className="flex flex-wrap gap-2 mt-5 font-sans">
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => setCategoryFilter(cat)}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-colors ${
+                  categoryFilter === cat
+                    ? 'bg-brand-accent text-white'
+                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                }`}
+              >
+                {cat === 'toutes' ? 'Toutes' : cat === 'Economie' ? 'Économie' : cat}
+              </button>
+            ))}
+          </div>
 
           <p className="text-xs font-sans text-slate-500 mt-4">
             {normalizedQuery

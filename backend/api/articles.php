@@ -24,6 +24,7 @@ function formatArticleRow(array $row): array
         'author' => $row['author'],
         'status' => $row['status'],
         'isFeatured' => (bool)$row['is_featured'],
+        'views' => (int)($row['views'] ?? 0),
         'date' => gmdate('Y-m-d\TH:i:s\Z', $timestamp),
     ];
 }
@@ -69,8 +70,24 @@ if ($method === 'GET') {
 }
 
 if ($method === 'POST') {
-    $user = requireAuth();
     $input = getJsonInput();
+    $action = $_GET['action'] ?? ($input['action'] ?? '');
+
+    if ($action === 'view') {
+        $viewId = (int)($_GET['id'] ?? ($input['id'] ?? 0));
+        if ($viewId <= 0) {
+            jsonResponse(['error' => 'Identifiant invalide.'], 422);
+        }
+        $stmt = $pdo->prepare('UPDATE articles SET views = views + 1 WHERE id = :id');
+        $stmt->execute(['id' => $viewId]);
+
+        $fetch = $pdo->prepare('SELECT views FROM articles WHERE id = :id LIMIT 1');
+        $fetch->execute(['id' => $viewId]);
+        $row = $fetch->fetch();
+        jsonResponse(['views' => (int)($row['views'] ?? 0)]);
+    }
+
+    $user = requireAuth();
 
     $title = trim((string)($input['title'] ?? ''));
     $content = trim((string)($input['content'] ?? ''));

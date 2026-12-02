@@ -10,7 +10,10 @@ import {
   ShieldCheck,
   Sparkles,
   Inbox,
-  Settings
+  Settings,
+  Globe,
+  Briefcase,
+  MessageSquare
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { messagesApi } from '../services/api';
@@ -59,7 +62,10 @@ function AdminLayout() {
   const navItems = [
     { label: 'Tableau de bord', path: '/admin', icon: LayoutDashboard },
     { label: 'Nouveau contenu', path: '/admin/editor', icon: PlusCircle },
+    { label: 'Contenu des Pages', path: '/admin/contenu', icon: Globe },
+    { label: 'Services', path: '/admin/services', icon: Briefcase },
     { label: 'Messages reçus', path: '/admin/messages', icon: Inbox, badge: unreadCount },
+    { label: 'Commentaires', path: '/admin/commentaires', icon: MessageSquare },
     { label: 'Paramètres', path: '/admin/settings', icon: Settings },
   ];
 

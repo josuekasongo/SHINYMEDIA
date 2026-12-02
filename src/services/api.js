@@ -98,6 +98,10 @@ export const articlesApi = {
     apiRequest(`/articles.php?id=${encodeURIComponent(id)}`, {
       method: 'DELETE',
     }),
+  trackView: (id) =>
+    apiRequest(`/articles.php?action=view&id=${encodeURIComponent(id)}`, {
+      method: 'POST',
+    }),
 };
 
 export const uploadApi = {
@@ -138,6 +142,55 @@ export const usersApi = {
     }),
   remove: (id) =>
     apiRequest(`/users.php?id=${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+    }),
+};
+
+export const siteContentApi = {
+  getAll: () => apiRequest('/site_content.php', { method: 'GET' }),
+  saveSection: (section, content) =>
+    apiRequest('/site_content.php', {
+      method: 'PUT',
+      body: JSON.stringify({ section, content }),
+    }),
+};
+
+export const servicesApi = {
+  list: () => apiRequest('/services.php', { method: 'GET' }),
+  create: (service) =>
+    apiRequest('/services.php', {
+      method: 'POST',
+      body: JSON.stringify(service),
+    }),
+  update: (id, fields) =>
+    apiRequest(`/services.php?id=${encodeURIComponent(id)}`, {
+      method: 'PUT',
+      body: JSON.stringify(fields),
+    }),
+  remove: (id) =>
+    apiRequest(`/services.php?id=${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+    }),
+};
+
+export const commentsApi = {
+  listByArticle: (articleId) =>
+    apiRequest(`/comments.php?article_id=${encodeURIComponent(articleId)}`, {
+      method: 'GET',
+    }),
+  listAll: () => apiRequest('/comments.php', { method: 'GET' }),
+  create: (payload) =>
+    apiRequest('/comments.php', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+  updateStatus: (id, status) =>
+    apiRequest(`/comments.php?id=${encodeURIComponent(id)}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ status }),
+    }),
+  remove: (id) =>
+    apiRequest(`/comments.php?id=${encodeURIComponent(id)}`, {
       method: 'DELETE',
     }),
 };

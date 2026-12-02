@@ -2,9 +2,12 @@ import { Mail, Phone, MapPin, Send, CheckCircle2, AlertCircle } from 'lucide-rea
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { messagesApi } from '../../services/api';
+import { useSite } from '../../context/SiteContext';
 
 export default function Contact() {
   const { t } = useTranslation();
+  const { siteContent } = useSite();
+  const cfg = siteContent.contact || {};
   const [formStatus, setFormStatus] = useState('idle');
   const [errorMsg, setErrorMsg] = useState('');
   const [formData, setFormData] = useState({
@@ -50,13 +53,13 @@ export default function Contact() {
         
         <div className="max-w-4xl mx-auto px-6 relative z-10">
           <span className="inline-block px-4 py-1.5 rounded-full text-xs font-bold tracking-widest uppercase bg-yellow-500/10 text-yellow-500 border border-yellow-500/20 mb-6 animate-fade-in-up">
-            {t('contact.hero_badge', "Contactez-nous")}
+            {cfg.heroBadge || t('contact.hero_badge', "Contactez-nous")}
           </span>
           <h1 className="text-5xl sm:text-7xl font-extrabold mb-8 tracking-tight animate-fade-in-up" style={{ animationDelay: '0.1s' }}>
-            {t('contact.hero_title_1', "Démarrons un")} <span className="text-gradient">{t('contact.hero_title_2', "Projet")}</span>
+            {cfg.heroTitle1 || t('contact.hero_title_1', "Démarrons un")} <span className="text-yellow-400">{cfg.heroTitle2 || t('contact.hero_title_2', "Projet")}</span>
           </h1>
           <p className="text-xl text-slate-400 max-w-2xl mx-auto leading-relaxed animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
-            {t('contact.hero_desc', "Une idée, un projet ou besoin de plus d'informations ? Notre équipe est prête à vous accompagner. Discutons-en dès aujourd'hui.")}
+            {cfg.heroDesc || t('contact.hero_desc', "Une idée, un projet ou besoin de plus d'informations ? Notre équipe est prête à vous accompagner. Discutons-en dès aujourd'hui.")}
           </p>
         </div>
       </section>
@@ -77,10 +80,10 @@ export default function Contact() {
                   <Phone className="w-7 h-7" />
                 </div>
                 <h3 className="text-xl font-bold text-slate-900 mb-3">{t('contact.phone_title', "Téléphone")}</h3>
-                <p className="text-slate-500 mb-1">{t('contact.phone_desc', "Lundi - Vendredi de 8h à 18h")}</p>
+                <p className="text-slate-500 mb-1">{cfg.phoneHours || t('contact.phone_desc', "Lundi - Vendredi de 8h à 18h")}</p>
                 <div className="text-slate-800 font-medium text-lg mt-2" dir="ltr">
-                  +243 808 872 935<br/>
-                  +243 975 598 860
+                  {cfg.phone1 || '+243 808 872 935'}<br/>
+                  {cfg.phone2 || '+243 975 598 860'}
                 </div>
               </div>
 
@@ -89,9 +92,9 @@ export default function Contact() {
                   <Mail className="w-7 h-7" />
                 </div>
                 <h3 className="text-xl font-bold text-slate-900 mb-3">{t('contact.email_title', "Email")}</h3>
-                <p className="text-slate-500 mb-1">{t('contact.email_desc', "Nous vous répondrons dans les 24h")}</p>
+                <p className="text-slate-500 mb-1">{cfg.emailDesc || t('contact.email_desc', "Nous vous répondrons dans les 24h")}</p>
                 <div className="text-slate-800 font-medium text-lg mt-2">
-                  shinymedia@gmail.com
+                  {cfg.email || 'shinymedia@gmail.com'}
                 </div>
               </div>
 
@@ -100,9 +103,9 @@ export default function Contact() {
                   <MapPin className="w-7 h-7" />
                 </div>
                 <h3 className="text-xl font-bold text-slate-900 mb-3">{t('contact.address_title', "Adresse")}</h3>
-                <p className="text-slate-500 mb-1">{t('contact.address_desc', "Siège Social")}</p>
+                <p className="text-slate-500 mb-1">{cfg.addressLabel || t('contact.address_desc', "Siège Social")}</p>
                 <div className="text-slate-800 font-medium text-lg mt-2">
-                  République Démocratique du Congo
+                  {cfg.address || 'République Démocratique du Congo'}
                 </div>
               </div>
             </div>
@@ -112,8 +115,8 @@ export default function Contact() {
               <div className="bg-white p-10 md:p-14 rounded-3xl shadow-xl shadow-slate-200/50 border border-slate-100 relative overflow-hidden">
                 <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-bl from-yellow-100 to-transparent rounded-full opacity-50 blur-3xl -z-10"></div>
                 
-                <h2 className="text-3xl font-extrabold text-slate-900 mb-2">{t('contact.form_title', "Envoyez-nous un message")}</h2>
-                <p className="text-slate-500 mb-10">{t('contact.form_desc', "Remplissez le formulaire ci-dessous et nous vous contacterons rapidement.")}</p>
+                <h2 className="text-3xl font-extrabold text-slate-900 mb-2">{cfg.formTitle || t('contact.form_title', "Envoyez-nous un message")}</h2>
+                <p className="text-slate-500 mb-10">{cfg.formDesc || t('contact.form_desc', "Remplissez le formulaire ci-dessous et nous vous contacterons rapidement.")}</p>
 
                 {formStatus === 'success' ? (
                   <div className="bg-green-50 border border-green-200 p-8 rounded-2xl flex flex-col items-center text-center animate-fade-in-up">

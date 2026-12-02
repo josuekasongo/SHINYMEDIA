@@ -17,9 +17,12 @@ import {
   Users
 } from 'lucide-react';
 import { useArticles } from '../../context/ArticleContext';
+import { useSite } from '../../context/SiteContext';
 
 export default function Autres() {
   const { articles } = useArticles();
+  const { siteContent, services } = useSite();
+  const cfg = siteContent.autres || {};
   const [selectedTopic, setSelectedTopic] = useState('tous');
 
   // Published articles in the "Autres" category
@@ -76,7 +79,7 @@ export default function Autres() {
   const shinyUniverse = [
     {
       title: 'Services & Production',
-      desc: 'Audiovisuel, photographie, couverture médiatique, design et stratégie digitale sur mesure.',
+      desc: `${services.filter((s) => s.isActive !== false).length} expertises actives : audiovisuel, photo, couverture médiatique et stratégie digitale.`,
       to: '/services',
       icon: Briefcase,
       badge: 'Agence'
@@ -118,13 +121,13 @@ export default function Autres() {
         <div className="max-w-7xl mx-auto px-6 relative z-10">
           <div className="max-w-3xl">
             <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-sans font-bold uppercase tracking-widest bg-brand-accent/20 text-red-300 border border-red-500/30 mb-6">
-              <Compass className="w-3.5 h-3.5" /> Rubrique Complémentaire
+              <Compass className="w-3.5 h-3.5" /> {cfg.heroBadge || 'Rubrique Complémentaire'}
             </span>
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold mb-6 tracking-tight">
-              Autres &amp; Découvertes
+              {cfg.heroTitle || 'Autres & Découvertes'}
             </h1>
             <p className="text-lg md:text-xl text-slate-300 font-sans leading-relaxed mb-8">
-              Retrouvez ici nos dossiers thématiques hors rubriques classiques, nos formats audio et vidéo, ainsi que l’ensemble des services et ressources de SHINY MÉDIA.
+              {cfg.heroDesc}
             </p>
 
             {/* Interactive Filter Tabs */}
@@ -340,10 +343,10 @@ export default function Autres() {
                 <Sparkles className="w-4 h-4" /> Participer à SHINY MÉDIA
               </div>
               <h2 className="text-3xl md:text-4xl font-bold mb-3">
-                Vous avez une information, un événement ou un projet média ?
+                {cfg.ctaTitle || 'Vous avez une information, un événement ou un projet média ?'}
               </h2>
               <p className="text-slate-300 font-sans text-sm md:text-base leading-relaxed">
-                Notre rédaction et notre pôle production accompagnent les initiatives locales, les entreprises et les créateurs.
+                {cfg.ctaDesc || 'Notre rédaction et notre pôle production accompagnent les initiatives locales, les entreprises et les créateurs.'}
               </p>
             </div>
             <div className="flex flex-wrap gap-3 shrink-0 font-sans">
