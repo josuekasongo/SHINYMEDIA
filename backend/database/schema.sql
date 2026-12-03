@@ -140,6 +140,20 @@ CREATE TABLE IF NOT EXISTS `audit_logs` (
     ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+CREATE TABLE IF NOT EXISTS `password_resets` (
+  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `user_id` INT UNSIGNED NOT NULL,
+  `token_hash` CHAR(64) NOT NULL,
+  `expires_at` DATETIME NOT NULL,
+  `used_at` DATETIME NULL,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_pw_reset_user` (`user_id`, `used_at`, `expires_at`),
+  CONSTRAINT `fk_pw_reset_user`
+    FOREIGN KEY (`user_id`) REFERENCES `users` (`id`)
+    ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 -- Compte Admin Principal par défaut (email: redaction@shinymedia.com / mot de passe initial: Shiny@2026)
 INSERT IGNORE INTO `users` (`id`, `name`, `email`, `password_hash`, `role`, `must_change_password`) VALUES
 (1, 'Rédaction SHINY', 'redaction@shinymedia.com', '$2y$10$5xlMX/m0th/ogWehVbhNAOHHm7LhpxlcPdUQGc3VQDdTOejYtUSbC', 'super_admin', 1);

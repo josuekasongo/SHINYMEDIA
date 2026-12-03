@@ -102,6 +102,18 @@ export const authApi = {
       skipAuthEvent: true,
       body: JSON.stringify({ action: 'change_password', currentPassword, newPassword }),
     }),
+  requestPasswordReset: (email) =>
+    apiRequest('/password_reset.php', {
+      method: 'POST',
+      skipAuthEvent: true,
+      body: JSON.stringify({ action: 'request', email }),
+    }),
+  confirmPasswordReset: (email, code, newPassword) =>
+    apiRequest('/password_reset.php', {
+      method: 'POST',
+      skipAuthEvent: true,
+      body: JSON.stringify({ action: 'confirm', email, code, newPassword }),
+    }),
 };
 
 export const articlesApi = {
