@@ -132,3 +132,13 @@ function requireAuth(): array
     }
     return $user;
 }
+
+function isAdminRole(?string $role): bool
+{
+    return in_array($role, ['super_admin', 'admin'], true);
+}
+
+function isSuperAdminRole(?string $role): bool
+{
+    return $role === 'super_admin';
+}

@@ -9,7 +9,7 @@ CREATE TABLE IF NOT EXISTS `users` (
   `name` VARCHAR(120) NOT NULL,
   `email` VARCHAR(180) NOT NULL,
   `password_hash` VARCHAR(255) NOT NULL,
-  `role` ENUM('admin', 'redacteur') NOT NULL DEFAULT 'redacteur',
+  `role` ENUM('super_admin', 'admin', 'redacteur') NOT NULL DEFAULT 'redacteur',
   `token_version` INT UNSIGNED NOT NULL DEFAULT 1,
   `must_change_password` TINYINT(1) NOT NULL DEFAULT 0,
   `is_active` TINYINT(1) NOT NULL DEFAULT 1,
@@ -140,9 +140,21 @@ CREATE TABLE IF NOT EXISTS `audit_logs` (
     ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Compte administrateur par défaut (email: redaction@shinymedia.com / mot de passe initial: Shiny@2026)
+-- Compte Admin Principal par défaut (email: redaction@shinymedia.com / mot de passe initial: Shiny@2026)
 INSERT IGNORE INTO `users` (`id`, `name`, `email`, `password_hash`, `role`, `must_change_password`) VALUES
-(1, 'Rédaction SHINY', 'redaction@shinymedia.com', '$2y$10$5xlMX/m0th/ogWehVbhNAOHHm7LhpxlcPdUQGc3VQDdTOejYtUSbC', 'admin', 1);
+(1, 'Rédaction SHINY', 'redaction@shinymedia.com', '$2y$10$5xlMX/m0th/ogWehVbhNAOHHm7LhpxlcPdUQGc3VQDdTOejYtUSbC', 'super_admin', 1);
+
+DROP TRIGGER IF EXISTS `trg_prevent_delete_super_admin`;
+DELIMITER //
+CREATE TRIGGER `trg_prevent_delete_super_admin`
+BEFORE DELETE ON `users`
+FOR EACH ROW
+BEGIN
+  IF OLD.role = 'super_admin' THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Admin Principal protege: suppression interdite.';
+  END IF;
+END//
+DELIMITER ;
 
 -- Articles initiaux
 INSERT IGNORE INTO `articles` (`id`, `title`, `summary`, `content`, `category`, `image_url`, `fallback_image`, `author`, `status`, `is_featured`, `views`, `user_id`, `published_at`) VALUES

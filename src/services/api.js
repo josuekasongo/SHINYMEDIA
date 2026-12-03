@@ -168,6 +168,11 @@ export const usersApi = {
       method: 'POST',
       body: JSON.stringify(payload),
     }),
+  updateRole: (id, role) =>
+    apiRequest(`/users.php?id=${encodeURIComponent(id)}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ role }),
+    }),
   remove: (id) =>
     apiRequest(`/users.php?id=${encodeURIComponent(id)}`, {
       method: 'DELETE',

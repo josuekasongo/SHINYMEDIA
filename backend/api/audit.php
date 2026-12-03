@@ -6,7 +6,7 @@ require_once __DIR__ . '/../config/database.php';
 sendCorsHeaders();
 
 $currentUser = requireAuth();
-if (($currentUser['role'] ?? '') !== 'admin') {
+if (!isAdminRole($currentUser['role'] ?? null)) {
     jsonResponse(['error' => 'Accès réservé aux administrateurs.'], 403);
 }
 

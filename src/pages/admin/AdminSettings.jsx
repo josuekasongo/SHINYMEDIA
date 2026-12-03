@@ -4,7 +4,9 @@ import {
   AlertCircle,
   AlertTriangle,
   CheckCircle2,
+  Crown,
   KeyRound,
+  Lock,
   ShieldCheck,
   Trash2,
   UserPlus,
@@ -15,7 +17,8 @@ import { auditApi, authApi, usersApi } from '../../services/api';
 
 function AdminSettings() {
   const { user, updateSession } = useAuth();
-  const isAdmin = user?.role === 'admin';
+  const isSuperAdmin = user?.role === 'super_admin';
+  const isAdmin = user?.role === 'admin' || isSuperAdmin;
 
   const [passwordForm, setPasswordForm] = useState({
     currentPassword: '',
@@ -135,7 +138,8 @@ function AdminSettings() {
     setCreatingUser(true);
 
     try {
-      const res = await usersApi.create(newUser);
+      const payload = isSuperAdmin ? newUser : { ...newUser, role: 'redacteur' };
+      const res = await usersApi.create(payload);
       setTeam((prev) => [...prev, res.user]);
       setNewUser({ name: '', email: '', password: '', role: 'redacteur' });
       setTeamFeedback({
@@ -152,18 +156,42 @@ function AdminSettings() {
     }
   };
 
-  const handleDeleteUser = async (id) => {
+  const handleRoleChange = async (member, nextRole) => {
     setTeamFeedback({ type: '', text: '' });
     try {
-      await usersApi.remove(id);
-      setTeam((prev) => prev.filter((u) => u.id !== id));
-      setTeamFeedback({ type: 'success', text: 'Compte supprimé.' });
+      const res = await usersApi.updateRole(member.id, nextRole);
+      setTeam((prev) => prev.map((u) => (u.id === member.id ? res.user : u)));
+      setTeamFeedback({
+        type: 'success',
+        text: `Rôle de "${member.name}" mis à jour (${nextRole}).`,
+      });
+    } catch (err) {
+      setTeamFeedback({
+        type: 'error',
+        text: err.message || 'Impossible de changer le rôle.',
+      });
+    }
+  };
+
+  const handleDeleteUser = async (member) => {
+    setTeamFeedback({ type: '', text: '' });
+    try {
+      await usersApi.remove(member.id);
+      setTeam((prev) => prev.filter((u) => u.id !== member.id));
+      setTeamFeedback({ type: 'success', text: `Compte "${member.name}" supprimé.` });
     } catch (err) {
       setTeamFeedback({
         type: 'error',
         text: err.message || 'Suppression impossible.',
       });
     }
+  };
+
+  const canDeleteMember = (member) => {
+    if (String(member.id) === String(user?.id)) return false;
+    if (member.role === 'super_admin') return false;
+    if (isSuperAdmin) return true;
+    return member.role === 'redacteur';
   };
 
   return (
@@ -280,18 +308,22 @@ function AdminSettings() {
         </form>
       </section>
 
-      {/* Team Management (Admin only) */}
+      {/* Team Management (Admin & Super Admin) */}
       {isAdmin && (
         <section className="bg-slate-800/80 border border-slate-700/60 rounded-2xl p-6 sm:p-8 shadow-xl space-y-6">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-blue-500/15 border border-blue-500/30 text-blue-400 flex items-center justify-center">
-              <Users className="w-5 h-5" />
-            </div>
-            <div>
-              <h2 className="text-xl font-bold text-white">Équipe de Rédaction</h2>
-              <p className="text-xs text-slate-400">
-                Ajoutez ou retirez des comptes journalistes et administrateurs dans MySQL.
-              </p>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-blue-500/15 border border-blue-500/30 text-blue-400 flex items-center justify-center">
+                <Users className="w-5 h-5" />
+              </div>
+              <div>
+                <h2 className="text-xl font-bold text-white">Équipe de Rédaction</h2>
+                <p className="text-xs text-slate-400">
+                  {isSuperAdmin
+                    ? 'En tant qu’Admin Principal, vous pouvez créer et supprimer les autres admins et les rédacteurs.'
+                    : 'Vous pouvez gérer les comptes rédacteurs. Seul l’Admin Principal peut gérer les autres admins.'}
+                </p>
+              </div>
             </div>
           </div>
 
@@ -343,12 +375,12 @@ function AdminSettings() {
             />
             <div className="flex gap-2">
               <select
-                value={newUser.role}
+                value={isSuperAdmin ? newUser.role : 'redacteur'}
                 onChange={(e) => setNewUser((u) => ({ ...u, role: e.target.value }))}
                 className="flex-1 p-3 bg-slate-950 border border-slate-700 rounded-xl text-slate-100 text-sm focus:outline-none"
               >
                 <option value="redacteur">Rédacteur</option>
-                <option value="admin">Admin</option>
+                {isSuperAdmin && <option value="admin">Admin</option>}
               </select>
               <button
                 type="submit"
@@ -366,23 +398,32 @@ function AdminSettings() {
             <div className="divide-y divide-slate-700/50 rounded-xl border border-slate-700/60 overflow-hidden">
               {team.map((member) => {
                 const isSelf = String(member.id) === String(user?.id);
+                const isMemberSuper = member.role === 'super_admin';
+                const deletable = canDeleteMember(member);
+
                 return (
                   <div
                     key={member.id}
                     className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-slate-900/40 hover:bg-slate-900/70 transition-colors"
                   >
                     <div>
-                      <div className="flex items-center gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
                         <span className="font-semibold text-white text-sm">{member.name}</span>
-                        <span
-                          className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
-                            member.role === 'admin'
-                              ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
-                              : 'bg-slate-700 text-slate-300'
-                          }`}
-                        >
-                          <ShieldCheck className="w-3 h-3" /> {member.role}
-                        </span>
+                        {isMemberSuper ? (
+                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-yellow-500/15 text-yellow-400 border border-yellow-500/40">
+                            <Crown className="w-3 h-3" /> Admin Principal
+                          </span>
+                        ) : (
+                          <span
+                            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
+                              member.role === 'admin'
+                                ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
+                                : 'bg-slate-700 text-slate-300'
+                            }`}
+                          >
+                            <ShieldCheck className="w-3 h-3" /> {member.role}
+                          </span>
+                        )}
                         {isSelf && (
                           <span className="text-[10px] text-amber-400 font-semibold">(Vous)</span>
                         )}
@@ -390,15 +431,37 @@ function AdminSettings() {
                       <div className="text-xs text-slate-400 mt-0.5">{member.email}</div>
                     </div>
 
-                    {!isSelf && (
-                      <button
-                        type="button"
-                        onClick={() => handleDeleteUser(member.id)}
-                        className="self-start sm:self-center px-3 py-1.5 rounded-lg bg-rose-950/60 hover:bg-rose-900/70 text-rose-400 text-xs font-semibold inline-flex items-center gap-1.5 border border-rose-800/40"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" /> Retirer
-                      </button>
-                    )}
+                    <div className="flex items-center gap-2 self-start sm:self-center">
+                      {isMemberSuper ? (
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 text-xs font-semibold">
+                          <Lock className="w-3.5 h-3.5 text-yellow-400" /> Compte protégé
+                        </span>
+                      ) : (
+                        <>
+                          {isSuperAdmin && (
+                            <select
+                              value={member.role}
+                              onChange={(e) => handleRoleChange(member, e.target.value)}
+                              aria-label={`Changer le rôle de ${member.name}`}
+                              className="px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 text-xs font-semibold focus:outline-none"
+                            >
+                              <option value="redacteur">Rédacteur</option>
+                              <option value="admin">Admin</option>
+                            </select>
+                          )}
+
+                          {deletable && (
+                            <button
+                              type="button"
+                              onClick={() => handleDeleteUser(member)}
+                              className="px-3 py-1.5 rounded-lg bg-rose-950/60 hover:bg-rose-900/70 text-rose-400 text-xs font-semibold inline-flex items-center gap-1.5 border border-rose-800/40"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" /> Supprimer
+                            </button>
+                          )}
+                        </>
+                      )}
+                    </div>
                   </div>
                 );
               })}
@@ -407,7 +470,7 @@ function AdminSettings() {
         </section>
       )}
 
-      {/* Audit Log Viewer (Admin only) */}
+      {/* Audit Log Viewer */}
       {isAdmin && (
         <section className="bg-slate-800/80 border border-slate-700/60 rounded-2xl p-6 sm:p-8 shadow-xl space-y-5">
           <div className="flex items-center gap-3">

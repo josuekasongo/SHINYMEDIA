@@ -122,8 +122,15 @@ function AdminLayout() {
               </div>
               <div>
                 <h2 className="font-serif font-bold text-xl text-white tracking-wide">SHINY MEDIA</h2>
-                <div className="flex items-center gap-1 text-[11px] text-emerald-400 font-semibold tracking-wider uppercase">
-                  <ShieldCheck className="w-3.5 h-3.5" /> {user?.name || 'Rédaction'}
+                <div className={`flex items-center gap-1 text-[11px] font-semibold tracking-wider uppercase ${
+                  user?.role === 'super_admin' ? 'text-yellow-400' : 'text-emerald-400'
+                }`}>
+                  <ShieldCheck className="w-3.5 h-3.5" />
+                  {user?.role === 'super_admin'
+                    ? 'Admin Principal'
+                    : user?.role === 'admin'
+                    ? 'Administrateur'
+                    : user?.name || 'Rédaction'}
                 </div>
               </div>
             </div>
