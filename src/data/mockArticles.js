@@ -11,7 +11,7 @@ export const mockArticles = [
   {
     id: '1',
     title: "L'économie numérique en pleine expansion en Afrique centrale",
-    summary: "De nouvelles startups émergent et transforment le paysage technologique de la région. Un focus sur les initiatives récentes au RDC.",
+    summary: "De nouvelles startups émergent et transforment le paysage technologique de la région. Un focus sur les initiatives récentes en RDC.",
     content: "L'économie numérique en Afrique centrale connaît une croissance sans précédent. Les investissements dans le secteur technologique ont doublé au cours de la dernière année, portés par une jeunesse dynamique et l'accès grandissant à internet.\n\nPlusieurs incubateurs ont vu le jour à Kinshasa, offrant des opportunités de financement et de mentorat aux jeunes entrepreneurs. Les secteurs de la FinTech, de l'AgriTech et de la HealthTech sont particulièrement prometteurs.\n\nCependant, des défis demeurent, notamment en matière d'infrastructures et de réglementation. Le gouvernement a récemment annoncé un plan numérique national visant à accélérer la transformation digitale du pays d'ici 2030.",
     category: "Economie",
     imageUrl: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&h=500&fit=crop&auto=format",
@@ -60,7 +60,7 @@ export const mockArticles = [
     id: '5',
     title: "Innovation écologique : Les nouveaux défis",
     summary: "Comment les entreprises s'adaptent aux nouvelles normes environnementales.",
-    content: "L'innovation écologique est au coeur des débats actuels. De nombreuses entreprises repensent leurs modèles de production pour réduire leur empreinte carbone et répondre aux exigences croissantes des consommateurs en matière de durabilité.\n\nDes initiatives telles que l'économie circulaire et l'utilisation des énergies renouvelables se multiplient, ouvrant la voie à une transition écologique nécessaire.",
+    content: "L'innovation écologique est au cœur des débats actuels. De nombreuses entreprises repensent leurs modèles de production pour réduire leur empreinte carbone et répondre aux exigences croissantes des consommateurs en matière de durabilité.\n\nDes initiatives telles que l'économie circulaire et l'utilisation des énergies renouvelables se multiplient, ouvrant la voie à une transition écologique nécessaire.",
     category: "Société",
     imageUrl: "https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?w=800&h=500&fit=crop&auto=format",
     fallbackImage: FALLBACK_IMAGES.societe,

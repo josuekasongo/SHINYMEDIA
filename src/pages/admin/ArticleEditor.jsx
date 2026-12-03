@@ -1,13 +1,11 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
-import { 
-  ArrowLeft, 
-  Save, 
-  Image as ImageIcon, 
-  CheckCircle2, 
-  AlertCircle, 
-  Sparkles,
-  Eye,
+import {
+  ArrowLeft,
+  Save,
+  Image as ImageIcon,
+  CheckCircle2,
+  AlertCircle,
   Send,
   Upload,
   X,
@@ -64,7 +62,7 @@ function ArticleEditor() {
 
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
       [name]: type === 'checkbox' ? checked : value
     }));
@@ -75,12 +73,12 @@ function ArticleEditor() {
     setError('');
 
     if (!formData.title.trim()) {
-      setError('Veuillez saisir un titre pour l\'article.');
+      setError("Veuillez saisir un titre pour l'article.");
       return;
     }
 
     if (!formData.content.trim()) {
-      setError('Le contenu de l\'article ne peut pas être vide.');
+      setError("Le contenu de l'article ne peut pas être vide.");
       return;
     }
 
@@ -102,7 +100,7 @@ function ArticleEditor() {
       navigate('/admin');
     } catch (err) {
       console.error(err);
-      setError(err.message || 'Une erreur est survenue lors de l\'enregistrement.');
+      setError(err.message || "Une erreur est survenue lors de l'enregistrement.");
     } finally {
       setIsSubmitting(false);
     }
@@ -111,100 +109,94 @@ function ArticleEditor() {
   return (
     <div className="max-w-4xl mx-auto space-y-6">
       {/* Top Action Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-700/60 pb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-6">
         <div className="flex items-center gap-4">
-          <Link 
-            to="/admin" 
-            className="p-2.5 rounded-xl bg-slate-800 border border-slate-700 text-slate-400 hover:text-white hover:bg-slate-700 transition-all"
+          <Link
+            to="/admin"
+            className="p-2.5 rounded-xl bg-slate-100 border border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-200 transition-all"
             title="Retour au tableau de bord"
           >
             <ArrowLeft className="w-5 h-5" />
           </Link>
           <div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-              {isEditMode ? 'Modifier l\'article' : 'Rédiger un nouvel article'}
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+              {isEditMode ? "Modifier l'article" : 'Rédiger un nouvel article'}
             </h1>
-            <p className="text-xs sm:text-sm text-slate-400 mt-0.5">
-              Remplissez les champs ci-dessous puis choisissez de publier ou sauvegarder en brouillon.
+            <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+              Remplissez les champs ci-dessous puis choisissez de publier ou de sauvegarder en brouillon.
             </p>
           </div>
         </div>
 
-        {/* Buttons Bar */}
         <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={(e) => handleSubmit(e, 'draft')}
             disabled={isSubmitting}
-            className="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-slate-200 hover:bg-slate-700 transition-all font-semibold text-sm flex items-center justify-center gap-2"
+            className="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition-all font-semibold text-sm flex items-center justify-center gap-2"
           >
-            <Save className="w-4 h-4 text-slate-400" /> Sauvegarder Brouillon
+            <Save className="w-4 h-4 text-slate-500" /> Sauvegarder le brouillon
           </button>
 
           <button
             type="button"
             onClick={(e) => handleSubmit(e, 'published')}
             disabled={isSubmitting}
-            className="flex-1 sm:flex-initial px-6 py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-rose-700 text-white font-bold hover:from-red-500 hover:to-rose-600 transition-all shadow-lg shadow-red-900/30 text-sm flex items-center justify-center gap-2"
+            className="flex-1 sm:flex-initial px-6 py-2.5 rounded-xl bg-brand-accent hover:bg-red-700 text-white font-bold transition-all shadow-md text-sm flex items-center justify-center gap-2"
           >
-            <Send className="w-4 h-4" /> {isEditMode ? 'Mettre à jour' : 'Publier Maintenant'}
+            <Send className="w-4 h-4" /> {isEditMode ? 'Mettre à jour' : 'Publier maintenant'}
           </button>
         </div>
       </div>
 
-      {/* Error Alert */}
       {error && (
-        <div className="bg-rose-950/70 border border-rose-500/50 p-4 rounded-xl text-rose-200 flex items-center gap-3 text-sm animate-fade-in">
-          <AlertCircle className="w-5 h-5 text-rose-400 shrink-0" />
+        <div className="bg-rose-50 border border-rose-200 p-4 rounded-xl text-rose-700 flex items-center gap-3 text-sm">
+          <AlertCircle className="w-5 h-5 text-rose-600 shrink-0" />
           <span>{error}</span>
         </div>
       )}
 
       {/* Main Form */}
-      <form onSubmit={(e) => handleSubmit(e)} className="bg-slate-800/80 border border-slate-700/60 rounded-2xl p-6 sm:p-8 space-y-6 shadow-xl">
-        {/* Title */}
+      <form onSubmit={(e) => handleSubmit(e)} className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-6 shadow-sm">
         <div>
-          <label className="block text-xs font-extrabold uppercase tracking-wider text-slate-300 mb-2">
+          <label className="block text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-2">
             Titre de l'article *
           </label>
-          <input 
-            type="text" 
+          <input
+            type="text"
             name="title"
             value={formData.title}
             onChange={handleChange}
-            placeholder="Saisissez un titre accrocheur..." 
-            className="w-full text-xl sm:text-2xl font-serif p-4 bg-slate-900/90 border border-slate-700/80 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-all"
+            placeholder="Saisissez un titre accrocheur..."
+            className="w-full text-xl sm:text-2xl font-serif p-4 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent transition-all"
             required
           />
         </div>
 
-        {/* Summary (Chapô) */}
         <div>
-          <label className="block text-xs font-extrabold uppercase tracking-wider text-slate-300 mb-2">
-            Résumé (Chapô / Extrait)
+          <label className="block text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-2">
+            Résumé (chapô / extrait)
           </label>
-          <textarea 
+          <textarea
             name="summary"
             rows="3"
             value={formData.summary}
             onChange={handleChange}
-            placeholder="Un bref résumé engageant pour introduire l'article..." 
-            className="w-full p-4 bg-slate-900/90 border border-slate-700/80 rounded-xl text-slate-200 placeholder-slate-500 focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 text-sm leading-relaxed transition-all"
+            placeholder="Un bref résumé engageant pour introduire l'article..."
+            className="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 placeholder-slate-400 focus:bg-white focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent text-sm leading-relaxed transition-all"
           />
         </div>
 
-        {/* Metadata Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-          {/* Category */}
           <div>
-            <label className="block text-xs font-extrabold uppercase tracking-wider text-slate-300 mb-2">
+            <label className="block text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-2">
               Catégorie
             </label>
-            <select 
+            <select
               name="category"
               value={formData.category}
               onChange={handleChange}
-              className="w-full p-3.5 bg-slate-900/90 border border-slate-700/80 rounded-xl text-slate-200 focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 text-sm font-semibold cursor-pointer"
+              className="w-full p-3.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 focus:bg-white focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent text-sm font-semibold cursor-pointer"
             >
               {articleCategories.map((cat) => (
                 <option key={cat.id} value={cat.name === 'Économie' ? 'Economie' : cat.name}>
@@ -214,39 +206,37 @@ function ArticleEditor() {
             </select>
           </div>
 
-          {/* Author */}
           <div>
-            <label className="block text-xs font-extrabold uppercase tracking-wider text-slate-300 mb-2">
-              Nom de l'Auteur
+            <label className="block text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-2">
+              Nom de l'auteur
             </label>
-            <input 
-              type="text" 
+            <input
+              type="text"
               name="author"
               value={formData.author}
               onChange={handleChange}
-              placeholder="Nom du rédacteur..." 
-              className="w-full p-3.5 bg-slate-900/90 border border-slate-700/80 rounded-xl text-slate-200 placeholder-slate-500 focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 text-sm"
+              placeholder="Nom du rédacteur..."
+              className="w-full p-3.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 placeholder-slate-400 focus:bg-white focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent text-sm"
             />
           </div>
         </div>
 
         {/* Image Selection & Preview */}
         <div className="space-y-3">
-          <label className="block text-xs font-extrabold uppercase tracking-wider text-slate-300">
-            Photo de l'annonce / Couverture *
+          <label className="block text-xs font-extrabold uppercase tracking-wider text-slate-700">
+            Photo de couverture *
           </label>
-          <p className="text-xs text-slate-400">
-            Choisissez une photo depuis votre appareil, sélectionnez une image suggérée ou indiquez un lien web.
+          <p className="text-xs text-slate-500">
+            Choisissez une photo depuis votre appareil, sélectionnez une image suggérée ou indiquez un lien Web.
           </p>
 
-          {/* Mode switch tabs & Uploader */}
-          <div className="bg-slate-900/90 border border-slate-700/80 rounded-xl p-4 space-y-4">
+          <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-4">
             <div className="flex flex-wrap gap-2">
               <label className="flex-1 min-w-[140px] cursor-pointer">
-                <input 
-                  type="file" 
-                  accept="image/*" 
-                  className="hidden" 
+                <input
+                  type="file"
+                  accept="image/*"
+                  className="hidden"
                   onChange={async (e) => {
                     const file = e.target.files && e.target.files[0];
                     if (!file) return;
@@ -255,22 +245,22 @@ function ArticleEditor() {
                       setIsUploadingImage(true);
                       try {
                         const res = await uploadApi.uploadImage(file);
-                        setFormData(prev => ({ ...prev, imageUrl: res.url }));
+                        setFormData((prev) => ({ ...prev, imageUrl: res.url }));
                       } catch (err) {
-                        setError(err.message || 'Erreur lors du téléversement de l\'image.');
+                        setError(err.message || "Erreur lors du téléversement de l'image.");
                       } finally {
                         setIsUploadingImage(false);
                       }
                     } else {
                       const reader = new FileReader();
                       reader.onloadend = () => {
-                        setFormData(prev => ({ ...prev, imageUrl: reader.result }));
+                        setFormData((prev) => ({ ...prev, imageUrl: reader.result }));
                       };
                       reader.readAsDataURL(file);
                     }
                   }}
                 />
-                <div className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-red-600/20 hover:bg-red-600/30 border border-red-500/40 text-red-300 font-semibold text-xs transition-all">
+                <div className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-red-50 hover:bg-red-100 border border-red-200 text-brand-accent font-semibold text-xs transition-all">
                   <Upload className="w-4 h-4" /> {isUploadingImage ? 'Téléversement...' : 'Importer un fichier'}
                 </div>
               </label>
@@ -279,32 +269,30 @@ function ArticleEditor() {
                 type="button"
                 onClick={() => setShowUrlInput(!showUrlInput)}
                 className={`py-2.5 px-4 rounded-lg border font-semibold text-xs flex items-center justify-center gap-2 transition-all ${
-                  showUrlInput 
-                    ? 'bg-slate-700 border-slate-500 text-white' 
-                    : 'bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700'
+                  showUrlInput
+                    ? 'bg-slate-900 border-slate-900 text-white'
+                    : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-100'
                 }`}
               >
                 <LinkIcon className="w-4 h-4" /> Lien URL Web
               </button>
             </div>
 
-            {/* URL Input field if toggled or if custom URL is set */}
             {(showUrlInput || (formData.imageUrl && !formData.imageUrl.startsWith('data:'))) && (
               <div className="pt-2">
-                <input 
-                  type="url" 
+                <input
+                  type="url"
                   name="imageUrl"
                   value={formData.imageUrl}
                   onChange={handleChange}
-                  placeholder="https://images.unsplash.com/..." 
-                  className="w-full p-3 bg-slate-950 border border-slate-700 rounded-lg text-slate-200 placeholder-slate-500 focus:outline-none focus:border-red-500 text-xs"
+                  placeholder="https://images.unsplash.com/..."
+                  className="w-full p-3 bg-white border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400 focus:outline-none focus:border-brand-accent text-xs"
                 />
               </div>
             )}
 
-            {/* Preset Images Gallery */}
             <div>
-              <p className="text-xs font-semibold text-slate-400 mb-2">Ou choisissez parmi nos images suggérées :</p>
+              <p className="text-xs font-semibold text-slate-600 mb-2">Ou choisissez parmi nos images suggérées :</p>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 {[
                   { name: 'Économie', url: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&h=500&fit=crop&auto=format' },
@@ -317,9 +305,9 @@ function ArticleEditor() {
                   <button
                     key={idx}
                     type="button"
-                    onClick={() => setFormData(prev => ({ ...prev, imageUrl: preset.url }))}
+                    onClick={() => setFormData((prev) => ({ ...prev, imageUrl: preset.url }))}
                     className={`relative rounded-lg overflow-hidden h-16 border-2 transition-all group ${
-                      formData.imageUrl === preset.url ? 'border-red-500 ring-2 ring-red-500/50' : 'border-transparent hover:border-slate-500'
+                      formData.imageUrl === preset.url ? 'border-brand-accent ring-2 ring-red-500/30' : 'border-transparent hover:border-slate-300'
                     }`}
                   >
                     <img src={preset.url} alt={preset.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
@@ -331,67 +319,64 @@ function ArticleEditor() {
               </div>
             </div>
 
-            {/* Selected Image Preview */}
             {formData.imageUrl ? (
-              <div className="relative w-full h-56 rounded-xl overflow-hidden bg-slate-950 border border-slate-700/80 mt-4 group">
-                <img 
-                  src={formData.imageUrl} 
-                  alt="Aperçu de la couverture choisie" 
+              <div className="relative w-full h-56 rounded-xl overflow-hidden bg-slate-100 border border-slate-200 mt-4 group">
+                <img
+                  src={formData.imageUrl}
+                  alt="Aperçu de la couverture choisie"
                   className="w-full h-full object-cover"
                   onError={(e) => {
                     e.target.style.display = 'none';
                   }}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent flex items-end justify-between p-4">
-                  <div className="bg-slate-900/90 border border-slate-700 text-slate-200 px-3 py-1 rounded-lg text-xs font-semibold backdrop-blur-md flex items-center gap-1.5">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" /> Photo sélectionnée
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent flex items-end justify-between p-4">
+                  <div className="bg-white/95 border border-slate-200 text-slate-800 px-3 py-1 rounded-lg text-xs font-semibold flex items-center gap-1.5">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" /> Photo sélectionnée
                   </div>
                   <button
                     type="button"
-                    onClick={() => setFormData(prev => ({ ...prev, imageUrl: '' }))}
-                    className="px-3 py-1 rounded-lg bg-rose-600/80 hover:bg-rose-600 text-white text-xs font-semibold backdrop-blur-md flex items-center gap-1 transition-all"
+                    onClick={() => setFormData((prev) => ({ ...prev, imageUrl: '' }))}
+                    className="px-3 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold flex items-center gap-1 transition-all"
                   >
                     <X className="w-3.5 h-3.5" /> Retirer la photo
                   </button>
                 </div>
               </div>
             ) : (
-              <div className="border-2 border-dashed border-slate-700 rounded-xl p-6 text-center text-slate-400">
-                <ImageIcon className="w-8 h-8 mx-auto text-slate-500 mb-2" />
+              <div className="border-2 border-dashed border-slate-300 rounded-xl p-6 text-center text-slate-500 bg-white">
+                <ImageIcon className="w-8 h-8 mx-auto text-slate-400 mb-2" />
                 <p className="text-xs font-medium">Aucune photo sélectionnée pour l'instant.</p>
-                <p className="text-[11px] text-slate-500 mt-1">Veuillez choisir une photo ci-dessus pour illustrer votre annonce.</p>
+                <p className="text-[11px] text-slate-400 mt-1">Veuillez choisir une photo ci-dessus pour illustrer votre article.</p>
               </div>
             )}
           </div>
         </div>
 
-        {/* Content */}
         <div>
-          <label className="block text-xs font-extrabold uppercase tracking-wider text-slate-300 mb-2">
+          <label className="block text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-2">
             Contenu complet de l'article *
           </label>
-          <textarea 
+          <textarea
             name="content"
             rows="12"
             value={formData.content}
             onChange={handleChange}
-            placeholder="Rédigez le texte principal de votre article ici..." 
-            className="w-full p-4 bg-slate-900/90 border border-slate-700/80 rounded-xl text-slate-100 placeholder-slate-500 focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 text-base leading-relaxed transition-all font-sans"
+            placeholder="Rédigez le texte principal de votre article ici..."
+            className="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent text-base leading-relaxed transition-all font-sans"
             required
           />
         </div>
 
-        {/* Options */}
-        <div className="pt-4 border-t border-slate-700/60 flex items-center gap-6">
+        <div className="pt-4 border-t border-slate-200 flex items-center gap-6">
           <label className="flex items-center gap-3 cursor-pointer">
-            <input 
-              type="checkbox" 
+            <input
+              type="checkbox"
               name="isFeatured"
               checked={formData.isFeatured}
               onChange={handleChange}
               className="w-4 h-4 accent-red-600 rounded cursor-pointer"
             />
-            <span className="text-sm font-semibold text-slate-200">Mettre à la une (A la Une)</span>
+            <span className="text-sm font-semibold text-slate-800">Mettre à la une (À la Une)</span>
           </label>
         </div>
       </form>

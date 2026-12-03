@@ -16,7 +16,7 @@ export const DEFAULT_SITE_CONTENT = {
     footerCategoriesTitle: 'Rubriques',
     footerJournalTitle: 'Le Journal',
     footerDesc:
-      "SHINY MEDIA est votre source d'information indépendante de référence. Nous vous apportons les dernières nouvelles de la RDC et du monde avec rigueur et objectivité.",
+      "SHINY MÉDIA est votre source d'information indépendante de référence. Nous vous apportons les dernières nouvelles de la RDC et du monde avec rigueur et objectivité.",
     copyright: 'SHINY MÉDIA. Tous droits réservés.',
     facebookUrl: 'https://facebook.com',
     instagramUrl: 'https://instagram.com',
@@ -26,13 +26,13 @@ export const DEFAULT_SITE_CONTENT = {
   home: {
     tickerLabel: 'En Direct',
     breakingNews: '',
-    latestTitle: 'Les Derniers Articles',
+    latestTitle: 'Les derniers articles',
     mustReadTitle: 'À ne pas manquer',
   },
   apropos: {
-    heroBadge: 'Notre Histoire',
+    heroBadge: 'Notre histoire',
     heroTitle1: 'À propos de',
-    heroTitle2: 'Nous',
+    heroTitle2: 'nous',
     heroDesc:
       "Découvrez l'équipe, la vision et la passion qui animent SHINY MÉDIA pour créer des contenus à fort impact.",
     whoTitle1: "L'Agence des",
@@ -44,15 +44,15 @@ export const DEFAULT_SITE_CONTENT = {
     whoP3:
       "Animée par une vision d'excellence, notre équipe utilise les technologies modernes pour raconter des histoires, promouvoir les initiatives locales et accompagner ses partenaires dans leur stratégie de communication.",
     whoLinkText: 'Rencontrer notre équipe',
-    visionTitle: 'Notre Vision',
+    visionTitle: 'Notre vision',
     visionDesc:
       "Devenir une référence incontournable en Afrique dans les médias, la communication digitale et la production audiovisuelle, en inspirant le changement à travers des contenus de qualité supérieure.",
-    missionTitle: 'Notre Mission',
+    missionTitle: 'Notre mission',
     missionDesc:
       'Informer avec rigueur professionnelle, inspirer par une créativité sans limite et produire des contenus qui génèrent un impact positif et durable sur la société.',
     valuesBadge: "L'ADN Shiny",
     valuesTitle1: 'Nos',
-    valuesTitle2: 'Valeurs',
+    valuesTitle2: 'valeurs',
     valuesDesc:
       "Ces principes fondamentaux guident chacune de nos actions, façonnent notre culture et garantissent l'excellence de nos services.",
     val1Name: 'Excellence',
@@ -64,7 +64,7 @@ export const DEFAULT_SITE_CONTENT = {
     val4Name: 'Impact social',
     val4Desc: 'Nous croyons au rôle des médias dans le développement et la transformation de la société.',
     quote:
-      '« Chez SHINY MEDIA, nous croyons que chaque image, chaque son et chaque histoire ont le pouvoir de transformer des vies et de bâtir un avenir meilleur. »',
+      '« Chez SHINY MÉDIA, nous croyons que chaque image, chaque son et chaque histoire ont le pouvoir de transformer des vies et de bâtir un avenir meilleur. »',
     founders: 'SHINY COMPANY',
     partners: 'ASDPE-Asbl',
   },
@@ -99,16 +99,16 @@ export const DEFAULT_SITE_CONTENT = {
   contact: {
     heroBadge: 'Contactez-nous',
     heroTitle1: 'Démarrons un',
-    heroTitle2: 'Projet',
+    heroTitle2: 'projet',
     heroDesc:
       "Une idée, un projet ou besoin de plus d'informations ? Notre équipe est prête à vous accompagner. Discutons-en dès aujourd'hui.",
-    infoTitle: 'Nos Coordonnées',
+    infoTitle: 'Nos coordonnées',
     phoneHours: 'Lundi - Vendredi de 8h à 18h',
     phone1: '+243 808 872 935',
     phone2: '+243 975 598 860',
     emailDesc: 'Nous vous répondrons dans les 24h',
     email: 'shinymedia@gmail.com',
-    addressLabel: 'Siège Social',
+    addressLabel: 'Siège social',
     address: 'République Démocratique du Congo',
     formTitle: 'Envoyez-nous un message',
     formDesc: 'Remplissez le formulaire ci-dessous et nous vous contacterons rapidement.',

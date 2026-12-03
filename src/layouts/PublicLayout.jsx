@@ -4,6 +4,8 @@ import { Facebook, Instagram, Twitter, Youtube, ChevronRight, Menu, X, Search } 
 import { useTranslation } from 'react-i18next';
 import Logo from '../components/Logo';
 import { useSite } from '../context/SiteContext';
+import { useArticles } from '../context/ArticleContext';
+import { normalizeForSearch } from '../utils/searchHighlight';
 
 function safeExternalUrl(url) {
   if (!url || typeof url !== 'string') return '#';
@@ -19,14 +21,54 @@ function PublicLayout() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const { t } = useTranslation();
-  const { siteContent, categories: rawCategories } = useSite();
+  const { siteContent, categories: rawCategories, services } = useSite();
+  const { articles } = useArticles();
   const general = siteContent.general || {};
 
   const handleSearchSubmit = (e) => {
     e.preventDefault();
     const trimmed = searchQuery.trim();
     setIsMobileMenuOpen(false);
-    navigate(trimmed ? `/recherche?q=${encodeURIComponent(trimmed)}` : '/recherche');
+    if (!trimmed) {
+      navigate('/recherche');
+      return;
+    }
+
+    const qNorm = normalizeForSearch(trimmed);
+    const matchedTargets = [];
+
+    for (const art of articles) {
+      if ((art.status || 'published') !== 'published') continue;
+      const hay = normalizeForSearch(`${art.title} ${art.summary} ${art.content} ${art.category} ${art.author}`);
+      if (hay.includes(qNorm)) {
+        matchedTargets.push(`/article/${art.id}?q=${encodeURIComponent(trimmed)}`);
+      }
+    }
+
+    const pageChecks = [
+      { path: '/apropos', text: Object.values(siteContent.apropos || {}).join(' ') },
+      { path: '/contact', text: Object.values(siteContent.contact || {}).join(' ') },
+      { path: '/autres', text: Object.values(siteContent.autres || {}).join(' ') },
+      {
+        path: '/services',
+        text: [
+          ...Object.values(siteContent.services || {}),
+          ...services.filter((s) => s.isActive !== false).map((s) => `${s.name} ${s.desc} ${s.longDesc || ''} ${(s.details || []).join(' ')}`),
+        ].join(' '),
+      },
+    ];
+    for (const pg of pageChecks) {
+      if (normalizeForSearch(pg.text).includes(qNorm)) {
+        matchedTargets.push(`${pg.path}?q=${encodeURIComponent(trimmed)}`);
+      }
+    }
+
+    if (matchedTargets.length === 1) {
+      navigate(matchedTargets[0]);
+      return;
+    }
+
+    navigate(`/recherche?q=${encodeURIComponent(trimmed)}`);
   };
 
   const categories = rawCategories.filter((c) => c.isActive !== false);
@@ -34,14 +76,14 @@ function PublicLayout() {
 
   return (
     <div className="flex flex-col min-h-screen bg-slate-50">
-      {/* Top Bar - Very thin, for date and tiny links */}
-      <div className="bg-slate-900 text-slate-300 py-1 text-xs font-sans">
+      {/* Top Bar - Fond clair, seul le pied de page reste sombre */}
+      <div className="bg-slate-50 border-b border-slate-200 text-slate-600 py-1.5 text-xs font-sans">
         <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
           <div>{new Date().toLocaleDateString('fr-FR', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</div>
-          <div className="flex gap-4">
-            <Link to="/apropos" className="hover:text-white transition-colors">{general.topLinkAbout || 'À propos'}</Link>
-            <Link to="/contact" className="hover:text-white transition-colors">{general.topLinkContact || 'Contact'}</Link>
-            <Link to="/login" className="hover:text-white transition-colors">{general.topLinkAdmin || 'Espace Rédaction'}</Link>
+          <div className="flex gap-4 font-medium">
+            <Link to="/apropos" className="hover:text-brand-accent transition-colors">{general.topLinkAbout || 'À propos'}</Link>
+            <Link to="/contact" className="hover:text-brand-accent transition-colors">{general.topLinkContact || 'Contact'}</Link>
+            <Link to="/login" className="hover:text-brand-accent transition-colors">{general.topLinkAdmin || 'Espace Rédaction'}</Link>
           </div>
         </div>
       </div>

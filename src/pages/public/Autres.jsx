@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
+import { HighlightText, useSearchAutoScroll } from '../../utils/searchHighlight';
 import {
   ArrowRight,
   BookOpen,
@@ -24,6 +25,9 @@ export default function Autres() {
   const { siteContent, services } = useSite();
   const cfg = siteContent.autres || {};
   const [selectedTopic, setSelectedTopic] = useState('tous');
+  const [searchParams] = useSearchParams();
+  const q = searchParams.get('q') || '';
+  useSearchAutoScroll(q);
 
   // Published articles in the "Autres" category
   const otherArticles = articles
@@ -124,10 +128,10 @@ export default function Autres() {
               <Compass className="w-3.5 h-3.5" /> {cfg.heroBadge || 'Rubrique Complémentaire'}
             </span>
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold mb-6 tracking-tight">
-              {cfg.heroTitle || 'Autres & Découvertes'}
+              <HighlightText text={cfg.heroTitle || 'Autres & Découvertes'} query={q} />
             </h1>
             <p className="text-lg md:text-xl text-slate-300 font-sans leading-relaxed mb-8">
-              {cfg.heroDesc}
+              <HighlightText text={cfg.heroDesc} query={q} />
             </p>
 
             {/* Interactive Filter Tabs */}
@@ -267,10 +271,10 @@ export default function Autres() {
                         </span>
                       </div>
                       <h3 className="text-2xl font-bold text-slate-900 mb-3">
-                        {item.title}
+                        <HighlightText text={item.title} query={q} />
                       </h3>
                       <p className="text-slate-600 font-sans text-sm leading-relaxed mb-6">
-                        {item.desc}
+                        <HighlightText text={item.desc} query={q} />
                       </p>
                     </div>
 

@@ -42,7 +42,7 @@ const FIELD_DEFINITIONS = {
     { key: 'heroDesc', label: 'Description Hero', type: 'textarea' },
     { key: 'whoTitle1', label: 'Titre Qui sommes-nous (partie 1)', type: 'text' },
     { key: 'whoTitle2', label: 'Titre Qui sommes-nous (accentué)', type: 'text' },
-    { key: 'whoP1', label: 'Paragraphe 1 (après SHINY MEDIA)', type: 'textarea' },
+    { key: 'whoP1', label: 'Paragraphe 1 (après SHINY MÉDIA)', type: 'textarea' },
     { key: 'whoP2', label: 'Paragraphe 2', type: 'textarea' },
     { key: 'whoP3', label: 'Paragraphe 3', type: 'textarea' },
     { key: 'whoLinkText', label: 'Texte du lien vers Contact', type: 'text' },
@@ -97,8 +97,8 @@ const FIELD_DEFINITIONS = {
     { key: 'phoneHours', label: 'Horaires téléphone', type: 'text' },
     { key: 'phone1', label: 'Téléphone 1', type: 'text' },
     { key: 'phone2', label: 'Téléphone 2', type: 'text' },
-    { key: 'emailDesc', label: 'Sous-titre Email', type: 'text' },
-    { key: 'email', label: 'Adresse Email', type: 'email' },
+    { key: 'emailDesc', label: 'Sous-titre E-mail', type: 'text' },
+    { key: 'email', label: 'Adresse e-mail', type: 'email' },
     { key: 'addressLabel', label: 'Libellé Adresse', type: 'text' },
     { key: 'address', label: 'Adresse / Ville / Pays', type: 'text' },
     { key: 'formTitle', label: 'Titre du formulaire', type: 'text' },
@@ -161,18 +161,17 @@ function AdminSiteContent() {
 
   return (
     <div className="space-y-8 max-w-5xl mx-auto">
-      <div className="bg-slate-800/90 p-6 sm:p-8 rounded-2xl border border-slate-700/60 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-slate-50 p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center gap-2.5">
-            <Globe className="w-7 h-7 text-red-400" /> Contenu des Pages
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2.5">
+            <Globe className="w-7 h-7 text-brand-accent" /> Contenu des pages
           </h1>
-          <p className="text-slate-400 text-sm sm:text-base mt-1">
+          <p className="text-slate-600 text-sm sm:text-base mt-1">
             Modifiez dynamiquement les textes, coordonnées et liens de chaque page du site.
           </p>
         </div>
       </div>
 
-      {/* Tabs */}
       <div className="flex flex-wrap gap-2">
         {TABS.map((tab) => (
           <button
@@ -181,8 +180,8 @@ function AdminSiteContent() {
             onClick={() => setActiveTab(tab.id)}
             className={`px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all ${
               activeTab === tab.id
-                ? 'bg-gradient-to-r from-red-600 to-rose-700 text-white shadow-lg shadow-red-900/30'
-                : 'bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700'
+                ? 'bg-brand-accent text-white shadow-md'
+                : 'bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200'
             }`}
           >
             {tab.label}
@@ -194,14 +193,14 @@ function AdminSiteContent() {
         <div
           className={`p-4 rounded-xl border text-sm flex items-center gap-2.5 ${
             feedback.type === 'success'
-              ? 'bg-emerald-950/60 border-emerald-500/40 text-emerald-200'
-              : 'bg-rose-950/70 border-rose-500/50 text-rose-200'
+              ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
+              : 'bg-rose-50 border-rose-200 text-rose-700'
           }`}
         >
           {feedback.type === 'success' ? (
-            <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
+            <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
           ) : (
-            <AlertCircle className="w-5 h-5 text-rose-400 shrink-0" />
+            <AlertCircle className="w-5 h-5 text-rose-600 shrink-0" />
           )}
           <span>{feedback.text}</span>
         </div>
@@ -209,11 +208,11 @@ function AdminSiteContent() {
 
       <form
         onSubmit={handleSave}
-        className="bg-slate-800/80 border border-slate-700/60 rounded-2xl p-6 sm:p-8 space-y-5 shadow-xl"
+        className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-5 shadow-sm"
       >
         {fields.map((field) => (
           <div key={field.key}>
-            <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-2">
+            <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
               {field.label}
             </label>
             {field.type === 'textarea' ? (
@@ -221,24 +220,24 @@ function AdminSiteContent() {
                 rows={3}
                 value={draft[field.key] ?? ''}
                 onChange={(e) => setDraft((p) => ({ ...p, [field.key]: e.target.value }))}
-                className="w-full p-3.5 bg-slate-900/90 border border-slate-700 rounded-xl text-slate-100 text-sm focus:outline-none focus:border-red-500"
+                className="w-full p-3.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 text-sm focus:bg-white focus:outline-none focus:border-brand-accent"
               />
             ) : (
               <input
                 type={field.type}
                 value={draft[field.key] ?? ''}
                 onChange={(e) => setDraft((p) => ({ ...p, [field.key]: e.target.value }))}
-                className="w-full p-3.5 bg-slate-900/90 border border-slate-700 rounded-xl text-slate-100 text-sm focus:outline-none focus:border-red-500"
+                className="w-full p-3.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 text-sm focus:bg-white focus:outline-none focus:border-brand-accent"
               />
             )}
           </div>
         ))}
 
-        <div className="pt-4 border-t border-slate-700/60 flex justify-end">
+        <div className="pt-4 border-t border-slate-200 flex justify-end">
           <button
             type="submit"
             disabled={saving}
-            className="px-6 py-3 rounded-xl bg-gradient-to-r from-red-600 to-rose-700 hover:from-red-500 hover:to-rose-600 disabled:opacity-60 text-white font-bold text-sm inline-flex items-center gap-2 shadow-lg shadow-red-900/30"
+            className="px-6 py-3 rounded-xl bg-brand-accent hover:bg-red-700 disabled:opacity-60 text-white font-bold text-sm inline-flex items-center gap-2 shadow-md"
           >
             <Save className="w-4 h-4" />
             {saving ? 'Enregistrement...' : 'Enregistrer cette page'}

@@ -1,13 +1,17 @@
 import { MessageSquare, Wand2, Rocket, ArrowRight, CheckCircle2, X } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { useSite } from '../../context/SiteContext';
 import { renderServiceIcon } from '../../utils/serviceIcons';
+import { HighlightText, useSearchAutoScroll } from '../../utils/searchHighlight';
 
 export default function Services() {
   const { services: rawServices, siteContent } = useSite();
   const cfg = siteContent.services || {};
   const [selectedService, setSelectedService] = useState(null);
+  const [searchParams] = useSearchParams();
+  const q = searchParams.get('q') || '';
+  useSearchAutoScroll(q);
 
   const services = rawServices.filter((s) => s.isActive !== false);
 
@@ -212,14 +216,18 @@ export default function Services() {
                 </div>
 
                 <div className="p-6 flex flex-col flex-grow w-full">
-                  <h3 className="text-xl font-bold text-slate-900 mb-2">{service.name}</h3>
-                  <p className="text-slate-500 text-sm leading-relaxed mb-4 flex-grow">{service.desc}</p>
+                  <h3 className="text-xl font-bold text-slate-900 mb-2">
+                    <HighlightText text={service.name} query={q} />
+                  </h3>
+                  <p className="text-slate-500 text-sm leading-relaxed mb-4 flex-grow">
+                    <HighlightText text={service.desc} query={q} />
+                  </p>
                   {Array.isArray(service.details) && service.details.length > 0 && (
                     <ul className="space-y-2 pt-4 border-t border-slate-100">
                       {service.details.map((detail, i) => (
                         <li key={i} className="flex items-center gap-2 text-xs text-slate-600 font-medium">
                           <CheckCircle2 className="w-4 h-4 text-yellow-500 flex-shrink-0" />
-                          {detail}
+                          <HighlightText text={detail} query={q} />
                         </li>
                       ))}
                     </ul>
