@@ -251,11 +251,11 @@ export default function Contact() {
                       ></textarea>
                     </div>
 
-                    <button
-                      type="submit"
-                      disabled={formStatus === 'sending'}
-                      className="w-full bg-brand-accent text-white font-bold py-4 rounded-xl hover:bg-red-700 focus:ring-4 focus:ring-red-500/20 transition-all flex justify-center items-center gap-2 group disabled:opacity-70 disabled:cursor-not-allowed"
-                    >
+      <button
+        type="submit"
+        disabled={formStatus === 'sending'}
+        className="w-full bg-brand-accent text-white font-bold py-4 rounded-xl hover:bg-brand-goldDark focus:ring-4 focus:ring-amber-500/20 transition-all flex justify-center items-center gap-2 group disabled:opacity-70 disabled:cursor-not-allowed shadow-md"
+      >
                       {formStatus === 'sending' ? (
                         <div className="w-6 h-6 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
                       ) : (

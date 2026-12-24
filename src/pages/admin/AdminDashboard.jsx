@@ -104,7 +104,7 @@ function AdminDashboard() {
         </div>
         <Link
           to="/Admin/editor"
-          className="inline-flex items-center justify-center gap-2 bg-brand-accent hover:bg-red-700 text-white px-6 py-3.5 rounded-xl font-bold transition-all shadow-md text-sm shrink-0"
+          className="inline-flex items-center justify-center gap-2 bg-brand-accent hover:bg-brand-goldDark text-white px-6 py-3.5 rounded-xl font-bold transition-all shadow-md text-sm shrink-0"
         >
           <Plus className="w-5 h-5" /> Rédiger un article
         </Link>

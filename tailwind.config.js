@@ -10,12 +10,15 @@ export default {
         brand: {
           dark: '#000000',
           card: '#0a0a0a',
-          primary: '#0f172a', /* Dark slate for primary news feel */
-          primaryHover: '#334155',
+          primary: '#0f172a', /* Midnight navy/slate from SHINY MÉDIA wordmark */
+          primaryHover: '#1e293b',
           text: '#f8fafc',
           muted: '#a1a1aa',
           border: '#e2e8f0',
-          accent: '#b91c1c' /* Deep red accent common in news */
+          accent: '#b4810e', /* Radiant gold-bronze matching the SM sun logo */
+          gold: '#d4af37',
+          goldLight: '#fdf8e8',
+          goldDark: '#8e6307'
         },
         light: {
           bg: '#ffffff',

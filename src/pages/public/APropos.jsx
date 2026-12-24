@@ -106,7 +106,7 @@ export default function APropos() {
 
               <div className="bg-white border border-slate-200 shadow-xl shadow-slate-200/40 rounded-2xl sm:rounded-3xl p-6 sm:p-8 lg:p-10 hover:-translate-y-2 transition-transform duration-300 relative overflow-hidden">
                 <div className="flex items-center gap-4 sm:gap-5 mb-4 sm:mb-6">
-                  <div className="p-3 sm:p-4 bg-red-50 rounded-2xl text-brand-accent shrink-0">
+                  <div className="p-3 sm:p-4 bg-amber-50 border border-amber-200 rounded-2xl text-brand-accent shrink-0">
                     <Target className="h-6 w-6 sm:h-8 sm:w-8" />
                   </div>
                   <h3 className="text-xl sm:text-2xl font-bold text-slate-900">

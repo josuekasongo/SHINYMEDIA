@@ -8,7 +8,6 @@ import {
   Menu,
   X,
   ShieldCheck,
-  Sparkles,
   Inbox,
   Settings,
   Globe,
@@ -17,6 +16,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { messagesApi } from '../services/api';
+import Logo from '../components/Logo';
 import Login from '../pages/admin/Login';
 
 function AdminLayout() {
@@ -82,14 +82,9 @@ function AdminLayout() {
       {/* Mobile Top Header Bar */}
       <header className="md:hidden bg-white border-b border-slate-200 p-4 sticky top-0 z-40 flex items-center justify-between shadow-sm">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-lg bg-brand-accent flex items-center justify-center text-white font-bold">
-            S
-          </div>
-          <span className="font-serif font-bold text-lg text-slate-900 tracking-tight">
-            SHINY{' '}
-            <span className="text-brand-accent font-sans text-xs uppercase px-2 py-0.5 rounded bg-red-50 border border-red-200">
-              Admin
-            </span>
+          <Logo className="h-9 w-auto" />
+          <span className="text-brand-accent font-sans text-xs font-bold uppercase px-2 py-0.5 rounded bg-amber-50 border border-amber-200">
+            Admin
           </span>
         </div>
         <button
@@ -123,11 +118,11 @@ function AdminLayout() {
           {/* Logo & Brand Header */}
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-brand-accent flex items-center justify-center text-white font-bold text-xl shadow-md shadow-red-900/15">
-                <Sparkles className="w-5 h-5 text-white" />
+              <div className="bg-slate-50 border border-amber-200/80 rounded-xl p-1.5 shadow-sm shrink-0">
+                <Logo className="h-10 w-auto" />
               </div>
               <div>
-                <h2 className="font-serif font-bold text-xl text-slate-900 tracking-wide">SHINY MÉDIA</h2>
+                <h2 className="font-serif font-bold text-lg text-slate-900 tracking-wide">SHINY MÉDIA</h2>
                 <div
                   className={`flex items-center gap-1 text-[11px] font-semibold tracking-wider uppercase ${
                     user?.role === 'super_admin' ? 'text-yellow-700' : 'text-emerald-700'
@@ -167,7 +162,7 @@ function AdminLayout() {
                     flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-sm transition-all duration-200
                     ${
                       isActive
-                        ? 'bg-brand-accent text-white shadow-md shadow-red-900/15 font-semibold'
+                        ? 'bg-brand-accent text-white shadow-md shadow-amber-900/15 font-semibold'
                         : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900'
                     }
                   `}

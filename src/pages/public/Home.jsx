@@ -51,9 +51,9 @@ export default function Home() {
   return (
     <div className="bg-slate-50 min-h-screen">
       {/* Trending / Breaking News Ticker */}
-      <div className="bg-brand-accent text-white py-2 px-4 sm:px-6 flex items-center text-xs sm:text-sm font-sans font-medium">
+      <div className="bg-gradient-to-r from-brand-goldDark via-brand-accent to-brand-goldDark text-white py-2 px-4 sm:px-6 flex items-center text-xs sm:text-sm font-sans font-medium shadow-sm">
         <span className="font-bold uppercase tracking-wider mr-4 shrink-0 flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-white animate-pulse"></span>{' '}
+          <span className="w-2 h-2 rounded-full bg-amber-100 animate-pulse"></span>{' '}
           {homeCfg.tickerLabel || 'En Direct'}
         </span>
         {homeCfg.breakingNews ? (
@@ -80,7 +80,7 @@ export default function Home() {
           >
             {activeHero ? (
               <div>
-                <div className="relative rounded-xl overflow-hidden mb-6 aspect-video bg-slate-200 shadow-sm group">
+                <div className="relative rounded-2xl overflow-hidden mb-6 aspect-video bg-slate-200 shadow-md ring-1 ring-amber-200/70 group">
                   {/* Sliding Image Track */}
                   <div
                     className="flex h-full transition-transform duration-700 ease-out"
@@ -199,7 +199,7 @@ export default function Home() {
           </div>
 
           {/* Sidebar: Latest Articles */}
-          <div className="flex flex-col border-t-4 border-slate-900 pt-6">
+          <div className="flex flex-col border-t-4 border-brand-gold pt-6">
             <h2 className="text-lg sm:text-xl font-bold mb-6 font-sans uppercase tracking-widest flex items-center justify-between">
               {homeCfg.latestTitle || 'Les Derniers Articles'}
             </h2>

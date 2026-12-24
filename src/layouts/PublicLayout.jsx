@@ -68,8 +68,8 @@ function PublicLayout() {
 
   return (
     <div className="flex flex-col min-h-screen bg-slate-50">
-      {/* Top Bar - Fond clair, seul le pied de page reste sombre */}
-      <div className="bg-slate-50 border-b border-slate-200 text-slate-600 py-1.5 text-[11px] sm:text-xs font-sans">
+      {/* Top Bar - Fond clair, liseré doré inspiré du logo SHINY MÉDIA */}
+      <div className="bg-slate-50 border-t-2 border-brand-gold border-b border-slate-200 text-slate-600 py-1.5 text-[11px] sm:text-xs font-sans">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap justify-between items-center gap-x-4 gap-y-1">
           <div className="truncate">{new Date().toLocaleDateString('fr-FR', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</div>
           <div className="flex gap-3 sm:gap-4 font-medium shrink-0">
@@ -80,8 +80,8 @@ function PublicLayout() {
       </div>
 
       {/* Header - Brand */}
-      <header className="bg-white border-b border-slate-200 sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 sm:py-4 flex justify-between items-center gap-3">
+      <header className="bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-[0_2px_12px_rgba(15,23,42,0.04)] sticky top-0 z-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 sm:py-3.5 flex justify-between items-center gap-3">
           {/* Mobile Menu Toggle */}
           <button 
             className="md:hidden p-2 -ml-2 text-slate-900 hover:text-brand-accent focus:outline-none"
@@ -93,7 +93,7 @@ function PublicLayout() {
 
           {/* Brand Logo */}
           <Link to="/" className="flex-1 md:flex-none flex justify-center md:justify-start" onClick={() => setIsMobileMenuOpen(false)}>
-            <Logo className="h-9 sm:h-12 md:h-14 w-auto text-slate-900" />
+            <Logo className="h-12 sm:h-16 md:h-[4.5rem] w-auto" />
           </Link>
           
           {/* Desktop Search/Socials */}
@@ -105,7 +105,7 @@ function PublicLayout() {
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Rechercher..."
                   aria-label="Rechercher un article"
-                  className="pl-10 pr-4 py-2 rounded-full border border-slate-200 bg-slate-50 focus:outline-none focus:border-brand-primary focus:ring-1 focus:ring-brand-primary text-sm font-sans"
+                  className="pl-10 pr-4 py-2 rounded-full border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-brand-gold focus:ring-1 focus:ring-brand-gold text-sm font-sans transition-colors"
                 />
                 <button
                   type="submit"
@@ -181,13 +181,13 @@ function PublicLayout() {
       </main>
 
       {/* Footer */}
-      <footer className="bg-slate-900 text-slate-300 pt-12 sm:pt-16 pb-8 mt-12 sm:mt-20 border-t-4 border-brand-accent font-sans">
+      <footer className="bg-slate-900 text-slate-300 pt-12 sm:pt-16 pb-8 mt-12 sm:mt-20 border-t-4 border-brand-gold font-sans">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 lg:gap-12">
           
           {/* Brand Column */}
           <div className="sm:col-span-2 flex flex-col items-center lg:items-start text-center lg:text-left">
-            <div className="bg-white p-3 rounded-xl mb-6 inline-block shadow-lg">
-              <Logo className="h-10 w-auto text-slate-900" />
+            <div className="bg-white p-3.5 rounded-2xl mb-6 inline-block shadow-lg ring-1 ring-amber-200/60">
+              <Logo className="h-14 w-auto" />
             </div>
             <p className="text-slate-400 text-sm mb-6 leading-relaxed max-w-sm">
               {general.footerDesc}

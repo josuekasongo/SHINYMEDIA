@@ -142,7 +142,7 @@ function ArticleEditor() {
             type="button"
             onClick={(e) => handleSubmit(e, 'published')}
             disabled={isSubmitting}
-            className="flex-1 sm:flex-initial px-6 py-2.5 rounded-xl bg-brand-accent hover:bg-red-700 text-white font-bold transition-all shadow-md text-sm flex items-center justify-center gap-2"
+            className="flex-1 sm:flex-initial px-6 py-2.5 rounded-xl bg-brand-accent hover:bg-brand-goldDark text-white font-bold transition-all shadow-md text-sm flex items-center justify-center gap-2"
           >
             <Send className="w-4 h-4" /> {isEditMode ? 'Mettre à jour' : 'Publier maintenant'}
           </button>
@@ -260,7 +260,7 @@ function ArticleEditor() {
                     }
                   }}
                 />
-                <div className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-red-50 hover:bg-red-100 border border-red-200 text-brand-accent font-semibold text-xs transition-all">
+                <div className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-200 text-brand-accent font-semibold text-xs transition-all">
                   <Upload className="w-4 h-4" /> {isUploadingImage ? 'Téléversement...' : 'Importer un fichier'}
                 </div>
               </label>
@@ -307,7 +307,7 @@ function ArticleEditor() {
                     type="button"
                     onClick={() => setFormData((prev) => ({ ...prev, imageUrl: preset.url }))}
                     className={`relative rounded-lg overflow-hidden h-16 border-2 transition-all group ${
-                      formData.imageUrl === preset.url ? 'border-brand-accent ring-2 ring-red-500/30' : 'border-transparent hover:border-slate-300'
+                      formData.imageUrl === preset.url ? 'border-brand-accent ring-2 ring-amber-500/30' : 'border-transparent hover:border-slate-300'
                     }`}
                   >
                     <img src={preset.url} alt={preset.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform" />

@@ -141,10 +141,11 @@ function Login() {
 
   return (
     <div className="min-h-screen bg-slate-50 flex items-center justify-center px-6 py-12 font-sans relative overflow-hidden">
-      <div className="w-full max-w-md bg-white border border-slate-200 rounded-3xl p-8 shadow-xl relative z-10">
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[520px] bg-[radial-gradient(circle,rgba(212,175,55,0.14)_0%,transparent_70%)] rounded-full pointer-events-none" />
+      <div className="w-full max-w-md bg-white border border-amber-200/70 rounded-3xl p-8 shadow-xl relative z-10">
         <div className="flex flex-col items-center text-center mb-8">
-          <div className="bg-slate-50 border border-slate-200 p-2.5 rounded-2xl shadow-sm mb-4">
-            <Logo className="h-12 w-auto text-slate-900" />
+          <div className="bg-white border border-amber-200/80 p-3 rounded-2xl shadow-sm mb-4">
+            <Logo className="h-14 w-auto" />
           </div>
           <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full mb-3">
             <ShieldCheck className="w-3.5 h-3.5" /> Administration
@@ -224,7 +225,7 @@ function Login() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full mt-2 py-3.5 rounded-xl bg-brand-accent hover:bg-red-700 disabled:opacity-60 text-white font-bold text-sm transition-all shadow-lg shadow-red-900/15"
+              className="w-full mt-2 py-3.5 rounded-xl bg-brand-accent hover:bg-brand-goldDark disabled:opacity-60 text-white font-bold text-sm transition-all shadow-lg shadow-amber-900/15"
             >
               {submitting ? 'Connexion en cours...' : 'Se connecter'}
             </button>
@@ -256,7 +257,7 @@ function Login() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full py-3.5 rounded-xl bg-brand-accent hover:bg-red-700 disabled:opacity-60 text-white font-bold text-sm transition-all"
+              className="w-full py-3.5 rounded-xl bg-brand-accent hover:bg-brand-goldDark disabled:opacity-60 text-white font-bold text-sm transition-all"
             >
               {submitting ? 'Envoi en cours...' : 'Obtenir le code de réinitialisation'}
             </button>
@@ -373,7 +374,7 @@ function Login() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full py-3.5 rounded-xl bg-brand-accent hover:bg-red-700 disabled:opacity-60 text-white font-bold text-sm transition-all"
+              className="w-full py-3.5 rounded-xl bg-brand-accent hover:bg-brand-goldDark disabled:opacity-60 text-white font-bold text-sm transition-all"
             >
               {submitting ? 'Confirmation en cours...' : 'Confirmer et se connecter'}
             </button>

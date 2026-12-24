@@ -116,7 +116,7 @@ export default function Search() {
             </div>
             <button
               type="submit"
-              className="px-6 py-3.5 rounded-xl bg-brand-accent hover:bg-red-700 text-white font-bold text-sm transition-colors"
+              className="px-6 py-3.5 rounded-xl bg-brand-accent hover:bg-brand-goldDark text-white font-bold text-sm transition-colors"
             >
               Rechercher
             </button>
@@ -161,7 +161,7 @@ export default function Search() {
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-2">
-                      <span className="text-[10px] font-sans font-bold uppercase tracking-widest px-2.5 py-1 rounded-full bg-red-50 text-brand-accent">
+                      <span className="text-[10px] font-sans font-bold uppercase tracking-widest px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200/70 text-brand-accent">
                         {pg.pageLabel}
                       </span>
                       <span className="inline-flex items-center gap-1 text-xs font-sans font-semibold text-slate-500 group-hover:text-brand-accent">
