@@ -1,5 +1,6 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Eye } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Eye } from 'lucide-react';
 import { useArticles } from '../../context/ArticleContext';
 import { useSite } from '../../context/SiteContext';
 
@@ -7,14 +8,45 @@ export default function Home() {
   const { articles } = useArticles();
   const { siteContent } = useSite();
   const homeCfg = siteContent.home || {};
+  const [heroIndex, setHeroIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
 
   // Filter only published articles
   const publishedArticles = articles.filter((a) => (a.status || 'published') === 'published');
 
-  const featuredArticle = publishedArticles.find((a) => a.isFeatured) || publishedArticles[0];
   const latestArticles = [...publishedArticles]
     .sort((a, b) => new Date(b.date) - new Date(a.date))
     .slice(0, 6);
+
+  const featuredFirst = publishedArticles.find((a) => a.isFeatured);
+  const heroSlides = featuredFirst
+    ? [featuredFirst, ...latestArticles.filter((a) => a.id !== featuredFirst.id)].slice(0, 5)
+    : latestArticles.slice(0, 5);
+
+  const safeIndex = heroSlides.length > 0 ? heroIndex % heroSlides.length : 0;
+  const activeHero = heroSlides[safeIndex];
+
+  useEffect(() => {
+    if (heroSlides.length <= 1 || isPaused) return undefined;
+    const timer = setInterval(() => {
+      setHeroIndex((prev) => (prev + 1) % heroSlides.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [heroSlides.length, isPaused]);
+
+  const goPrev = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (heroSlides.length <= 1) return;
+    setHeroIndex((prev) => (prev - 1 + heroSlides.length) % heroSlides.length);
+  };
+
+  const goNext = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (heroSlides.length <= 1) return;
+    setHeroIndex((prev) => (prev + 1) % heroSlides.length);
+  };
 
   return (
     <div className="bg-slate-50 min-h-screen">
@@ -38,58 +70,127 @@ export default function Home() {
       </div>
 
       <div className="max-w-7xl mx-auto px-6 py-12">
-        {/* Main Grid: 2/3 Featured, 1/3 Sidebar latest */}
+        {/* Main Grid: 2/3 Featured Auto-Slider, 1/3 Sidebar latest */}
         <div className="grid lg:grid-cols-3 gap-8">
-          {/* Featured Article */}
-          <div className="lg:col-span-2">
-            {featuredArticle ? (
-              <Link to={`/article/${featuredArticle.id}`} className="group block">
-                <div className="relative rounded-lg overflow-hidden mb-6 aspect-video bg-slate-200">
-                  <img
-                    src={featuredArticle.imageUrl || featuredArticle.fallbackImage}
-                    alt={featuredArticle.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                    onError={(e) => {
-                      e.target.onerror = null;
-                      e.target.src =
-                        featuredArticle?.fallbackImage ||
-                        'https://placehold.co/800x500/0f172a/ffffff?text=SHINY+MEDIA';
-                    }}
-                  />
-                </div>
-                <div className="flex flex-col items-center text-center max-w-3xl mx-auto">
-                  <span className="text-brand-accent font-bold uppercase tracking-widest text-sm mb-3">
-                    {featuredArticle.category}
-                  </span>
-                  <h1 className="text-4xl md:text-5xl lg:text-6xl mb-4 group-hover:text-brand-accent transition-colors leading-tight">
-                    {featuredArticle.title}
-                  </h1>
-                  <p className="text-slate-600 text-lg md:text-xl font-sans mb-4 line-clamp-2">
-                    {featuredArticle.summary}
-                  </p>
-                  <div className="text-xs font-sans text-slate-500 uppercase tracking-wider flex items-center gap-2 flex-wrap justify-center">
-                    <span>
-                      Par <span className="font-bold text-slate-900">{featuredArticle.author}</span>
-                    </span>
-                    <span>&bull;</span>
-                    <span>
-                      {new Date(featuredArticle.date).toLocaleDateString('fr-FR', {
-                        day: 'numeric',
-                        month: 'long',
-                        year: 'numeric',
-                      })}
-                    </span>
-                    {typeof featuredArticle.views === 'number' && (
-                      <>
-                        <span>&bull;</span>
-                        <span className="inline-flex items-center gap-1">
-                          <Eye className="w-3.5 h-3.5" /> {featuredArticle.views}
+          {/* Featured Article Carousel */}
+          <div
+            className="lg:col-span-2"
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+          >
+            {activeHero ? (
+              <div>
+                <div className="relative rounded-xl overflow-hidden mb-6 aspect-video bg-slate-200 shadow-sm group">
+                  {/* Sliding Image Track */}
+                  <div
+                    className="flex h-full transition-transform duration-700 ease-out"
+                    style={{ transform: `translateX(-${safeIndex * 100}%)` }}
+                  >
+                    {heroSlides.map((slide, idx) => (
+                      <Link
+                        key={slide.id}
+                        to={`/article/${slide.id}`}
+                        className="relative w-full h-full shrink-0 block overflow-hidden"
+                      >
+                        <img
+                          src={slide.imageUrl || slide.fallbackImage}
+                          alt={slide.title}
+                          className={`w-full h-full object-cover ${
+                            idx === safeIndex ? 'animate-ken-burns' : ''
+                          }`}
+                          onError={(e) => {
+                            e.target.onerror = null;
+                            e.target.src =
+                              slide?.fallbackImage ||
+                              'https://placehold.co/800x500/0f172a/ffffff?text=SHINY+MEDIA';
+                          }}
+                        />
+                        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-slate-950/60 via-slate-950/20 to-transparent pointer-events-none" />
+                        <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-brand-accent text-white text-[11px] font-sans font-bold uppercase tracking-wider shadow">
+                          À la Une • {slide.category}
                         </span>
-                      </>
-                    )}
+                      </Link>
+                    ))}
                   </div>
+
+                  {/* Carousel Navigation Arrows */}
+                  {heroSlides.length > 1 && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={goPrev}
+                        aria-label="Article précédent"
+                        className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-slate-900 shadow-lg flex items-center justify-center opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity"
+                      >
+                        <ChevronLeft className="w-5 h-5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={goNext}
+                        aria-label="Article suivant"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-slate-900 shadow-lg flex items-center justify-center opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity"
+                      >
+                        <ChevronRight className="w-5 h-5" />
+                      </button>
+
+                      {/* Slide Dots */}
+                      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-2 z-10">
+                        {heroSlides.map((slide, idx) => (
+                          <button
+                            key={slide.id}
+                            type="button"
+                            onClick={(e) => {
+                              e.preventDefault();
+                              setHeroIndex(idx);
+                            }}
+                            aria-label={`Afficher l'article ${idx + 1}`}
+                            className={`h-2 rounded-full transition-all ${
+                              idx === safeIndex
+                                ? 'w-7 bg-brand-accent'
+                                : 'w-2 bg-white/75 hover:bg-white'
+                            }`}
+                          />
+                        ))}
+                      </div>
+                    </>
+                  )}
                 </div>
-              </Link>
+
+                <Link to={`/article/${activeHero.id}`} className="group block">
+                  <div className="flex flex-col items-center text-center max-w-3xl mx-auto">
+                    <span className="text-brand-accent font-bold uppercase tracking-widest text-sm mb-3">
+                      {activeHero.category}
+                    </span>
+                    <h1 className="text-4xl md:text-5xl lg:text-6xl mb-4 group-hover:text-brand-accent transition-colors leading-tight">
+                      {activeHero.title}
+                    </h1>
+                    <p className="text-slate-600 text-lg md:text-xl font-sans mb-4 line-clamp-2">
+                      {activeHero.summary}
+                    </p>
+                    <div className="text-xs font-sans text-slate-500 uppercase tracking-wider flex items-center gap-2 flex-wrap justify-center">
+                      <span>
+                        Par <span className="font-bold text-slate-900">{activeHero.author}</span>
+                      </span>
+                      <span>&bull;</span>
+                      <span>
+                        {new Date(activeHero.date).toLocaleDateString('fr-FR', {
+                          day: 'numeric',
+                          month: 'long',
+                          year: 'numeric',
+                        })}
+                      </span>
+                      {typeof activeHero.views === 'number' && (
+                        <>
+                          <span>&bull;</span>
+                          <span className="inline-flex items-center gap-1">
+                            <Eye className="w-3.5 h-3.5" /> {activeHero.views}
+                          </span>
+                        </>
+                      )}
+                    </div>
+                  </div>
+                </Link>
+              </div>
             ) : (
               <div className="p-8 text-center text-slate-500 font-sans">
                 Aucun article publié à la une.
