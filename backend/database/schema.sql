@@ -1,0 +1,187 @@
+CREATE DATABASE IF NOT EXISTS `shiny_media`
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+USE `shiny_media`;
+
+CREATE TABLE IF NOT EXISTS `users` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `name` VARCHAR(120) NOT NULL,
+  `email` VARCHAR(180) NOT NULL,
+  `password_hash` VARCHAR(255) NOT NULL,
+  `role` ENUM('super_admin', 'admin', 'redacteur') NOT NULL DEFAULT 'redacteur',
+  `token_version` INT UNSIGNED NOT NULL DEFAULT 1,
+  `must_change_password` TINYINT(1) NOT NULL DEFAULT 0,
+  `is_active` TINYINT(1) NOT NULL DEFAULT 1,
+  `last_login_at` DATETIME NULL,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_users_email` (`email`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `articles` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `title` VARCHAR(255) NOT NULL,
+  `summary` TEXT NULL,
+  `content` LONGTEXT NOT NULL,
+  `category` VARCHAR(80) NOT NULL DEFAULT 'Politique',
+  `image_url` TEXT NULL,
+  `fallback_image` TEXT NULL,
+  `author` VARCHAR(120) NOT NULL DEFAULT 'Rédaction SHINY',
+  `status` ENUM('published', 'draft') NOT NULL DEFAULT 'published',
+  `is_featured` TINYINT(1) NOT NULL DEFAULT 0,
+  `views` INT UNSIGNED NOT NULL DEFAULT 0,
+  `user_id` INT UNSIGNED NULL,
+  `published_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_articles_category` (`category`),
+  KEY `idx_articles_status` (`status`),
+  KEY `idx_articles_published_at` (`published_at`),
+  CONSTRAINT `fk_articles_user`
+    FOREIGN KEY (`user_id`) REFERENCES `users` (`id`)
+    ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `messages` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `name` VARCHAR(120) NOT NULL,
+  `email` VARCHAR(180) NOT NULL,
+  `subject` VARCHAR(255) NOT NULL,
+  `message` TEXT NOT NULL,
+  `is_read` TINYINT(1) NOT NULL DEFAULT 0,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_messages_is_read` (`is_read`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `site_settings` (
+  `section_key` VARCHAR(60) NOT NULL,
+  `content_json` LONGTEXT NOT NULL,
+  `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`section_key`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `comments` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `article_id` INT UNSIGNED NOT NULL,
+  `author_name` VARCHAR(120) NOT NULL,
+  `content` TEXT NOT NULL,
+  `status` ENUM('approved', 'hidden') NOT NULL DEFAULT 'approved',
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_comments_article` (`article_id`, `status`),
+  CONSTRAINT `fk_comments_article`
+    FOREIGN KEY (`article_id`) REFERENCES `articles` (`id`)
+    ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `categories` (
+  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `name` VARCHAR(100) NOT NULL,
+  `slug` VARCHAR(100) NOT NULL,
+  `custom_path` VARCHAR(160) NULL,
+  `sort_order` INT NOT NULL DEFAULT 0,
+  `is_active` TINYINT(1) NOT NULL DEFAULT 1,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_categories_slug` (`slug`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+INSERT IGNORE INTO `categories` (`id`, `name`, `slug`, `custom_path`, `sort_order`, `is_active`) VALUES
+(1, 'À la Une', 'une', '/', 1, 1),
+(2, 'Politique', 'politique', NULL, 2, 1),
+(3, 'Économie', 'economie', NULL, 3, 1),
+(4, 'Société', 'societe', NULL, 4, 1),
+(5, 'Culture', 'culture', NULL, 5, 1),
+(6, 'Sport', 'sport', NULL, 6, 1);
+
+CREATE TABLE IF NOT EXISTS `rate_limits` (
+  `rate_key` CHAR(64) NOT NULL,
+  `attempts` INT UNSIGNED NOT NULL DEFAULT 1,
+  `reset_at` INT UNSIGNED NOT NULL,
+  PRIMARY KEY (`rate_key`),
+  KEY `idx_rate_reset` (`reset_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `audit_logs` (
+  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `user_id` INT UNSIGNED NULL,
+  `actor_email` VARCHAR(180) NOT NULL,
+  `action` VARCHAR(80) NOT NULL,
+  `entity` VARCHAR(80) NOT NULL,
+  `entity_id` VARCHAR(64) NULL,
+  `details` VARCHAR(500) NULL,
+  `ip_address` VARCHAR(45) NOT NULL,
+  `is_archived` TINYINT(1) NOT NULL DEFAULT 0,
+  `expires_at` DATETIME NULL,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_audit_created` (`created_at`),
+  KEY `idx_audit_user` (`user_id`),
+  KEY `idx_audit_archive_exp` (`is_archived`, `expires_at`),
+  CONSTRAINT `fk_audit_user`
+    FOREIGN KEY (`user_id`) REFERENCES `users` (`id`)
+    ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `deleted_records` (
+  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `entity` VARCHAR(60) NOT NULL,
+  `original_id` VARCHAR(64) NOT NULL,
+  `label` VARCHAR(255) NOT NULL,
+  `data_json` LONGTEXT NOT NULL,
+  `deleted_by` VARCHAR(180) NOT NULL,
+  `deleted_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `restored_at` DATETIME NULL,
+  PRIMARY KEY (`id`),
+  KEY `idx_deleted_entity` (`entity`, `restored_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `password_resets` (
+  `id` BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `user_id` INT UNSIGNED NOT NULL,
+  `token_hash` CHAR(64) NOT NULL,
+  `expires_at` DATETIME NOT NULL,
+  `used_at` DATETIME NULL,
+  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_pw_reset_user` (`user_id`, `used_at`, `expires_at`),
+  CONSTRAINT `fk_pw_reset_user`
+    FOREIGN KEY (`user_id`) REFERENCES `users` (`id`)
+    ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Le compte Admin Principal (super_admin) n'est JAMAIS stocké dans schema.sql.
+-- Créez-le en privé via CLI après l'import : php backend/setup_admin.php <email> <mot_de_passe> "Nom"
+
+DROP TRIGGER IF EXISTS `trg_prevent_delete_super_admin`;
+DELIMITER //
+CREATE TRIGGER `trg_prevent_delete_super_admin`
+BEFORE DELETE ON `users`
+FOR EACH ROW
+BEGIN
+  IF OLD.role = 'super_admin' THEN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Admin Principal protege: suppression interdite.';
+  END IF;
+END//
+DELIMITER ;
+
+-- Articles initiaux
+INSERT IGNORE INTO `articles` (`id`, `title`, `summary`, `content`, `category`, `image_url`, `fallback_image`, `author`, `status`, `is_featured`, `views`, `user_id`, `published_at`) VALUES
+(1, 'L''économie numérique en pleine expansion en Afrique centrale', 'De nouvelles startups émergent et transforment le paysage technologique de la région. Un focus sur les initiatives récentes en RDC.', 'L''économie numérique en Afrique centrale connaît une croissance sans précédent. Les investissements dans le secteur technologique ont doublé au cours de la dernière année, portés par une jeunesse dynamique et l''accès grandissant à internet.\n\nPlusieurs incubateurs ont vu le jour à Kinshasa, offrant des opportunités de financement et de mentorat aux jeunes entrepreneurs. Les secteurs de la FinTech, de l''AgriTech et de la HealthTech sont particulièrement prometteurs.\n\nCependant, des défis demeurent, notamment en matière d''infrastructures et de réglementation. Le gouvernement a récemment annoncé un plan numérique national visant à accélérer la transformation digitale du pays d''ici 2030.', 'Economie', 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&h=500&fit=crop&auto=format', 'https://placehold.co/800x500/1e3a5f/ffffff?text=Economie', 'Jean Dupont', 'published', 1, 128, NULL, '2024-05-12 10:00:00'),
+(2, 'Les enjeux politiques de la prochaine décennie', 'Analyse des tendances politiques actuelles et de leur impact sur le développement social.', 'Les enjeux politiques de la prochaine décennie sont cruciaux pour la stabilité de la région. Avec les élections à venir dans plusieurs pays limitrophes, la dynamique géopolitique pourrait connaître des bouleversements majeurs.\n\nLes experts soulignent l''importance de renforcer les institutions démocratiques et de promouvoir la transparence gouvernementale pour assurer un développement durable et équitable.', 'Politique', 'https://images.unsplash.com/photo-1541872526868-b7fdb2ebc413?w=800&h=500&fit=crop&auto=format', 'https://placehold.co/800x500/1a1a2e/ffffff?text=Politique', 'Marie Claire', 'published', 0, 94, NULL, '2024-05-11 14:30:00'),
+(3, 'Festival de la culture urbaine : Une édition mémorable', 'Retour sur les moments forts du festival qui a rassemblé des milliers de passionnés d''art et de musique.', 'Le festival de la culture urbaine s''est clôturé hier sur une note très positive. Pendant trois jours, la capitale a vibré au rythme des concerts, des expositions d''art de rue et des compétitions de danse.\n\nL''événement a non seulement mis en lumière les talents locaux, mais a également attiré des artistes internationaux, faisant de cette édition la plus grande à ce jour.', 'Culture', 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=800&h=500&fit=crop&auto=format', 'https://placehold.co/800x500/4a0e8f/ffffff?text=Culture', 'Paul Alain', 'published', 0, 76, NULL, '2024-05-10 09:15:00'),
+(4, 'Nouveau record dans l''athlétisme national', 'Une performance historique lors des championnats nationaux de cette année.', 'C''est un nouveau record qui vient d''être battu lors des championnats nationaux d''athlétisme. Le jeune prodige a pulvérisé le précédent temps de référence sur le 100m, s''imposant comme le favori pour les prochaines compétitions internationales.\n\nCette victoire est le fruit de plusieurs années d''entraînement intensif et d''une détermination sans faille.', 'Sport', 'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=800&h=500&fit=crop&auto=format', 'https://placehold.co/800x500/1a472a/ffffff?text=Sport', 'Sophie Martin', 'published', 0, 63, NULL, '2024-05-09 16:45:00'),
+(5, 'Innovation écologique : Les nouveaux défis', 'Comment les entreprises s''adaptent aux nouvelles normes environnementales.', 'L''innovation écologique est au cœur des débats actuels. De nombreuses entreprises repensent leurs modèles de production pour réduire leur empreinte carbone et répondre aux exigences croissantes des consommateurs en matière de durabilité.\n\nDes initiatives telles que l''économie circulaire et l''utilisation des énergies renouvelables se multiplient, ouvrant la voie à une transition écologique nécessaire.', 'Société', 'https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?w=800&h=500&fit=crop&auto=format', 'https://placehold.co/800x500/2c3e50/ffffff?text=Societe', 'Lucas Tremblay', 'published', 0, 52, NULL, '2024-05-08 11:20:00'),
+(6, 'Intelligence artificielle et médias locaux : quelles opportunités ?', 'Comment les rédactions indépendantes adoptent de nouveaux outils numériques pour enrichir l''information de proximité.', 'La transformation numérique ouvre de nouvelles perspectives pour les médias africains. De la production audio automatisée à l''archivage intelligent, les rédactions explorent des outils capables d''amplifier la voix des communautés locales.\n\nChez SHINY MÉDIA, l''innovation reste au service de la rigueur journalistique et de la vérification des faits.', 'Economie', 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&h=500&fit=crop&auto=format', 'https://placehold.co/800x500/1e3a5f/ffffff?text=Economie', 'Rédaction SHINY', 'published', 0, 84, NULL, '2024-05-13 08:30:00'),
+(7, 'Lancement de la nouvelle saison de podcasts SHINY Studio', 'Des échanges sans filtre avec des entrepreneurs, artistes et acteurs du changement à travers la RDC.', 'Notre studio ouvre ses micros pour une série hebdomadaire dédiée aux parcours inspirants. Chaque épisode met en lumière des initiatives concrètes dans l''éducation, la tech, l''art et l''entrepreneuriat.\n\nRetrouvez nos formats audio et nos derniers dossiers sur SHINY MÉDIA.', 'Culture', 'https://images.unsplash.com/photo-1478737270239-2f02b77fc618?w=800&h=500&fit=crop&auto=format', 'https://placehold.co/800x500/4a0e8f/ffffff?text=Culture', 'Rédaction SHINY', 'published', 0, 110, NULL, '2024-05-14 12:00:00');
+
+-- Contenus dynamiques des pages
+INSERT IGNORE INTO `site_settings` (`section_key`, `content_json`) VALUES
+('general', '{"topLinkAbout":"À propos","topLinkContact":"Contact","footerCategoriesTitle":"Rubriques","footerJournalTitle":"Navigation","footerDesc":"SHINY MÉDIA est votre source d''information et de communication de référence. Nous relayons l''actualité de la RDC et du monde avec rigueur, clarté et objectivité.","copyright":"SHINY MÉDIA. Tous droits réservés.","facebookUrl":"https://facebook.com","instagramUrl":"https://instagram.com","twitterUrl":"https://twitter.com","youtubeUrl":"https://youtube.com"}'),
+('home', '{"tickerLabel":"En Direct","breakingNews":"","latestTitle":"Les derniers articles","mustReadTitle":"À ne pas manquer"}'),
+('apropos', '{"heroBadge":"Média & Communication","heroTitle1":"À propos de","heroTitle2":"SHINY MÉDIA","heroDesc":"Votre plateforme d''information et de communication dédiée à l''actualité fiable, au décryptage des enjeux de société et à la diffusion de messages à fort impact.","whoTitle1":"Information &","whoTitle2":"Communication","whoP1":"est un média d''information générale et une plateforme de communication moderne dédiée au partage de nouvelles vérifiées, d''analyses approfondies et de dossiers thématiques.","whoP2":"Notre mission éditoriale consiste à relayer l''actualité politique, économique, sociale, culturelle et sportive avec rigueur, clarté et objectivité, tout en donnant la parole aux acteurs de terrain.","whoP3":"Au-delà du journalisme, SHINY MÉDIA met son savoir-faire en communication au service des institutions, des entreprises et des initiatives locales pour valoriser leurs messages et renforcer leur visibilité.","whoLinkText":"Contacter notre équipe","visionTitle":"Notre vision","visionDesc":"Devenir un acteur de référence en Afrique francophone dans l''information de proximité et la communication stratégique, en favorisant un journalisme crédible, accessible et constructif.","missionTitle":"Notre mission","missionDesc":"Informer avec exactitude, communiquer avec clarté et accompagner les organisations et citoyens grâce à des contenus éditoriaux responsables et durables.","valuesBadge":"Nos engagements","valuesTitle1":"Nos","valuesTitle2":"principes","valuesDesc":"Les piliers qui guident notre ligne éditoriale et nos actions de communication au quotidien.","val1Name":"Rigueur & Vérification","val1Desc":"Chaque information publiée repose sur des sources vérifiées et une démarche journalistique exigeante.","val2Name":"Communication claire","val2Desc":"Nous concevons des messages lisibles, structurés et adaptés aux réalités de notre audience.","val3Name":"Indépendance & Éthique","val3Desc":"Nous exerçons notre métier avec honnêteté, transparence et respect du public.","val4Name":"Proximité & Impact","val4Desc":"Nous mettons la communication au service du dialogue social, de l''éducation et du développement.","quote":"« Bien informer et bien communiquer, c''est donner à chacun les clés pour comprendre son époque et agir avec discernement. »","founders":"SHINY COMPANY","partners":"ASDPE-Asbl"}'),
+('contact', '{"heroBadge":"Information • Communication • Projets","heroTitle1":"Parlons actualité et","heroTitle2":"projets média","heroDesc":"Une information à partager, un communiqué de presse à diffuser ou un projet de communication et d''actualité ? Notre rédaction et nos équipes média vous accompagnent.","infoTitle":"Nos coordonnées","phoneHours":"Lundi - Vendredi de 8h à 18h","phone1":"+243 808 872 935","phone2":"+243 975 598 860","emailDesc":"Nous vous répondrons dans les 24h","email":"shinymedia@gmail.com","addressLabel":"Siège social","address":"République Démocratique du Congo","formTitle":"Envoyez-nous un message","formDesc":"Remplissez le formulaire ci-dessous pour transmettre une actualité, un communiqué ou proposer un projet média."}'),
+('security', '{"auditRetentionMinutes":0}');
