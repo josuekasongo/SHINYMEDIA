@@ -69,10 +69,10 @@ function PublicLayout() {
   return (
     <div className="flex flex-col min-h-screen bg-slate-50">
       {/* Top Bar - Fond clair, seul le pied de page reste sombre */}
-      <div className="bg-slate-50 border-b border-slate-200 text-slate-600 py-1.5 text-xs font-sans">
-        <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
-          <div>{new Date().toLocaleDateString('fr-FR', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</div>
-          <div className="flex gap-4 font-medium">
+      <div className="bg-slate-50 border-b border-slate-200 text-slate-600 py-1.5 text-[11px] sm:text-xs font-sans">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap justify-between items-center gap-x-4 gap-y-1">
+          <div className="truncate">{new Date().toLocaleDateString('fr-FR', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</div>
+          <div className="flex gap-3 sm:gap-4 font-medium shrink-0">
             <Link to="/apropos" className="hover:text-brand-accent transition-colors">{general.topLinkAbout || 'À propos'}</Link>
             <Link to="/contact" className="hover:text-brand-accent transition-colors">{general.topLinkContact || 'Contact'}</Link>
           </div>
@@ -81,18 +81,19 @@ function PublicLayout() {
 
       {/* Header - Brand */}
       <header className="bg-white border-b border-slate-200 sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 sm:py-4 flex justify-between items-center gap-3">
           {/* Mobile Menu Toggle */}
           <button 
-            className="md:hidden p-2 text-slate-900 hover:text-brand-accent focus:outline-none"
+            className="md:hidden p-2 -ml-2 text-slate-900 hover:text-brand-accent focus:outline-none"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            aria-label={isMobileMenuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
           >
-            {isMobileMenuOpen ? <X className="h-7 w-7" /> : <Menu className="h-7 w-7" />}
+            {isMobileMenuOpen ? <X className="h-6 w-6 sm:h-7 sm:w-7" /> : <Menu className="h-6 w-6 sm:h-7 sm:w-7" />}
           </button>
 
           {/* Brand Logo */}
           <Link to="/" className="flex-1 md:flex-none flex justify-center md:justify-start" onClick={() => setIsMobileMenuOpen(false)}>
-            <Logo className="h-10 sm:h-14 w-auto text-slate-900" />
+            <Logo className="h-9 sm:h-12 md:h-14 w-auto text-slate-900" />
           </Link>
           
           {/* Desktop Search/Socials */}
@@ -117,14 +118,14 @@ function PublicLayout() {
           </div>
         </div>
 
-        {/* Desktop Navigation - Categories */}
-        <nav className="hidden md:flex justify-center border-t border-slate-100 bg-white">
-          <ul className="flex space-x-8 font-sans text-sm font-bold uppercase tracking-wider text-slate-700">
+        {/* Desktop & Tablet Navigation - Categories */}
+        <nav className="hidden md:flex justify-center border-t border-slate-100 bg-white px-4 sm:px-6">
+          <ul className="flex flex-wrap justify-center gap-x-4 lg:gap-x-8 gap-y-1 font-sans text-xs lg:text-sm font-bold uppercase tracking-wider text-slate-700">
             {categories.map((cat, idx) => (
               <li key={idx}>
                 <Link 
                   to={cat.path} 
-                  className={`block py-3 hover:text-brand-accent transition-colors ${isActive(cat.path) && (cat.path !== '/' || location.pathname === '/') ? 'text-brand-accent border-b-2 border-brand-accent' : ''}`}
+                  className={`block py-2.5 lg:py-3 whitespace-nowrap hover:text-brand-accent transition-colors ${isActive(cat.path) && (cat.path !== '/' || location.pathname === '/') ? 'text-brand-accent border-b-2 border-brand-accent' : ''}`}
                 >
                   {cat.name}
                 </Link>
@@ -135,18 +136,26 @@ function PublicLayout() {
 
         {/* Mobile Nav */}
         {isMobileMenuOpen && (
-          <nav className="md:hidden absolute top-full left-0 w-full bg-white border-b border-slate-200 shadow-xl py-4 px-6 flex flex-col gap-4 font-sans font-bold text-slate-700 uppercase tracking-wider">
+          <nav className="md:hidden absolute top-full left-0 w-full max-h-[80vh] overflow-y-auto bg-white border-b border-slate-200 shadow-xl py-4 px-4 sm:px-6 flex flex-col gap-3 font-sans font-bold text-slate-700 uppercase tracking-wider">
             {categories.map((cat, idx) => (
               <Link 
                 key={idx}
                 to={cat.path} 
                 onClick={() => setIsMobileMenuOpen(false)} 
-                className={`block py-2 ${isActive(cat.path) && (cat.path !== '/' || location.pathname === '/') ? 'text-brand-accent' : ''}`}
+                className={`block py-2 text-sm border-b border-slate-100 last:border-b-0 ${isActive(cat.path) && (cat.path !== '/' || location.pathname === '/') ? 'text-brand-accent' : ''}`}
               >
                 {cat.name}
               </Link>
             ))}
-            <form onSubmit={handleSearchSubmit} className="relative mt-4">
+            <div className="flex gap-4 pt-1 text-xs text-slate-600">
+              <Link to="/apropos" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-brand-accent">
+                {general.topLinkAbout || 'À propos'}
+              </Link>
+              <Link to="/contact" onClick={() => setIsMobileMenuOpen(false)} className="hover:text-brand-accent">
+                {general.topLinkContact || 'Contact'}
+              </Link>
+            </div>
+            <form onSubmit={handleSearchSubmit} className="relative mt-2">
                 <input
                   type="text"
                   value={searchQuery}
@@ -172,11 +181,11 @@ function PublicLayout() {
       </main>
 
       {/* Footer */}
-      <footer className="bg-slate-900 text-slate-300 pt-16 pb-8 mt-20 border-t-4 border-brand-accent font-sans">
-        <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12">
+      <footer className="bg-slate-900 text-slate-300 pt-12 sm:pt-16 pb-8 mt-12 sm:mt-20 border-t-4 border-brand-accent font-sans">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 lg:gap-12">
           
           {/* Brand Column */}
-          <div className="md:col-span-2 flex flex-col items-center md:items-start text-center md:text-left">
+          <div className="sm:col-span-2 flex flex-col items-center lg:items-start text-center lg:text-left">
             <div className="bg-white p-3 rounded-xl mb-6 inline-block shadow-lg">
               <Logo className="h-10 w-auto text-slate-900" />
             </div>

@@ -51,7 +51,7 @@ export default function Home() {
   return (
     <div className="bg-slate-50 min-h-screen">
       {/* Trending / Breaking News Ticker */}
-      <div className="bg-brand-accent text-white py-2 px-6 flex items-center text-sm font-sans font-medium">
+      <div className="bg-brand-accent text-white py-2 px-4 sm:px-6 flex items-center text-xs sm:text-sm font-sans font-medium">
         <span className="font-bold uppercase tracking-wider mr-4 shrink-0 flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-white animate-pulse"></span>{' '}
           {homeCfg.tickerLabel || 'En Direct'}
@@ -69,9 +69,9 @@ export default function Home() {
         )}
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 py-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-10 lg:py-12">
         {/* Main Grid: 2/3 Featured Auto-Slider, 1/3 Sidebar latest */}
-        <div className="grid lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-10">
           {/* Featured Article Carousel */}
           <div
             className="lg:col-span-2"
@@ -106,7 +106,7 @@ export default function Home() {
                           }}
                         />
                         <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-slate-950/60 via-slate-950/20 to-transparent pointer-events-none" />
-                        <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-brand-accent text-white text-[11px] font-sans font-bold uppercase tracking-wider shadow">
+                        <span className="absolute top-3 left-3 sm:top-4 sm:left-4 px-2.5 sm:px-3 py-1 rounded-full bg-brand-accent text-white text-[10px] sm:text-[11px] font-sans font-bold uppercase tracking-wider shadow">
                           À la Une • {slide.category}
                         </span>
                       </Link>
@@ -120,17 +120,17 @@ export default function Home() {
                         type="button"
                         onClick={goPrev}
                         aria-label="Article précédent"
-                        className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-slate-900 shadow-lg flex items-center justify-center opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity"
+                        className="absolute left-2.5 sm:left-3 top-1/2 -translate-y-1/2 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white/90 hover:bg-white text-slate-900 shadow-lg flex items-center justify-center opacity-85 md:opacity-0 md:group-hover:opacity-100 focus:opacity-100 transition-opacity"
                       >
-                        <ChevronLeft className="w-5 h-5" />
+                        <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
                       </button>
                       <button
                         type="button"
                         onClick={goNext}
                         aria-label="Article suivant"
-                        className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-slate-900 shadow-lg flex items-center justify-center opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity"
+                        className="absolute right-2.5 sm:right-3 top-1/2 -translate-y-1/2 w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white/90 hover:bg-white text-slate-900 shadow-lg flex items-center justify-center opacity-85 md:opacity-0 md:group-hover:opacity-100 focus:opacity-100 transition-opacity"
                       >
-                        <ChevronRight className="w-5 h-5" />
+                        <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
                       </button>
 
                       {/* Slide Dots */}
@@ -157,14 +157,14 @@ export default function Home() {
                 </div>
 
                 <Link to={`/article/${activeHero.id}`} className="group block">
-                  <div className="flex flex-col items-center text-center max-w-3xl mx-auto">
-                    <span className="text-brand-accent font-bold uppercase tracking-widest text-sm mb-3">
+                  <div className="flex flex-col items-center text-center max-w-3xl mx-auto px-1">
+                    <span className="text-brand-accent font-bold uppercase tracking-widest text-xs sm:text-sm mb-2 sm:mb-3">
                       {activeHero.category}
                     </span>
-                    <h1 className="text-4xl md:text-5xl lg:text-6xl mb-4 group-hover:text-brand-accent transition-colors leading-tight">
+                    <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl mb-3 sm:mb-4 group-hover:text-brand-accent transition-colors leading-tight">
                       {activeHero.title}
                     </h1>
-                    <p className="text-slate-600 text-lg md:text-xl font-sans mb-4 line-clamp-2">
+                    <p className="text-slate-600 text-base sm:text-lg md:text-xl font-sans mb-4 line-clamp-2">
                       {activeHero.summary}
                     </p>
                     <div className="text-xs font-sans text-slate-500 uppercase tracking-wider flex items-center gap-2 flex-wrap justify-center">
@@ -200,10 +200,10 @@ export default function Home() {
 
           {/* Sidebar: Latest Articles */}
           <div className="flex flex-col border-t-4 border-slate-900 pt-6">
-            <h2 className="text-xl font-bold mb-6 font-sans uppercase tracking-widest flex items-center justify-between">
+            <h2 className="text-lg sm:text-xl font-bold mb-6 font-sans uppercase tracking-widest flex items-center justify-between">
               {homeCfg.latestTitle || 'Les Derniers Articles'}
             </h2>
-            <div className="flex flex-col gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-5 lg:gap-6">
               {latestArticles.slice(0, 4).map((article) => (
                 <Link key={article.id} to={`/article/${article.id}`} className="group flex flex-col">
                   <div className="flex gap-4">
@@ -246,14 +246,14 @@ export default function Home() {
         </div>
 
         {/* Divider */}
-        <hr className="border-t border-slate-200 my-16" />
+        <hr className="border-t border-slate-200 my-10 sm:my-14 lg:my-16" />
 
         {/* Section: Plus d'actualités */}
         <div>
-          <h2 className="text-2xl font-bold mb-8 font-sans uppercase tracking-widest border-b border-slate-200 pb-4">
+          <h2 className="text-xl sm:text-2xl font-bold mb-6 sm:mb-8 font-sans uppercase tracking-widest border-b border-slate-200 pb-4">
             {homeCfg.mustReadTitle || 'À ne pas manquer'}
           </h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
             {latestArticles.slice(2, 6).map((article) => (
               <Link key={article.id} to={`/article/${article.id}`} className="group flex flex-col">
                 <div className="aspect-video rounded-lg overflow-hidden mb-4 bg-slate-200">

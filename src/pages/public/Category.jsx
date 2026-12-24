@@ -42,20 +42,20 @@ export default function Category() {
     });
 
   return (
-    <div className="bg-slate-50 min-h-screen py-12">
-      <div className="max-w-7xl mx-auto px-6">
+    <div className="bg-slate-50 min-h-screen py-8 sm:py-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
         
-        <div className="mb-12 border-b-4 border-slate-900 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div className="mb-8 sm:mb-12 border-b-4 border-slate-900 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
             <span className="text-xs font-sans font-bold uppercase tracking-widest text-brand-accent">
               {articles.length} {articles.length > 1 ? 'articles' : 'article'}
             </span>
-            <h1 className="text-4xl md:text-5xl font-bold uppercase tracking-widest font-sans text-slate-900 mt-1">
+            <h1 className="text-2xl sm:text-4xl md:text-5xl font-bold uppercase tracking-widest font-sans text-slate-900 mt-1">
               {displayName}
             </h1>
           </div>
 
-          <div className="flex items-center gap-2 font-sans">
+          <div className="flex flex-wrap items-center gap-2 font-sans">
             <button
               type="button"
               onClick={() => setSortBy('recent')}
@@ -86,7 +86,7 @@ export default function Category() {
             Aucun article trouvé dans cette rubrique pour le moment.
           </div>
         ) : (
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {articles.map((article) => (
               <Link key={article.id} to={`/article/${article.id}`} className="group flex flex-col bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow border border-slate-100">
                 <div className="aspect-video overflow-hidden bg-slate-200">

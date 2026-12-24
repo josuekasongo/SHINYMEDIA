@@ -54,20 +54,20 @@ export default function Contact() {
   return (
     <div className="bg-white min-h-screen">
       {/* 1. Hero Section (Fond blanc) */}
-      <section className="bg-white text-slate-900 py-24 md:py-28 text-center relative overflow-hidden border-b border-slate-200">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-[radial-gradient(circle,rgba(212,175,55,0.12)_0%,transparent_70%)] rounded-full -z-10 blur-3xl"></div>
+      <section className="bg-white text-slate-900 py-14 sm:py-20 md:py-28 text-center relative overflow-hidden border-b border-slate-200">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] sm:w-[500px] lg:w-[700px] aspect-square bg-[radial-gradient(circle,rgba(212,175,55,0.12)_0%,transparent_70%)] rounded-full -z-10 blur-3xl"></div>
 
-        <div className="max-w-4xl mx-auto px-6 relative z-10">
-          <span className="inline-block px-4 py-1.5 rounded-full text-xs font-bold tracking-widest uppercase bg-yellow-50 text-yellow-700 border border-yellow-200 mb-6 animate-fade-in-up">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 relative z-10">
+          <span className="inline-block px-3.5 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-bold tracking-widest uppercase bg-yellow-50 text-yellow-700 border border-yellow-200 mb-5 sm:mb-6 animate-fade-in-up">
             <HighlightText text={cfg.heroBadge || 'Information • Communication • Projets'} query={q} />
           </span>
-          <h1 className="text-5xl sm:text-7xl font-extrabold mb-8 tracking-tight text-slate-900 animate-fade-in-up">
+          <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold mb-6 sm:mb-8 tracking-tight text-slate-900 animate-fade-in-up">
             <HighlightText text={cfg.heroTitle1 || 'Parlons actualité et'} query={q} />{' '}
             <span className="text-brand-accent">
               <HighlightText text={cfg.heroTitle2 || 'projets média'} query={q} />
             </span>
           </h1>
-          <p className="text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed animate-fade-in-up">
+          <p className="text-base sm:text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed animate-fade-in-up">
             <HighlightText
               text={
                 cfg.heroDesc ||
@@ -80,67 +80,67 @@ export default function Contact() {
       </section>
 
       {/* 2. Contact Content */}
-      <section className="py-24 relative bg-slate-50">
-        <div className="max-w-7xl mx-auto px-6 relative z-10">
-          <div className="grid lg:grid-cols-5 gap-12 lg:gap-20">
+      <section className="py-12 sm:py-20 lg:py-24 relative bg-slate-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+          <div className="grid lg:grid-cols-5 gap-8 lg:gap-16">
             {/* Infos Contact (Cards) */}
-            <div className="lg:col-span-2 space-y-6">
-              <h2 className="text-3xl font-extrabold text-slate-900 mb-8">
+            <div className="lg:col-span-2 space-y-5 sm:space-y-6">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-4 sm:mb-8">
                 <HighlightText text={cfg.infoTitle || t('contact.info_title', 'Nos coordonnées')} query={q} />
               </h2>
 
-              <div className="bg-white p-8 rounded-3xl shadow-sm border border-slate-200 hover:shadow-xl hover:border-yellow-300 transition-all group">
-                <div className="w-14 h-14 bg-yellow-50 rounded-2xl flex items-center justify-center text-yellow-600 mb-6 group-hover:bg-yellow-500 group-hover:text-white transition-colors">
-                  <Phone className="w-7 h-7" />
+              <div className="bg-white p-6 sm:p-8 rounded-2xl sm:rounded-3xl shadow-sm border border-slate-200 hover:shadow-xl hover:border-yellow-300 transition-all group">
+                <div className="w-12 h-12 sm:w-14 sm:h-14 bg-yellow-50 rounded-2xl flex items-center justify-center text-yellow-600 mb-5 sm:mb-6 group-hover:bg-yellow-500 group-hover:text-white transition-colors">
+                  <Phone className="w-6 h-6 sm:w-7 sm:h-7" />
                 </div>
-                <h3 className="text-xl font-bold text-slate-900 mb-3">
+                <h3 className="text-lg sm:text-xl font-bold text-slate-900 mb-2 sm:mb-3">
                   {t('contact.phone_title', 'Téléphone')}
                 </h3>
-                <p className="text-slate-500 mb-1">
+                <p className="text-slate-500 text-sm mb-1">
                   <HighlightText
                     text={cfg.phoneHours || t('contact.phone_desc', 'Lundi - Vendredi de 8h à 18h')}
                     query={q}
                   />
                 </p>
-                <div className="text-slate-800 font-medium text-lg mt-2" dir="ltr">
+                <div className="text-slate-800 font-medium text-base sm:text-lg mt-2 break-words" dir="ltr">
                   <HighlightText text={cfg.phone1 || '+243 808 872 935'} query={q} />
                   <br />
                   <HighlightText text={cfg.phone2 || '+243 975 598 860'} query={q} />
                 </div>
               </div>
 
-              <div className="bg-white p-8 rounded-3xl shadow-sm border border-slate-200 hover:shadow-xl hover:border-yellow-300 transition-all group">
-                <div className="w-14 h-14 bg-yellow-50 rounded-2xl flex items-center justify-center text-yellow-600 mb-6 group-hover:bg-yellow-500 group-hover:text-white transition-colors">
-                  <Mail className="w-7 h-7" />
+              <div className="bg-white p-6 sm:p-8 rounded-2xl sm:rounded-3xl shadow-sm border border-slate-200 hover:shadow-xl hover:border-yellow-300 transition-all group">
+                <div className="w-12 h-12 sm:w-14 sm:h-14 bg-yellow-50 rounded-2xl flex items-center justify-center text-yellow-600 mb-5 sm:mb-6 group-hover:bg-yellow-500 group-hover:text-white transition-colors">
+                  <Mail className="w-6 h-6 sm:w-7 sm:h-7" />
                 </div>
-                <h3 className="text-xl font-bold text-slate-900 mb-3">
+                <h3 className="text-lg sm:text-xl font-bold text-slate-900 mb-2 sm:mb-3">
                   {t('contact.email_title', 'E-mail')}
                 </h3>
-                <p className="text-slate-500 mb-1">
+                <p className="text-slate-500 text-sm mb-1">
                   <HighlightText
                     text={cfg.emailDesc || t('contact.email_desc', 'Nous vous répondrons dans les 24h')}
                     query={q}
                   />
                 </p>
-                <div className="text-slate-800 font-medium text-lg mt-2">
+                <div className="text-slate-800 font-medium text-base sm:text-lg mt-2 break-all">
                   <HighlightText text={cfg.email || 'shinymedia@gmail.com'} query={q} />
                 </div>
               </div>
 
-              <div className="bg-white p-8 rounded-3xl shadow-sm border border-slate-200 hover:shadow-xl hover:border-yellow-300 transition-all group">
-                <div className="w-14 h-14 bg-yellow-50 rounded-2xl flex items-center justify-center text-yellow-600 mb-6 group-hover:bg-yellow-500 group-hover:text-white transition-colors">
-                  <MapPin className="w-7 h-7" />
+              <div className="bg-white p-6 sm:p-8 rounded-2xl sm:rounded-3xl shadow-sm border border-slate-200 hover:shadow-xl hover:border-yellow-300 transition-all group">
+                <div className="w-12 h-12 sm:w-14 sm:h-14 bg-yellow-50 rounded-2xl flex items-center justify-center text-yellow-600 mb-5 sm:mb-6 group-hover:bg-yellow-500 group-hover:text-white transition-colors">
+                  <MapPin className="w-6 h-6 sm:w-7 sm:h-7" />
                 </div>
-                <h3 className="text-xl font-bold text-slate-900 mb-3">
+                <h3 className="text-lg sm:text-xl font-bold text-slate-900 mb-2 sm:mb-3">
                   {t('contact.address_title', 'Adresse')}
                 </h3>
-                <p className="text-slate-500 mb-1">
+                <p className="text-slate-500 text-sm mb-1">
                   <HighlightText
                     text={cfg.addressLabel || t('contact.address_desc', 'Siège social')}
                     query={q}
                   />
                 </p>
-                <div className="text-slate-800 font-medium text-lg mt-2">
+                <div className="text-slate-800 font-medium text-base sm:text-lg mt-2 break-words">
                   <HighlightText text={cfg.address || 'République Démocratique du Congo'} query={q} />
                 </div>
               </div>
@@ -148,11 +148,11 @@ export default function Contact() {
 
             {/* Formulaire */}
             <div className="lg:col-span-3">
-              <div className="bg-white p-10 md:p-14 rounded-3xl shadow-xl shadow-slate-200/50 border border-slate-200 relative overflow-hidden">
-                <h2 className="text-3xl font-extrabold text-slate-900 mb-2">
+              <div className="bg-white p-6 sm:p-10 md:p-14 rounded-2xl sm:rounded-3xl shadow-xl shadow-slate-200/50 border border-slate-200 relative overflow-hidden">
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">
                   <HighlightText text={cfg.formTitle || t('contact.form_title', 'Envoyez-nous un message')} query={q} />
                 </h2>
-                <p className="text-slate-500 mb-10">
+                <p className="text-slate-500 text-sm sm:text-base mb-8 sm:mb-10">
                   <HighlightText
                     text={
                       cfg.formDesc ||

@@ -85,13 +85,13 @@ export default function Search() {
   const totalCount = articleResults.length + pageMatches.length;
 
   return (
-    <div className="bg-slate-50 min-h-screen py-12">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm mb-10">
+    <div className="bg-slate-50 min-h-screen py-8 sm:py-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 md:p-8 shadow-sm mb-8 sm:mb-10">
           <span className="text-brand-accent font-sans font-bold uppercase tracking-widest text-xs">
             Exploration précise
           </span>
-          <h1 className="text-3xl md:text-4xl font-bold text-slate-900 mt-1 mb-6">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 mt-1 mb-5 sm:mb-6">
             Rechercher sur tout le site
           </h1>
 
@@ -205,7 +205,7 @@ export default function Search() {
                 Articles correspondants
               </h2>
             )}
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
               {articleResults.map((article) => {
                 const targetUrl = trimmedQuery
                   ? `/article/${article.id}?q=${encodeURIComponent(trimmedQuery)}`

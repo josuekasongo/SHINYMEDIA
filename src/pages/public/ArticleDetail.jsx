@@ -149,7 +149,7 @@ export default function ArticleDetail() {
 
   return (
     <div className="bg-white min-h-screen">
-      <div className="max-w-4xl mx-auto px-6 py-12">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
         {/* Breadcrumb & Category */}
         <div className="mb-8">
           <Link to="/" className="text-sm font-sans text-slate-500 hover:text-brand-accent transition-colors">
@@ -181,7 +181,7 @@ export default function ArticleDetail() {
         )}
 
         {/* Title & Meta */}
-        <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight font-serif">
+        <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-5 sm:mb-6 leading-tight font-serif">
           <HighlightText text={article.title} query={q} />
         </h1>
 
@@ -209,7 +209,7 @@ export default function ArticleDetail() {
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2.5">
             <span className="text-xs font-sans text-slate-500 font-bold uppercase tracking-wider flex items-center gap-1.5 mr-1">
               <Share2 className="w-4 h-4" /> Partager
             </span>
@@ -268,8 +268,8 @@ export default function ArticleDetail() {
         </div>
 
         {/* Content */}
-        <div className="prose prose-lg prose-slate max-w-none font-sans text-slate-800 leading-relaxed mb-16">
-          <p className="text-xl font-medium text-slate-900 mb-8 leading-relaxed border-l-4 border-brand-accent pl-6">
+        <div className="prose prose-base sm:prose-lg prose-slate max-w-none font-sans text-slate-800 leading-relaxed mb-12 sm:mb-16">
+          <p className="text-lg sm:text-xl font-medium text-slate-900 mb-6 sm:mb-8 leading-relaxed border-l-4 border-brand-accent pl-4 sm:pl-6">
             <HighlightText text={article.summary} query={q} />
           </p>
 
@@ -287,7 +287,7 @@ export default function ArticleDetail() {
             Commentaires ({comments.length})
           </h2>
 
-          <form onSubmit={handleCommentSubmit} className="bg-slate-50 border border-slate-200 rounded-2xl p-6 mb-8 space-y-4">
+          <form onSubmit={handleCommentSubmit} className="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-6 mb-8 space-y-4">
             <input
               type="text"
               name="website"
@@ -316,12 +316,12 @@ export default function ArticleDetail() {
               onChange={(e) => setCommentForm((p) => ({ ...p, content: e.target.value }))}
               className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:border-brand-accent resize-none"
             />
-            <div className="flex items-center justify-between gap-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <span className="text-xs text-emerald-700 font-medium">{commentFeedback}</span>
               <button
                 type="submit"
                 disabled={submittingComment}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-brand-accent text-white text-xs font-bold uppercase tracking-wider transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-brand-accent text-white text-xs font-bold uppercase tracking-wider transition-colors w-full sm:w-auto"
               >
                 <Send className="w-3.5 h-3.5" />
                 {submittingComment ? 'Envoi...' : 'Publier'}
@@ -347,9 +347,9 @@ export default function ArticleDetail() {
         </section>
 
         {/* Related Articles */}
-        <div className="border-t-4 border-slate-900 pt-12">
-          <h2 className="text-2xl font-bold mb-8 font-sans uppercase tracking-widest">Sur le même sujet</h2>
-          <div className="grid md:grid-cols-3 gap-8">
+        <div className="border-t-4 border-slate-900 pt-10 sm:pt-12">
+          <h2 className="text-xl sm:text-2xl font-bold mb-6 sm:mb-8 font-sans uppercase tracking-widest">Sur le même sujet</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8">
             {relatedArticles.map((rel) => (
               <Link key={rel.id} to={`/article/${rel.id}`} className="group flex flex-col">
                 <div className="aspect-video rounded-lg overflow-hidden mb-4 bg-slate-200">
