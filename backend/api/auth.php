@@ -85,6 +85,76 @@ if ($method === 'POST') {
             ]);
         }
 
+        if ($action === 'change_email') {
+            $user = requireAuth();
+            $newEmail = strtolower(validateLength((string)($input['newEmail'] ?? ''), 180, 'Nouvelle adresse e-mail'));
+            $currentPassword = (string)($input['currentPassword'] ?? '');
+
+            if ($newEmail === '' || !filter_var($newEmail, FILTER_VALIDATE_EMAIL)) {
+                jsonResponse(['error' => 'Veuillez saisir une nouvelle adresse e-mail valide.'], 422);
+            }
+            if ($currentPassword === '') {
+                jsonResponse(['error' => 'Votre mot de passe actuel est requis pour modifier votre e-mail.'], 422);
+            }
+
+            $stmt = $pdo->prepare(
+                'SELECT id, email, name, role, password_hash, token_version, must_change_password
+                 FROM users WHERE id = :id LIMIT 1'
+            );
+            $stmt->execute(['id' => (int)$user['id']]);
+            $row = $stmt->fetch();
+
+            if (!$row || !password_verify($currentPassword, $row['password_hash'])) {
+                jsonResponse(['error' => 'Mot de passe actuel incorrect.'], 401);
+            }
+
+            if (strtolower((string)$row['email']) === $newEmail) {
+                jsonResponse(['error' => 'La nouvelle adresse e-mail est identique à l\'actuelle.'], 422);
+            }
+
+            $dup = $pdo->prepare('SELECT id FROM users WHERE LOWER(email) = :email AND id != :id LIMIT 1');
+            $dup->execute(['email' => $newEmail, 'id' => (int)$user['id']]);
+            if ($dup->fetch()) {
+                jsonResponse(['error' => 'Cette adresse e-mail est déjà utilisée par un autre compte.'], 409);
+            }
+
+            $newVersion = (int)$row['token_version'] + 1;
+            $update = $pdo->prepare(
+                'UPDATE users
+                 SET email = :email,
+                     token_version = :tv
+                 WHERE id = :id'
+            );
+            $update->execute([
+                'email' => $newEmail,
+                'tv' => $newVersion,
+                'id' => (int)$row['id'],
+            ]);
+
+            $freshUser = [
+                'id' => (string)$row['id'],
+                'name' => $row['name'],
+                'email' => $newEmail,
+                'role' => $row['role'],
+                'token_version' => $newVersion,
+                'mustChangePassword' => (bool)$row['must_change_password'],
+            ];
+            $newToken = createAuthToken($freshUser);
+            recordAuditLog($pdo, (int)$row['id'], $newEmail, 'CHANGE_EMAIL', 'users', (string)$row['id'], "{$row['email']} -> $newEmail");
+
+            jsonResponse([
+                'message' => 'Adresse e-mail mise à jour avec succès.',
+                'token' => $newToken,
+                'user' => [
+                    'id' => $freshUser['id'],
+                    'name' => $freshUser['name'],
+                    'email' => $freshUser['email'],
+                    'role' => $freshUser['role'],
+                    'mustChangePassword' => $freshUser['mustChangePassword'],
+                ],
+            ]);
+        }
+
         // Connexion standard avec limitation anti-brute-force (5 essais / 15 min)
         $email = validateLength((string)($input['email'] ?? ''), 180, 'Email');
         $password = (string)($input['password'] ?? '');

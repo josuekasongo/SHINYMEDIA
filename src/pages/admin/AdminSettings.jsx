@@ -8,6 +8,8 @@ import {
   Crown,
   KeyRound,
   Lock,
+  Mail,
+  Pencil,
   RotateCcw,
   ShieldCheck,
   Timer,
@@ -65,6 +67,15 @@ function AdminSettings() {
   });
   const [passwordFeedback, setPasswordFeedback] = useState({ type: '', text: '' });
   const [savingPassword, setSavingPassword] = useState(false);
+
+  const [emailForm, setEmailForm] = useState({
+    newEmail: '',
+    currentPassword: '',
+  });
+  const [emailFeedback, setEmailFeedback] = useState({ type: '', text: '' });
+  const [savingEmail, setSavingEmail] = useState(false);
+  const [editingMemberId, setEditingMemberId] = useState(null);
+  const [editingMemberEmail, setEditingMemberEmail] = useState('');
 
   const [team, setTeam] = useState([]);
   const [loadingTeam, setLoadingTeam] = useState(isAdmin);
@@ -190,6 +201,67 @@ function AdminSettings() {
       });
     } finally {
       setSavingPassword(false);
+    }
+  };
+
+  const handleEmailSubmit = async (e) => {
+    e.preventDefault();
+    setEmailFeedback({ type: '', text: '' });
+
+    const cleanEmail = emailForm.newEmail.trim().toLowerCase();
+    if (!cleanEmail) {
+      setEmailFeedback({ type: 'error', text: 'Veuillez saisir une nouvelle adresse e-mail.' });
+      return;
+    }
+
+    setSavingEmail(true);
+    try {
+      const res = await authApi.changeEmail(cleanEmail, emailForm.currentPassword);
+      if (res.token && res.user) {
+        updateSession(res.token, res.user);
+      }
+      setTeam((prev) =>
+        prev.map((m) => (String(m.id) === String(res.user?.id) ? { ...m, email: res.user.email } : m))
+      );
+      setEmailFeedback({
+        type: 'success',
+        text: res.message || 'Adresse e-mail mise à jour.',
+      });
+      setEmailForm({ newEmail: '', currentPassword: '' });
+      await loadAuditAndTrash();
+    } catch (err) {
+      setEmailFeedback({
+        type: 'error',
+        text: err.message || 'Impossible de mettre à jour l’adresse e-mail.',
+      });
+    } finally {
+      setSavingEmail(false);
+    }
+  };
+
+  const handleMemberEmailSave = async (member) => {
+    setTeamFeedback({ type: '', text: '' });
+    const cleanEmail = editingMemberEmail.trim().toLowerCase();
+    if (!cleanEmail) {
+      setTeamFeedback({ type: 'error', text: 'Veuillez saisir une adresse e-mail valide.' });
+      return;
+    }
+
+    try {
+      const res = await usersApi.updateEmail(member.id, cleanEmail);
+      setTeam((prev) => prev.map((u) => (u.id === member.id ? res.user : u)));
+      setEditingMemberId(null);
+      setEditingMemberEmail('');
+      setTeamFeedback({
+        type: 'success',
+        text: `Adresse e-mail de « ${member.name} » mise à jour.`,
+      });
+      await loadAuditAndTrash();
+    } catch (err) {
+      setTeamFeedback({
+        type: 'error',
+        text: err.message || 'Impossible de modifier l’e-mail de ce compte.',
+      });
     }
   };
 
@@ -382,6 +454,76 @@ function AdminSettings() {
           </div>
         </div>
       )}
+
+      {/* Email Update Card */}
+      <section className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
+        <div className="flex items-center gap-3 mb-6">
+          <div className="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200 text-blue-600 flex items-center justify-center">
+            <Mail className="w-5 h-5" />
+          </div>
+          <div>
+            <h2 className="text-xl font-bold text-slate-900">Modifier mon adresse e-mail</h2>
+            <p className="text-xs text-slate-500">
+              Adresse actuelle : <span className="text-slate-900 font-semibold">{user?.email}</span>
+            </p>
+          </div>
+        </div>
+
+        {emailFeedback.text && (
+          <div
+            className={`mb-5 p-4 rounded-xl border text-sm flex items-center gap-2.5 ${
+              emailFeedback.type === 'success'
+                ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
+                : 'bg-rose-50 border-rose-200 text-rose-700'
+            }`}
+          >
+            {emailFeedback.type === 'success' ? (
+              <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+            ) : (
+              <AlertCircle className="w-5 h-5 text-rose-600 shrink-0" />
+            )}
+            <span>{emailFeedback.text}</span>
+          </div>
+        )}
+
+        <form onSubmit={handleEmailSubmit} className="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+              Nouvelle adresse e-mail
+            </label>
+            <input
+              type="email"
+              required
+              placeholder="nouveau@domaine.com"
+              value={emailForm.newEmail}
+              onChange={(e) => setEmailForm((p) => ({ ...p, newEmail: e.target.value }))}
+              className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 text-sm focus:bg-white focus:outline-none focus:border-brand-accent"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+              Mot de passe actuel (confirmation)
+            </label>
+            <input
+              type="password"
+              required
+              value={emailForm.currentPassword}
+              onChange={(e) => setEmailForm((p) => ({ ...p, currentPassword: e.target.value }))}
+              className="w-full p-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 text-sm focus:bg-white focus:outline-none focus:border-brand-accent"
+            />
+          </div>
+
+          <div className="sm:col-span-2 flex justify-end pt-2">
+            <button
+              type="submit"
+              disabled={savingEmail}
+              className="px-6 py-2.5 rounded-xl bg-slate-900 hover:bg-brand-accent disabled:opacity-60 text-white font-bold text-sm transition-all"
+            >
+              {savingEmail ? 'Mise à jour...' : "Mettre à jour l'e-mail"}
+            </button>
+          </div>
+        </form>
+      </section>
 
       {/* Password Update Card */}
       <section className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
@@ -592,7 +734,50 @@ function AdminSettings() {
                           <span className="text-[10px] text-amber-700 font-semibold">(Vous)</span>
                         )}
                       </div>
-                      <div className="text-xs text-slate-500 mt-0.5">{member.email}</div>
+                      {editingMemberId === member.id ? (
+                        <div className="flex flex-wrap items-center gap-2 mt-2">
+                          <input
+                            type="email"
+                            value={editingMemberEmail}
+                            onChange={(e) => setEditingMemberEmail(e.target.value)}
+                            className="px-3 py-1.5 bg-slate-50 border border-slate-300 rounded-lg text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-brand-accent"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => handleMemberEmailSave(member)}
+                            className="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold"
+                          >
+                            Enregistrer
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setEditingMemberId(null);
+                              setEditingMemberEmail('');
+                            }}
+                            className="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold"
+                          >
+                            Annuler
+                          </button>
+                        </div>
+                      ) : (
+                        <div className="text-xs text-slate-500 mt-0.5 flex items-center gap-2">
+                          <span>{member.email}</span>
+                          {isSuperAdmin && !isMemberSuper && (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setEditingMemberId(member.id);
+                                setEditingMemberEmail(member.email);
+                              }}
+                              className="inline-flex items-center gap-1 text-[11px] font-semibold text-blue-600 hover:underline"
+                              title="Modifier l'e-mail de ce compte"
+                            >
+                              <Pencil className="w-3 h-3" /> Modifier e-mail
+                            </button>
+                          )}
+                        </div>
+                      )}
                     </div>
 
                     <div className="flex items-center gap-2 self-start sm:self-center">

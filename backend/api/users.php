@@ -96,15 +96,26 @@ try {
 
     if ($method === 'PATCH' || $method === 'PUT') {
         if (!$isSuperAdmin) {
-            jsonResponse(['error' => 'Seul l\'Admin Principal peut modifier le rôle des comptes.'], 403);
+            jsonResponse(['error' => 'Seul l\'Admin Principal peut modifier les comptes de l\'équipe.'], 403);
         }
 
         $input = getJsonInput();
         $id = (int)($_GET['id'] ?? ($input['id'] ?? 0));
-        $newRole = (string)($input['role'] ?? '');
+        $newRole = isset($input['role']) ? (string)$input['role'] : null;
+        $newEmail = isset($input['email'])
+            ? strtolower(validateLength((string)$input['email'], 180, 'E-mail'))
+            : null;
 
-        if ($id <= 0 || !in_array($newRole, ['admin', 'redacteur'], true)) {
-            jsonResponse(['error' => 'Identifiant ou rôle invalide (admin ou redacteur uniquement).'], 422);
+        if ($id <= 0 || ($newRole === null && $newEmail === null)) {
+            jsonResponse(['error' => 'Identifiant et champ à modifier requis.'], 422);
+        }
+
+        if ($newRole !== null && !in_array($newRole, ['admin', 'redacteur'], true)) {
+            jsonResponse(['error' => 'Rôle invalide (admin ou redacteur uniquement).'], 422);
+        }
+
+        if ($newEmail !== null && ($newEmail === '' || !filter_var($newEmail, FILTER_VALIDATE_EMAIL))) {
+            jsonResponse(['error' => 'Adresse e-mail invalide.'], 422);
         }
 
         $stmt = $pdo->prepare('SELECT id, email, role FROM users WHERE id = :id LIMIT 1');
@@ -116,13 +127,36 @@ try {
         }
 
         if ($target['role'] === 'super_admin') {
-            jsonResponse(['error' => 'Le rôle de l\'Admin Principal ne peut pas être modifié.'], 403);
+            jsonResponse(['error' => 'Le compte Admin Principal ne peut pas être modifié depuis la liste d\'équipe.'], 403);
         }
 
-        $upd = $pdo->prepare('UPDATE users SET role = :role, token_version = token_version + 1 WHERE id = :id');
-        $upd->execute(['role' => $newRole, 'id' => $id]);
+        $updates = ['token_version = token_version + 1'];
+        $params = ['id' => $id];
+        $auditActions = [];
 
-        recordAuditLog($pdo, (int)$currentUser['id'], $currentUser['email'], 'UPDATE_ROLE', 'users', (string)$id, "{$target['email']} -> $newRole");
+        if ($newRole !== null && $newRole !== $target['role']) {
+            $updates[] = 'role = :role';
+            $params['role'] = $newRole;
+            $auditActions[] = "role: {$target['role']} -> $newRole";
+        }
+
+        if ($newEmail !== null && $newEmail !== strtolower((string)$target['email'])) {
+            $dup = $pdo->prepare('SELECT id FROM users WHERE LOWER(email) = :email AND id != :id LIMIT 1');
+            $dup->execute(['email' => $newEmail, 'id' => $id]);
+            if ($dup->fetch()) {
+                jsonResponse(['error' => 'Cette adresse e-mail est déjà utilisée par un autre compte.'], 409);
+            }
+            $updates[] = 'email = :email';
+            $params['email'] = $newEmail;
+            $auditActions[] = "email: {$target['email']} -> $newEmail";
+        }
+
+        $sql = 'UPDATE users SET ' . implode(', ', $updates) . ' WHERE id = :id';
+        $pdo->prepare($sql)->execute($params);
+
+        if ($auditActions) {
+            recordAuditLog($pdo, (int)$currentUser['id'], $currentUser['email'], 'UPDATE_USER', 'users', (string)$id, implode(' | ', $auditActions));
+        }
 
         $fetch = $pdo->prepare('SELECT id, name, email, role, is_active, last_login_at, created_at FROM users WHERE id = :id');
         $fetch->execute(['id' => $id]);

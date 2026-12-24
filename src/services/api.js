@@ -102,6 +102,12 @@ export const authApi = {
       skipAuthEvent: true,
       body: JSON.stringify({ action: 'change_password', currentPassword, newPassword }),
     }),
+  changeEmail: (newEmail, currentPassword) =>
+    apiRequest('/auth.php', {
+      method: 'POST',
+      skipAuthEvent: true,
+      body: JSON.stringify({ action: 'change_email', newEmail, currentPassword }),
+    }),
   requestPasswordReset: (email) =>
     apiRequest('/password_reset.php', {
       method: 'POST',
@@ -184,6 +190,11 @@ export const usersApi = {
     apiRequest(`/users.php?id=${encodeURIComponent(id)}`, {
       method: 'PATCH',
       body: JSON.stringify({ role }),
+    }),
+  updateEmail: (id, email) =>
+    apiRequest(`/users.php?id=${encodeURIComponent(id)}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ email }),
     }),
   remove: (id) =>
     apiRequest(`/users.php?id=${encodeURIComponent(id)}`, {
