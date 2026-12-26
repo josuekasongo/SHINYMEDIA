@@ -8,17 +8,19 @@ export default {
     extend: {
       colors: {
         brand: {
-          dark: '#000000',
-          card: '#0a0a0a',
-          primary: '#0f172a', /* Midnight navy/slate from SHINY MÉDIA wordmark */
+          dark: '#06101f',
+          card: '#0a1628',
+          primary: '#090d16', /* Crisp black from media wordmark & headphone silhouette */
           primaryHover: '#1e293b',
           text: '#f8fafc',
-          muted: '#a1a1aa',
+          muted: '#94a3b8',
           border: '#e2e8f0',
-          accent: '#b4810e', /* Radiant gold-bronze matching the SM sun logo */
-          gold: '#d4af37',
-          goldLight: '#fdf8e8',
-          goldDark: '#8e6307'
+          accent: '#0284c7', /* Sky azure blue matching the new SHINY media logo */
+          sky: '#0ea5e9',
+          skyLight: '#38bdf8',
+          skyDark: '#0369a1',
+          yellow: '#facc15', /* Bright SHINY yellow */
+          yellowDark: '#eab308'
         },
         light: {
           bg: '#ffffff',

@@ -55,10 +55,10 @@ export default function Contact() {
     <div className="bg-white min-h-screen">
       {/* 1. Hero Section (Fond blanc) */}
       <section className="bg-white text-slate-900 py-14 sm:py-20 md:py-28 text-center relative overflow-hidden border-b border-slate-200">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] sm:w-[500px] lg:w-[700px] aspect-square bg-[radial-gradient(circle,rgba(212,175,55,0.12)_0%,transparent_70%)] rounded-full -z-10 blur-3xl"></div>
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] sm:w-[500px] lg:w-[700px] aspect-square bg-[radial-gradient(circle,rgba(14,165,233,0.14)_0%,transparent_70%)] rounded-full -z-10 blur-3xl"></div>
 
         <div className="max-w-4xl mx-auto px-4 sm:px-6 relative z-10">
-          <span className="inline-block px-3.5 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-bold tracking-widest uppercase bg-yellow-50 text-yellow-700 border border-yellow-200 mb-5 sm:mb-6 animate-fade-in-up">
+          <span className="inline-block px-3.5 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-bold tracking-widest uppercase bg-sky-50 text-sky-700 border border-sky-200 mb-5 sm:mb-6 animate-fade-in-up">
             <HighlightText text={cfg.heroBadge || 'Information • Communication • Projets'} query={q} />
           </span>
           <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold mb-6 sm:mb-8 tracking-tight text-slate-900 animate-fade-in-up">
@@ -89,8 +89,8 @@ export default function Contact() {
                 <HighlightText text={cfg.infoTitle || t('contact.info_title', 'Nos coordonnées')} query={q} />
               </h2>
 
-              <div className="bg-white p-6 sm:p-8 rounded-2xl sm:rounded-3xl shadow-sm border border-slate-200 hover:shadow-xl hover:border-yellow-300 transition-all group">
-                <div className="w-12 h-12 sm:w-14 sm:h-14 bg-yellow-50 rounded-2xl flex items-center justify-center text-yellow-600 mb-5 sm:mb-6 group-hover:bg-yellow-500 group-hover:text-white transition-colors">
+              <div className="bg-white p-6 sm:p-8 rounded-2xl sm:rounded-3xl shadow-sm border border-slate-200 hover:shadow-xl hover:border-sky-300 transition-all group">
+                <div className="w-12 h-12 sm:w-14 sm:h-14 bg-sky-50 rounded-2xl flex items-center justify-center text-brand-accent mb-5 sm:mb-6 group-hover:bg-brand-accent group-hover:text-white transition-colors">
                   <Phone className="w-6 h-6 sm:w-7 sm:h-7" />
                 </div>
                 <h3 className="text-lg sm:text-xl font-bold text-slate-900 mb-2 sm:mb-3">
@@ -109,8 +109,8 @@ export default function Contact() {
                 </div>
               </div>
 
-              <div className="bg-white p-6 sm:p-8 rounded-2xl sm:rounded-3xl shadow-sm border border-slate-200 hover:shadow-xl hover:border-yellow-300 transition-all group">
-                <div className="w-12 h-12 sm:w-14 sm:h-14 bg-yellow-50 rounded-2xl flex items-center justify-center text-yellow-600 mb-5 sm:mb-6 group-hover:bg-yellow-500 group-hover:text-white transition-colors">
+              <div className="bg-white p-6 sm:p-8 rounded-2xl sm:rounded-3xl shadow-sm border border-slate-200 hover:shadow-xl hover:border-sky-300 transition-all group">
+                <div className="w-12 h-12 sm:w-14 sm:h-14 bg-sky-50 rounded-2xl flex items-center justify-center text-brand-accent mb-5 sm:mb-6 group-hover:bg-brand-accent group-hover:text-white transition-colors">
                   <Mail className="w-6 h-6 sm:w-7 sm:h-7" />
                 </div>
                 <h3 className="text-lg sm:text-xl font-bold text-slate-900 mb-2 sm:mb-3">
@@ -127,8 +127,8 @@ export default function Contact() {
                 </div>
               </div>
 
-              <div className="bg-white p-6 sm:p-8 rounded-2xl sm:rounded-3xl shadow-sm border border-slate-200 hover:shadow-xl hover:border-yellow-300 transition-all group">
-                <div className="w-12 h-12 sm:w-14 sm:h-14 bg-yellow-50 rounded-2xl flex items-center justify-center text-yellow-600 mb-5 sm:mb-6 group-hover:bg-yellow-500 group-hover:text-white transition-colors">
+              <div className="bg-white p-6 sm:p-8 rounded-2xl sm:rounded-3xl shadow-sm border border-slate-200 hover:shadow-xl hover:border-sky-300 transition-all group">
+                <div className="w-12 h-12 sm:w-14 sm:h-14 bg-sky-50 rounded-2xl flex items-center justify-center text-brand-accent mb-5 sm:mb-6 group-hover:bg-brand-accent group-hover:text-white transition-colors">
                   <MapPin className="w-6 h-6 sm:w-7 sm:h-7" />
                 </div>
                 <h3 className="text-lg sm:text-xl font-bold text-slate-900 mb-2 sm:mb-3">
@@ -254,7 +254,7 @@ export default function Contact() {
       <button
         type="submit"
         disabled={formStatus === 'sending'}
-        className="w-full bg-brand-accent text-white font-bold py-4 rounded-xl hover:bg-brand-goldDark focus:ring-4 focus:ring-amber-500/20 transition-all flex justify-center items-center gap-2 group disabled:opacity-70 disabled:cursor-not-allowed shadow-md"
+        className="w-full bg-brand-accent text-white font-bold py-4 rounded-xl hover:bg-brand-skyDark focus:ring-4 focus:ring-sky-500/20 transition-all flex justify-center items-center gap-2 group disabled:opacity-70 disabled:cursor-not-allowed shadow-md"
       >
                       {formStatus === 'sending' ? (
                         <div className="w-6 h-6 border-2 border-white border-t-transparent rounded-full animate-spin"></div>

@@ -187,7 +187,7 @@ function AdminSiteContent() {
           <button
             type="submit"
             disabled={saving}
-            className="px-6 py-3 rounded-xl bg-brand-accent hover:bg-brand-goldDark disabled:opacity-60 text-white font-bold text-sm inline-flex items-center gap-2 shadow-md"
+            className="px-6 py-3 rounded-xl bg-brand-accent hover:bg-brand-skyDark disabled:opacity-60 text-white font-bold text-sm inline-flex items-center gap-2 shadow-md"
           >
             <Save className="w-4 h-4" />
             {saving ? 'Enregistrement...' : 'Enregistrer cette page'}

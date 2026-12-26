@@ -37,10 +37,10 @@ export default function APropos() {
     <div className="bg-white min-h-screen">
       {/* 1. Hero Section (Fond blanc) */}
       <section className="bg-white text-slate-900 py-14 sm:py-20 md:py-28 text-center relative overflow-hidden border-b border-slate-200">
-        <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(ellipse_at_top,rgba(212,175,55,0.12)_0%,transparent_70%)]"></div>
+        <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(ellipse_at_top,rgba(14,165,233,0.14)_0%,transparent_70%)]"></div>
 
         <div className="max-w-4xl mx-auto px-4 sm:px-6 relative z-10">
-          <span className="inline-block px-3.5 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-bold tracking-widest uppercase bg-yellow-50 text-yellow-700 border border-yellow-200 mb-5 sm:mb-6 animate-fade-in-up">
+          <span className="inline-block px-3.5 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-bold tracking-widest uppercase bg-sky-50 text-sky-700 border border-sky-200 mb-5 sm:mb-6 animate-fade-in-up">
             <HighlightText text={cfg.heroBadge || 'Notre Histoire'} query={q} />
           </span>
           <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold mb-6 sm:mb-8 tracking-tight text-slate-900 animate-fade-in-up">
@@ -60,7 +60,7 @@ export default function APropos() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
             <div className="relative">
-              <div className="hidden sm:block absolute -left-8 -top-8 w-24 h-24 bg-yellow-100 rounded-full blur-2xl opacity-50"></div>
+              <div className="hidden sm:block absolute -left-8 -top-8 w-24 h-24 bg-sky-100 rounded-full blur-2xl opacity-60"></div>
               <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 mb-6 sm:mb-8 relative z-10">
                 <HighlightText text={cfg.whoTitle1 || "L'Agence des"} query={q} />{' '}
                 <span className="text-brand-accent">
@@ -92,7 +92,7 @@ export default function APropos() {
             <div className="space-y-6 sm:space-y-8 relative">
               <div className="bg-white border border-slate-200 shadow-xl shadow-slate-200/40 rounded-2xl sm:rounded-3xl p-6 sm:p-8 lg:p-10 hover:-translate-y-2 transition-transform duration-300 relative overflow-hidden group">
                 <div className="flex items-center gap-4 sm:gap-5 mb-4 sm:mb-6">
-                  <div className="p-3 sm:p-4 bg-yellow-100 rounded-2xl text-yellow-700 shrink-0">
+                  <div className="p-3 sm:p-4 bg-sky-50 border border-sky-200 rounded-2xl text-brand-accent shrink-0">
                     <Eye className="h-6 w-6 sm:h-8 sm:w-8" />
                   </div>
                   <h3 className="text-xl sm:text-2xl font-bold text-slate-900">
@@ -106,7 +106,7 @@ export default function APropos() {
 
               <div className="bg-white border border-slate-200 shadow-xl shadow-slate-200/40 rounded-2xl sm:rounded-3xl p-6 sm:p-8 lg:p-10 hover:-translate-y-2 transition-transform duration-300 relative overflow-hidden">
                 <div className="flex items-center gap-4 sm:gap-5 mb-4 sm:mb-6">
-                  <div className="p-3 sm:p-4 bg-amber-50 border border-amber-200 rounded-2xl text-brand-accent shrink-0">
+                  <div className="p-3 sm:p-4 bg-slate-900 rounded-2xl text-brand-yellow shrink-0">
                     <Target className="h-6 w-6 sm:h-8 sm:w-8" />
                   </div>
                   <h3 className="text-xl sm:text-2xl font-bold text-slate-900">
@@ -126,7 +126,7 @@ export default function APropos() {
       <section className="py-14 sm:py-20 lg:py-24 bg-slate-50 border-t border-slate-200 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
           <div className="text-center mb-10 sm:mb-16">
-            <span className="text-yellow-600 font-bold tracking-widest uppercase text-xs sm:text-sm mb-3 block">
+            <span className="text-brand-accent font-bold tracking-widest uppercase text-xs sm:text-sm mb-3 block">
               <HighlightText text={cfg.valuesBadge || "L'ADN Shiny"} query={q} />
             </span>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 mb-4 sm:mb-6">
@@ -144,9 +144,9 @@ export default function APropos() {
             {values.map((val, idx) => (
               <div
                 key={idx}
-                className="bg-white border border-slate-200 rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-sm hover:shadow-xl hover:border-yellow-400 hover:-translate-y-2 transition-all duration-300 group text-center"
+                className="bg-white border border-slate-200 rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-sm hover:shadow-xl hover:border-sky-300 hover:-translate-y-2 transition-all duration-300 group text-center"
               >
-                <div className="w-14 h-14 sm:w-16 sm:h-16 mx-auto bg-slate-50 rounded-2xl flex items-center justify-center text-slate-500 mb-5 sm:mb-6 group-hover:bg-yellow-500 group-hover:text-white transition-colors duration-300">
+                <div className="w-14 h-14 sm:w-16 sm:h-16 mx-auto bg-sky-50 rounded-2xl flex items-center justify-center text-brand-accent mb-5 sm:mb-6 group-hover:bg-brand-accent group-hover:text-white transition-colors duration-300">
                   {val.icon}
                 </div>
                 <h3 className="text-lg sm:text-xl font-bold text-slate-900 mb-2 sm:mb-3">
@@ -164,8 +164,8 @@ export default function APropos() {
       {/* 4. Fondateurs & Partenaires (Fond blanc) */}
       <section className="py-14 sm:py-20 lg:py-24 relative bg-white border-t border-slate-200 overflow-hidden text-center">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 relative z-10">
-          <div className="text-yellow-500 mb-6 sm:mb-8 flex justify-center">
-            <svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 24 24" fill="currentColor" className="opacity-60">
+          <div className="text-brand-accent mb-6 sm:mb-8 flex justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 24 24" fill="currentColor" className="opacity-50">
               <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
             </svg>
           </div>
@@ -178,7 +178,7 @@ export default function APropos() {
               <span className="text-slate-500 block text-xs sm:text-sm mb-1 uppercase tracking-widest">
                 Membres fondateurs
               </span>
-              <span className="text-lg sm:text-xl text-yellow-600 font-bold">
+              <span className="text-lg sm:text-xl text-brand-accent font-bold">
                 <HighlightText text={cfg.founders || 'SHINY COMPANY'} query={q} />
               </span>
             </div>
@@ -189,7 +189,7 @@ export default function APropos() {
               <span className="text-slate-500 block text-xs sm:text-sm mb-1 uppercase tracking-widest">
                 Partenaires officiels
               </span>
-              <span className="text-lg sm:text-xl text-yellow-600 font-bold">
+              <span className="text-lg sm:text-xl text-brand-accent font-bold">
                 <HighlightText text={cfg.partners || 'ASDPE-Asbl'} query={q} />
               </span>
             </div>

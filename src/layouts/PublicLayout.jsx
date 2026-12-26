@@ -68,8 +68,8 @@ function PublicLayout() {
 
   return (
     <div className="flex flex-col min-h-screen bg-slate-50">
-      {/* Top Bar - Fond clair, liseré doré inspiré du logo SHINY MÉDIA */}
-      <div className="bg-slate-50 border-t-2 border-brand-gold border-b border-slate-200 text-slate-600 py-1.5 text-[11px] sm:text-xs font-sans">
+      {/* Top Bar - Fond clair, liseré bleu ciel du nouveau logo SHINY média */}
+      <div className="bg-slate-50 border-t-2 border-brand-sky border-b border-slate-200 text-slate-600 py-1.5 text-[11px] sm:text-xs font-sans">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap justify-between items-center gap-x-4 gap-y-1">
           <div className="truncate">{new Date().toLocaleDateString('fr-FR', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</div>
           <div className="flex gap-3 sm:gap-4 font-medium shrink-0">
@@ -80,7 +80,7 @@ function PublicLayout() {
       </div>
 
       {/* Header - Brand */}
-      <header className="bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-[0_2px_12px_rgba(15,23,42,0.04)] sticky top-0 z-50">
+      <header className="bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-[0_2px_14px_rgba(2,132,199,0.06)] sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 sm:py-3.5 flex justify-between items-center gap-3">
           {/* Mobile Menu Toggle */}
           <button 
@@ -93,7 +93,7 @@ function PublicLayout() {
 
           {/* Brand Logo */}
           <Link to="/" className="flex-1 md:flex-none flex justify-center md:justify-start" onClick={() => setIsMobileMenuOpen(false)}>
-            <Logo className="h-12 sm:h-16 md:h-[4.5rem] w-auto" />
+            <Logo className="h-11 sm:h-14 md:h-16 w-auto rounded-xl shadow-sm ring-1 ring-sky-200/80" />
           </Link>
           
           {/* Desktop Search/Socials */}
@@ -105,7 +105,7 @@ function PublicLayout() {
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Rechercher..."
                   aria-label="Rechercher un article"
-                  className="pl-10 pr-4 py-2 rounded-full border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-brand-gold focus:ring-1 focus:ring-brand-gold text-sm font-sans transition-colors"
+                  className="pl-10 pr-4 py-2 rounded-full border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:border-brand-sky focus:ring-1 focus:ring-brand-sky text-sm font-sans transition-colors"
                 />
                 <button
                   type="submit"
@@ -180,32 +180,30 @@ function PublicLayout() {
         <Outlet />
       </main>
 
-      {/* Footer — Inspiré du logo SHINY MÉDIA (soleil doré, triangle lecture & bleu nuit) */}
-      <footer className="relative bg-[#070d1a] text-slate-300 mt-12 sm:mt-20 font-sans overflow-hidden">
-        {/* Barre supérieure dorée façon rayonnement solaire */}
-        <div className="h-1 w-full bg-gradient-to-r from-brand-goldDark via-amber-300 to-brand-goldDark" />
+      {/* Footer — Inspiré du logo SHINY média (ciel bleu azur, jaune vif & silhouette audio noire) */}
+      <footer className="relative bg-[#06101f] text-slate-300 mt-12 sm:mt-20 font-sans overflow-hidden">
+        {/* Barre supérieure bleu ciel & jaune vif */}
+        <div className="h-1 w-full bg-gradient-to-r from-brand-skyDark via-brand-yellow to-brand-sky" />
 
-        {/* Halos lumineux doux et arc solaire décoratif en arrière-plan */}
+        {/* Halos bleu ciel & jaune et motif ondes/casque audio discret en arrière-plan */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-[radial-gradient(circle,rgba(212,175,55,0.16)_0%,transparent_70%)]"
+          className="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-[radial-gradient(circle,rgba(14,165,233,0.18)_0%,transparent_70%)]"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-28 right-0 w-[28rem] h-[28rem] rounded-full bg-[radial-gradient(circle,rgba(212,175,55,0.1)_0%,transparent_70%)]"
+          className="pointer-events-none absolute -bottom-28 right-0 w-[28rem] h-[28rem] rounded-full bg-[radial-gradient(circle,rgba(250,204,21,0.10)_0%,transparent_70%)]"
         />
         <svg
           aria-hidden="true"
-          viewBox="0 0 300 160"
-          className="pointer-events-none absolute right-6 top-6 w-56 sm:w-72 opacity-[0.06] text-amber-300"
+          viewBox="0 0 260 180"
+          className="pointer-events-none absolute right-6 top-6 w-52 sm:w-64 opacity-[0.07] text-sky-300"
           fill="none"
         >
-          <path d="M50 150 C65 75, 110 45, 150 45 C190 45, 235 75, 250 150" stroke="currentColor" strokeWidth="6" strokeLinecap="round" />
-          <path d="M150 28 L150 8" stroke="currentColor" strokeWidth="6" strokeLinecap="round" />
-          <path d="M105 40 L90 22" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
-          <path d="M195 40 L210 22" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
-          <path d="M68 72 L46 60" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
-          <path d="M232 72 L254 60" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+          <path d="M55 125 A75 75 0 0 1 205 125" stroke="currentColor" strokeWidth="10" strokeLinecap="round" />
+          <rect x="42" y="106" width="24" height="46" rx="12" stroke="currentColor" strokeWidth="8" />
+          <rect x="194" y="106" width="24" height="46" rx="12" stroke="currentColor" strokeWidth="8" />
+          <path d="M90 142 V120 M112 150 V106 M134 156 V98 M156 150 V106 M178 142 V120" stroke="#facc15" strokeWidth="6" strokeLinecap="round" />
         </svg>
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-10">
@@ -213,15 +211,16 @@ function PublicLayout() {
             {/* Brand Column */}
             <div className="sm:col-span-2 lg:col-span-6 flex flex-col items-center lg:items-start text-center lg:text-left">
               <div className="flex flex-col sm:flex-row items-center gap-4 mb-6">
-                <div className="bg-white px-4 py-3 rounded-2xl shadow-[0_0_28px_rgba(212,175,55,0.22)] ring-2 ring-amber-300/70">
-                  <Logo className="h-14 sm:h-16 w-auto" />
+                <div className="rounded-2xl overflow-hidden shadow-[0_0_28px_rgba(14,165,233,0.28)] ring-2 ring-sky-400/60 shrink-0">
+                  <Logo className="h-16 sm:h-[4.5rem] w-auto" />
                 </div>
                 <div>
-                  <div className="text-white font-serif font-extrabold text-xl sm:text-2xl tracking-wide">
-                    SHINY <span className="text-amber-300">MÉDIA</span>
+                  <div className="font-sans font-extrabold text-xl sm:text-2xl tracking-wide">
+                    <span className="text-brand-yellow">SHINY</span>{' '}
+                    <span className="text-white font-semibold lowercase">média</span>
                   </div>
-                  <div className="inline-flex items-center gap-1.5 mt-1 text-[11px] font-bold uppercase tracking-widest text-amber-200/90">
-                    <span className="w-1.5 h-1.5 rounded-full bg-amber-300" />
+                  <div className="inline-flex items-center gap-1.5 mt-1 text-[11px] font-bold uppercase tracking-widest text-sky-300">
+                    <span className="w-1.5 h-1.5 rounded-full bg-brand-yellow" />
                     Informer • Inspirer • Impacter
                   </div>
                 </div>
@@ -237,7 +236,7 @@ function PublicLayout() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Facebook"
-                  className="w-10 h-10 rounded-xl bg-slate-800/80 border border-amber-300/20 text-slate-200 flex items-center justify-center hover:bg-gradient-to-br hover:from-amber-300 hover:to-brand-goldDark hover:text-slate-950 hover:border-amber-200 hover:shadow-[0_0_16px_rgba(212,175,55,0.4)] transition-all hover:-translate-y-0.5"
+                  className="w-10 h-10 rounded-xl bg-slate-900/80 border border-sky-400/25 text-slate-200 flex items-center justify-center hover:bg-gradient-to-br hover:from-brand-sky hover:to-brand-skyDark hover:text-white hover:border-sky-300 hover:shadow-[0_0_16px_rgba(56,189,248,0.45)] transition-all hover:-translate-y-0.5"
                 >
                   <Facebook className="w-4 h-4" />
                 </a>
@@ -246,7 +245,7 @@ function PublicLayout() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Instagram"
-                  className="w-10 h-10 rounded-xl bg-slate-800/80 border border-amber-300/20 text-slate-200 flex items-center justify-center hover:bg-gradient-to-br hover:from-amber-300 hover:to-brand-goldDark hover:text-slate-950 hover:border-amber-200 hover:shadow-[0_0_16px_rgba(212,175,55,0.4)] transition-all hover:-translate-y-0.5"
+                  className="w-10 h-10 rounded-xl bg-slate-900/80 border border-sky-400/25 text-slate-200 flex items-center justify-center hover:bg-gradient-to-br hover:from-brand-sky hover:to-brand-skyDark hover:text-white hover:border-sky-300 hover:shadow-[0_0_16px_rgba(56,189,248,0.45)] transition-all hover:-translate-y-0.5"
                 >
                   <Instagram className="w-4 h-4" />
                 </a>
@@ -255,7 +254,7 @@ function PublicLayout() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Twitter"
-                  className="w-10 h-10 rounded-xl bg-slate-800/80 border border-amber-300/20 text-slate-200 flex items-center justify-center hover:bg-gradient-to-br hover:from-amber-300 hover:to-brand-goldDark hover:text-slate-950 hover:border-amber-200 hover:shadow-[0_0_16px_rgba(212,175,55,0.4)] transition-all hover:-translate-y-0.5"
+                  className="w-10 h-10 rounded-xl bg-slate-900/80 border border-sky-400/25 text-slate-200 flex items-center justify-center hover:bg-gradient-to-br hover:from-brand-sky hover:to-brand-skyDark hover:text-white hover:border-sky-300 hover:shadow-[0_0_16px_rgba(56,189,248,0.45)] transition-all hover:-translate-y-0.5"
                 >
                   <Twitter className="w-4 h-4" />
                 </a>
@@ -264,7 +263,7 @@ function PublicLayout() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="YouTube"
-                  className="w-10 h-10 rounded-xl bg-slate-800/80 border border-amber-300/20 text-slate-200 flex items-center justify-center hover:bg-gradient-to-br hover:from-amber-300 hover:to-brand-goldDark hover:text-slate-950 hover:border-amber-200 hover:shadow-[0_0_16px_rgba(212,175,55,0.4)] transition-all hover:-translate-y-0.5"
+                  className="w-10 h-10 rounded-xl bg-slate-900/80 border border-sky-400/25 text-slate-200 flex items-center justify-center hover:bg-gradient-to-br hover:from-brand-sky hover:to-brand-skyDark hover:text-white hover:border-sky-300 hover:shadow-[0_0_16px_rgba(56,189,248,0.45)] transition-all hover:-translate-y-0.5"
                 >
                   <Youtube className="w-4 h-4" />
                 </a>
@@ -277,16 +276,16 @@ function PublicLayout() {
                 <h3 className="text-white font-bold text-xs uppercase tracking-[0.2em]">
                   {general.footerCategoriesTitle || 'Rubriques'}
                 </h3>
-                <div className="w-8 h-0.5 bg-gradient-to-r from-amber-300 to-brand-goldDark mt-2 mx-auto sm:mx-0 rounded-full" />
+                <div className="w-10 h-0.5 bg-gradient-to-r from-brand-yellow to-brand-sky mt-2 mx-auto sm:mx-0 rounded-full" />
               </div>
               <nav className="flex flex-col gap-3.5 text-sm">
                 {footerRubriques.map((cat) => (
                   <Link
                     key={cat.id || cat.path}
                     to={cat.path}
-                    className="group text-slate-300 hover:text-amber-300 transition-all flex items-center gap-2"
+                    className="group text-slate-300 hover:text-brand-yellow transition-all flex items-center gap-2"
                   >
-                    <ChevronRight className="w-4 h-4 text-brand-gold group-hover:translate-x-0.5 transition-transform" />
+                    <ChevronRight className="w-4 h-4 text-sky-400 group-hover:translate-x-0.5 group-hover:text-brand-yellow transition-all" />
                     <span>{cat.name}</span>
                   </Link>
                 ))}
@@ -299,19 +298,19 @@ function PublicLayout() {
                 <h3 className="text-white font-bold text-xs uppercase tracking-[0.2em]">
                   {general.footerJournalTitle || 'Navigation'}
                 </h3>
-                <div className="w-8 h-0.5 bg-gradient-to-r from-amber-300 to-brand-goldDark mt-2 mx-auto sm:mx-0 rounded-full" />
+                <div className="w-10 h-0.5 bg-gradient-to-r from-brand-yellow to-brand-sky mt-2 mx-auto sm:mx-0 rounded-full" />
               </div>
               <nav className="flex flex-col gap-3.5 text-sm">
-                <Link to="/" className="group text-slate-300 hover:text-amber-300 transition-all flex items-center gap-2">
-                  <ChevronRight className="w-4 h-4 text-brand-gold group-hover:translate-x-0.5 transition-transform" />
+                <Link to="/" className="group text-slate-300 hover:text-brand-yellow transition-all flex items-center gap-2">
+                  <ChevronRight className="w-4 h-4 text-sky-400 group-hover:translate-x-0.5 group-hover:text-brand-yellow transition-all" />
                   <span>À la Une</span>
                 </Link>
-                <Link to="/apropos" className="group text-slate-300 hover:text-amber-300 transition-all flex items-center gap-2">
-                  <ChevronRight className="w-4 h-4 text-brand-gold group-hover:translate-x-0.5 transition-transform" />
+                <Link to="/apropos" className="group text-slate-300 hover:text-brand-yellow transition-all flex items-center gap-2">
+                  <ChevronRight className="w-4 h-4 text-sky-400 group-hover:translate-x-0.5 group-hover:text-brand-yellow transition-all" />
                   <span>À propos</span>
                 </Link>
-                <Link to="/contact" className="group text-slate-300 hover:text-amber-300 transition-all flex items-center gap-2">
-                  <ChevronRight className="w-4 h-4 text-brand-gold group-hover:translate-x-0.5 transition-transform" />
+                <Link to="/contact" className="group text-slate-300 hover:text-brand-yellow transition-all flex items-center gap-2">
+                  <ChevronRight className="w-4 h-4 text-sky-400 group-hover:translate-x-0.5 group-hover:text-brand-yellow transition-all" />
                   <span>Contactez-nous</span>
                 </Link>
               </nav>
@@ -321,7 +320,7 @@ function PublicLayout() {
           {/* Bottom Bar */}
           <div className="mt-12 pt-6 border-t border-slate-800/90 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-slate-400 text-center sm:text-left">
             <p>© {new Date().getFullYear()} {general.copyright || 'SHINY MÉDIA. Tous droits réservés.'}</p>
-            <p className="text-amber-200/75 font-medium tracking-wide">
+            <p className="text-sky-300/80 font-medium tracking-wide">
               Information &amp; Communication • RDC
             </p>
           </div>

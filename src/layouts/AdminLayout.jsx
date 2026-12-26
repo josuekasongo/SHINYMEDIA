@@ -82,8 +82,8 @@ function AdminLayout() {
       {/* Mobile Top Header Bar */}
       <header className="md:hidden bg-white border-b border-slate-200 p-4 sticky top-0 z-40 flex items-center justify-between shadow-sm">
         <div className="flex items-center gap-3">
-          <Logo className="h-9 w-auto" />
-          <span className="text-brand-accent font-sans text-xs font-bold uppercase px-2 py-0.5 rounded bg-amber-50 border border-amber-200">
+          <Logo className="h-9 w-auto rounded-lg ring-1 ring-sky-200" />
+          <span className="text-brand-accent font-sans text-xs font-bold uppercase px-2 py-0.5 rounded bg-sky-50 border border-sky-200">
             Admin
           </span>
         </div>
@@ -118,11 +118,14 @@ function AdminLayout() {
           {/* Logo & Brand Header */}
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="bg-slate-50 border border-amber-200/80 rounded-xl p-1.5 shadow-sm shrink-0">
+              <div className="rounded-xl overflow-hidden border border-sky-200 shadow-sm shrink-0">
                 <Logo className="h-10 w-auto" />
               </div>
               <div>
-                <h2 className="font-serif font-bold text-lg text-slate-900 tracking-wide">SHINY MÉDIA</h2>
+                <h2 className="font-sans font-extrabold text-lg text-slate-900 tracking-wide">
+                  <span className="text-brand-primary">SHINY</span>{' '}
+                  <span className="text-brand-accent font-semibold lowercase">média</span>
+                </h2>
                 <div
                   className={`flex items-center gap-1 text-[11px] font-semibold tracking-wider uppercase ${
                     user?.role === 'super_admin' ? 'text-yellow-700' : 'text-emerald-700'
@@ -162,7 +165,7 @@ function AdminLayout() {
                     flex items-center gap-3 px-4 py-3 rounded-xl font-medium text-sm transition-all duration-200
                     ${
                       isActive
-                        ? 'bg-brand-accent text-white shadow-md shadow-amber-900/15 font-semibold'
+                        ? 'bg-brand-accent text-white shadow-md shadow-sky-900/15 font-semibold'
                         : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900'
                     }
                   `}

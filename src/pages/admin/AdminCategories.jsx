@@ -145,7 +145,7 @@ function AdminCategories() {
         <button
           type="submit"
           disabled={saving}
-          className="px-5 py-3 rounded-xl bg-brand-accent hover:bg-brand-goldDark text-white font-bold text-sm inline-flex items-center justify-center gap-2"
+          className="px-5 py-3 rounded-xl bg-brand-accent hover:bg-brand-skyDark text-white font-bold text-sm inline-flex items-center justify-center gap-2"
         >
           <Plus className="w-4 h-4" /> Ajouter
         </button>

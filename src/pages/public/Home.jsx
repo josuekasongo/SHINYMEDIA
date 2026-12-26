@@ -51,9 +51,9 @@ export default function Home() {
   return (
     <div className="bg-slate-50 min-h-screen">
       {/* Trending / Breaking News Ticker */}
-      <div className="bg-gradient-to-r from-brand-goldDark via-brand-accent to-brand-goldDark text-white py-2 px-4 sm:px-6 flex items-center text-xs sm:text-sm font-sans font-medium shadow-sm">
+      <div className="bg-gradient-to-r from-brand-primary via-brand-accent to-brand-sky text-white py-2 px-4 sm:px-6 flex items-center text-xs sm:text-sm font-sans font-medium shadow-sm">
         <span className="font-bold uppercase tracking-wider mr-4 shrink-0 flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-amber-100 animate-pulse"></span>{' '}
+          <span className="w-2 h-2 rounded-full bg-brand-yellow animate-pulse"></span>{' '}
           {homeCfg.tickerLabel || 'En Direct'}
         </span>
         {homeCfg.breakingNews ? (
@@ -80,7 +80,7 @@ export default function Home() {
           >
             {activeHero ? (
               <div>
-                <div className="relative rounded-2xl overflow-hidden mb-6 aspect-video bg-slate-200 shadow-md ring-1 ring-amber-200/70 group">
+                <div className="relative rounded-2xl overflow-hidden mb-6 aspect-video bg-slate-200 shadow-md ring-1 ring-sky-200/80 group">
                   {/* Sliding Image Track */}
                   <div
                     className="flex h-full transition-transform duration-700 ease-out"
@@ -106,7 +106,7 @@ export default function Home() {
                           }}
                         />
                         <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-slate-950/60 via-slate-950/20 to-transparent pointer-events-none" />
-                        <span className="absolute top-3 left-3 sm:top-4 sm:left-4 px-2.5 sm:px-3 py-1 rounded-full bg-brand-accent text-white text-[10px] sm:text-[11px] font-sans font-bold uppercase tracking-wider shadow">
+                        <span className="absolute top-3 left-3 sm:top-4 sm:left-4 px-2.5 sm:px-3 py-1 rounded-full bg-brand-primary/90 text-brand-yellow border border-brand-yellow/40 text-[10px] sm:text-[11px] font-sans font-bold uppercase tracking-wider shadow">
                           À la Une • {slide.category}
                         </span>
                       </Link>
@@ -199,7 +199,7 @@ export default function Home() {
           </div>
 
           {/* Sidebar: Latest Articles */}
-          <div className="flex flex-col border-t-4 border-brand-gold pt-6">
+          <div className="flex flex-col border-t-4 border-brand-accent pt-6">
             <h2 className="text-lg sm:text-xl font-bold mb-6 font-sans uppercase tracking-widest flex items-center justify-between">
               {homeCfg.latestTitle || 'Les Derniers Articles'}
             </h2>
